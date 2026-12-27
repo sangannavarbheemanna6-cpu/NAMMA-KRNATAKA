@@ -316,7 +316,7 @@ function extractImage(item) {
   return null;
 }
 
-// ─── FETCH RSS VIA rss2json PROXY ──────────────────────────────
+// ─── FETCH RSS VIA News RSS PROXY ──────────────────────────────
 
 async function fetchFeed(url) {
   const proxyUrl =
@@ -325,7 +325,7 @@ async function fetchFeed(url) {
   const resp = await fetch(proxyUrl);
   if (!resp.ok) throw new Error("HTTP " + resp.status);
   const data = await resp.json();
-  if (data.status !== "ok") throw new Error("rss2json: " + data.status);
+  if (data.status !== "ok") throw new Error("News RSS: " + data.status);
   return (data.items || []).map((item) => ({
     title: item.title || "",
     desc: cleanDesc(item.description),

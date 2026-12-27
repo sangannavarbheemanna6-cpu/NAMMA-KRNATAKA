@@ -11,7 +11,7 @@ const T = {
     info: "Information",
     version: "Version 1.0.0",
     built: "Built with real data APIs for Karnataka",
-    data: "Data Sources: Open-Meteo, rss2json, data.gov.in, OpenStreetMap, ICAR",
+    data: "Data Sources: Open-Meteo, News RSS, data.gov.in, OpenStreetMap, ICAR",
   },
   kn: {
     t: "ಇನ್ನಷ್ಟು",
@@ -20,7 +20,7 @@ const T = {
     info: "ಮಾಹಿತಿ",
     version: "ಆವೃತ್ತಿ ೧.೦.೦",
     built: "ಕರ್ನಾಟಕಕ್ಕಾಗಿ ನೈಜ ಡೇಟಾ APIಗಳೊಂದಿಗೆ ನಿರ್ಮಿಸಲಾಗಿದೆ",
-    data: "ಡೇಟಾ ಮೂಲಗಳು: Open-Meteo, rss2json, data.gov.in, OpenStreetMap, ICAR",
+    data: "ಡೇಟಾ ಮೂಲಗಳು: Open-Meteo, News RSS, data.gov.in, OpenStreetMap, ICAR",
   },
 };
 

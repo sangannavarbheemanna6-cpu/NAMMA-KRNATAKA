@@ -37,7 +37,7 @@ const T = {
       "Public Services Platform for Karnataka. Real-time weather, news, emergency services, health, education, and more.",
     dataSources: "Data Sources",
     dataList:
-      "Open-Meteo (Weather), rss2json (News), data.gov.in, OpenStreetMap (Hospitals), ICAR/KVK",
+      "Open-Meteo (Weather), News RSS feeds, data.gov.in, OpenStreetMap (Hospitals), ICAR/KVK",
     privacy: "Privacy Policy",
     terms: "Terms",
   },
@@ -67,7 +67,7 @@ const T = {
       "ಕರ್ನಾಟಕ ಸಾರ್ವಜನಿಕ ಸೇವಾ ವೇದಿಕೆ. ನೈಜ-ಸಮಯದ ಹವಾಮಾನ, ಸುದ್ದಿ, ತುರ್ತು ಸೇವೆಗಳು, ಆರೋಗ್ಯ, ಶಿಕ್ಷಣ ಮತ್ತು ಇನ್ನಷ್ಟು.",
     dataSources: "ಡೇಟಾ ಮೂಲಗಳು",
     dataList:
-      "Open-Meteo (ಹವಾಮಾನ), rss2json (ಸುದ್ದಿ), data.gov.in, OpenStreetMap (ಆಸ್ಪತ್ರೆ), ICAR/KVK",
+      "Open-Meteo (ಹವಾಮಾನ), News RSS (ಸುದ್ದಿ), data.gov.in, OpenStreetMap (ಆಸ್ಪತ್ರೆ), ICAR/KVK",
     privacy: "ಗೌಪ್ಯತಾ ನೀತಿ",
     terms: "ನಿಯಮಗಳು",
   },

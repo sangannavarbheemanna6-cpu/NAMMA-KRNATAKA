@@ -63,7 +63,7 @@ const validAlert = (a) => {
 
 
 // Fallback when the Cloudflare Worker route is not reachable (e.g. Android
-// app / not yet deployed): fetch the same city feeds through rss2json.
+// app / not yet deployed): fetch the same city feeds through News RSS.
 const CITY_QUERIES = {
   "bengaluru-urban": '"Bengaluru traffic" advisory OR diversion OR congestion OR "heavy traffic"',
   "mysuru": '"Mysuru traffic" OR "Mysore traffic" diversion OR congestion OR advisory',
