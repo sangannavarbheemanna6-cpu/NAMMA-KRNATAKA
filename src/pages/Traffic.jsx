@@ -74,6 +74,58 @@ const CITY_TRAFFIC = [
   { id: "udupi", en: "Udupi", kn: "ಉಡುಪಿ", lat: 13.3409, lng: 74.7421 },
 ];
 
+
+// Fallback when the Cloudflare Worker route is not reachable (e.g. Android
+// app / not yet deployed): fetch the same city feeds through rss2json.
+const CITY_QUERIES = {
+  "bengaluru-urban": '"Bengaluru traffic" advisory OR diversion OR congestion OR "heavy traffic"',
+  "mysuru": '"Mysuru traffic" OR "Mysore traffic" diversion OR congestion OR advisory',
+  "dharwad": '"Hubballi traffic" OR "Dharwad traffic" diversion OR congestion',
+  "dakshina-kannada": '"Mangaluru traffic" OR "Mangalore traffic" diversion OR congestion OR jam',
+  "belagavi": '"Belagavi traffic" diversion OR congestion',
+  "kalaburagi": '"Kalaburagi traffic" diversion OR congestion',
+  "davanagere": '"Davanagere traffic" diversion OR congestion OR jam',
+  "shivamogga": '"Shivamogga traffic" diversion OR congestion',
+  "tumakuru": '"Tumakuru traffic" diversion OR congestion OR highway',
+  "vijayapura": '"Vijayapura traffic" diversion OR congestion',
+  "ballari": '"Ballari traffic" diversion OR congestion',
+  "udupi": '"Udupi traffic" diversion OR congestion OR jam',
+};
+
+async function fetchTrafficFallback(signal) {
+  const cutoff = Date.now() - 4 * 24 * 3600 * 1000;
+  const seen = new Set();
+  const items = [];
+  await Promise.all(Object.entries(CITY_QUERIES).map(async ([districtId, query]) => {
+    try {
+      const rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=en-IN&gl=IN&ceid=IN:en";
+      const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss), { signal });
+      if (!res.ok) return;
+      const data = await res.json();
+      for (const item of data.items || []) {
+        const pub = Date.parse(item.pubDate);
+        const title = (item.title || "").replace(/\s+-\s+[^-]+$/, "").trim();
+        if (!title || !item.link || !Number.isFinite(pub) || pub < cutoff) continue;
+        if (!/traffic|jam|congestion|diversion|advisory|blocked|restriction/i.test(title)) continue;
+        if (seen.has(title.toLowerCase())) continue;
+        seen.add(title.toLowerCase());
+        const source = (item.title.match(/-\s+([^-]+)$/) || [])[1]?.trim() || "News report";
+        items.push({
+          id: "traffic-" + pub + "-" + items.length,
+          titleEn: title, titleKn: title,
+          descriptionEn: "Live traffic update reported by " + source + ". Tap the source link for full details.",
+          descriptionKn: source + " ವರದಿ ಮಾಡಿದ ನೇರ ಸಂಚಾರ ಮಾಹಿತಿ. ಪೂರ್ಣ ವಿವರಕ್ಕೆ ಮೂಲ ಲಿಂಕ್ ಒತ್ತಿ.",
+          category: "traffic", district: districtId,
+          publishedAt: new Date(pub).toISOString(),
+          activeUntil: new Date(pub + 48 * 3600 * 1000).toISOString(),
+          sourceName: source, sourceUrl: item.link,
+        });
+      }
+    } catch { /* one city failing should not hide others */ }
+  }));
+  return items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
 export default function Traffic() {
   const navigate = useNavigate();
 
@@ -144,7 +196,19 @@ export default function Traffic() {
       setLastUpdated(new Date());
       setConfigured(true);
     } catch (err) {
-      setError("fetch");
+      try {
+        const fallbackItems = await fetchTrafficFallback(controller.signal);
+        if (fallbackItems.length) {
+          setAlerts(fallbackItems.filter(validAlert));
+          setLastUpdated(new Date());
+          setConfigured(true);
+          setError("");
+        } else {
+          setError("fetch");
+        }
+      } catch {
+        setError("fetch");
+      }
       console.error("Traffic feed error:", err);
     } finally {
       clearTimeout(timeout);
