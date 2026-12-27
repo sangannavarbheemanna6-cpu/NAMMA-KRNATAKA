@@ -1,17 +1,14 @@
 import{useState,useEffect}from"react";import{useNavigate}from"react-router-dom";import{HiArrowLeft,HiExternalLink,HiRefresh,HiLightBulb}from"react-icons/hi";
 
-const FEEDS=[{id:"emp",en:"Employment News",kn:"ಉದ್ಯೋಗ ಸುದ್ದಿ",url:"https://www.employmentnews.gov.in/feed"},{id:"career",en:"Career Tips",kn:"ವೃತ್ತಿ ಸಲಹೆ",url:"https://timesofindia.indiatimes.com/rssfeeds/913168846.cms"}];
+const FEEDS=[{id:"emp",en:"Employment News",kn:"ಉದ್ಯೋಗ ಸುದ್ದಿ",url:"https://timesofindia.indiatimes.com/rssfeeds/913168846.cms"},{id:"career",en:"Career Tips",kn:"ವೃತ್ತಿ ಸಲಹೆ",url:"https://timesofindia.indiatimes.com/rssfeeds/913168846.cms"}];
 const LINKS=[{en:"UPSC - Civil Services",kn:"UPSC - ನಾಗರಿಕ ಸೇವೆಗಳು",url:"https://www.upsc.gov.in",d:"Union Public Service Commission",dk:"ಕೇಂದ್ರ ಲೋಕಸೇವಾ ಆಯೋಗ"},{en:"KPSC - Karnataka",kn:"KPSC - ಕರ್ನಾಟಕ",url:"https://kpsc.kar.nic.in",d:"Karnataka Public Service Commission",dk:"ಕರ್ನಾಟಕ ಲೋಕಸೇವಾ ಆಯೋಗ"},{en:"NCS Career Portal",kn:"NCS ವೃತ್ತಿ ಪೋರ್ಟಲ್",url:"https://www.ncs.gov.in",d:"National Career Service - jobs & guidance",dk:"ರಾಷ್ಟ್ರೀಯ ವೃತ್ತಿ ಸೇವೆ - ಉದ್ಯೋಗ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ"},{en:"Skill India",kn:"ಸ್ಕಿಲ್ ಇಂಡಿಯಾ",url:"https://www.skillindia.gov.in",d:"Free skill development courses",dk:"ಉಚಿತ ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ ಕೋರ್ಸ್‌ಗಳು"},{en:"Employment News (e-Paper)",kn:"ಉದ್ಯೋಗ ಸಮಾಚಾರ",url:"https://www.employmentnews.gov.in",d:"Govt job notifications weekly",dk:"ಸರ್ಕಾರಿ ಉದ್ಯೋಗ ಅಧಿಸೂಚನೆಗಳು"},{en:"KEA - Karnataka Exams",kn:"KEA - ಕರ್ನಾಟಕ ಪರೀಕ್ಷೆಗಳು",url:"https://cetonline.karnataka.gov.in/kea/",d:"CET, AO/AAO & recruitment",dk:"CET, AO/AAO ಮತ್ತು ನೇಮಕಾತಿ"},{en:"SSP Scholarship",kn:"SSP ವಿದ್ಯಾರ್ಥಿವೇತನ",url:"https://ssp.postmatric.karnataka.gov.in",d:"Karnataka student scholarships",dk:"ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ವೇತನ"},{en:"Startup India",kn:"ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಇಂಡಿಯಾ",url:"https://www.startupindia.gov.in",d:"Entrepreneurship & startup support",dk:"ಉದ್ಯಮಶೀಲತೆ & ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಬೆಂಬಲ"}];
 const T={en:{t:"Youth Hub",news:"Latest Updates",ld:"Loading...",err:"Could not load updates.",rf:"Refresh",portals:"Official Career Portals",read:"Open"},kn:{t:"ಯುವ ಕೇಂದ್ರ",news:"ಇತ್ತೀಚಿನ ನವೀಕರಣಗಳು",ld:"ಲೋಡ್ ಆಗುತ್ತಿದೆ...",err:"ನವೀಕರಣಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ.",rf:"ರಿಫ್ರೆಶ್",portals:"ಅಧಿಕೃತ ವೃತ್ತಿ ಪೋರ್ಟಲ್‌ಗಳು",read:"ತೆರೆಯಿರಿ"}};
 
 async function FF(url){
-  // allorigins (rss2json free tier rate-limits quickly)
-  var r=await fetch("https://api.allorigins.win/get?url="+encodeURIComponent(url));
+  var r=await fetch("/api/rss?url="+encodeURIComponent(url));
   var d=await r.json();
-  var xml=new DOMParser().parseFromString(d.contents||"","text/xml");
-  return Array.from(xml.querySelectorAll("item")).slice(0,10).map(function(node){
-    var desc=(node.querySelector("description")?.textContent||"").replace(/<[^>]*>/g,"").substring(0,160);
-    return{title:node.querySelector("title")?.textContent||"",desc:desc,link:node.querySelector("link")?.textContent||"",date:node.querySelector("pubDate")?.textContent||""};
+  return (d.items||[]).slice(0,10).map(function(item){
+    return{title:item.title||"",desc:(item.description||"").replace(/<[^>]*>/g,"").substring(0,160),link:item.link||"",date:item.pubDate||""};
   });
 }
 
