@@ -116,7 +116,11 @@ export const CATEGORY_SOURCES = {
 };
 
 const ENDPOINTS = {
-  farm: import.meta.env.VITE_FARM_PRICES_URL,
+  // Keyless AGMARKNET (data.gov.in) mirror serving Karnataka mandi prices.
+  // Override with VITE_FARM_PRICES_URL to use the official data.gov.in API
+  // (via your own proxy, so the API key never ships in the app).
+  farm: import.meta.env.VITE_FARM_PRICES_URL ||
+    "https://mandi-api.onrender.com/v1/prices?state=Karnataka&limit=200",
   fuel: import.meta.env.VITE_FUEL_PRICES_URL,
   gold: import.meta.env.VITE_GOLD_PRICES_URL,
   construction: import.meta.env.VITE_CONSTRUCTION_PRICES_URL,
@@ -193,7 +197,8 @@ export function normalizePriceRecord(record, category) {
     ),
 
     unit: String(
-      pick(record, ["unit", "units", "price_unit"]) || ""
+      pick(record, ["unit", "units", "price_unit"]) ||
+      (category === "farm" ? "₹/quintal" : "")
     ),
 
     date: String(
@@ -201,7 +206,8 @@ export function normalizePriceRecord(record, category) {
     ),
 
     source: String(
-      pick(record, ["source", "source_name"]) || ""
+      pick(record, ["source", "source_name"]) ||
+      (category === "farm" ? "AGMARKNET / data.gov.in" : "")
     ),
 
     latitude: numberValue(

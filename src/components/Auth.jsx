@@ -17,28 +17,27 @@ export default function Auth({ onAuthenticated }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
+    let splashDone = false;
+    const timer = setTimeout(() => {
+      splashDone = true;
+      if (auth.currentUser) {
+        onAuthenticated?.();
       } else {
-        setUser(null);
+        setStep((s) => (s === "splash" ? "welcome" : s));
+      }
+    }, 1200);
+
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      if (currentUser && splashDone) {
+        onAuthenticated?.();
       }
     });
 
-    return () => unsubscribe();
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (auth.currentUser) {
-        setUser(auth.currentUser);
-        onAuthenticated?.();
-      } else {
-        setStep("welcome");
-      }
-    }, 5000);
-
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+    };
   }, [onAuthenticated]);
 
   const loginWithGoogle = async () => {
@@ -48,10 +47,6 @@ export default function Auth({ onAuthenticated }) {
       const result = await signInWithPopup(auth, provider);
 
       setUser(result.user);
-      setStep("splash");
-
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-
       onAuthenticated?.();
     } catch (err) {
       console.error(err);

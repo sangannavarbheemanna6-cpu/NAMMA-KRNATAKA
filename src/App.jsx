@@ -3,7 +3,7 @@ import { useEffect, useState, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import ErrorBoundary from "./components/ErrorBoundary";
-import AppLayout from "./layout/AppLayout";
+import AppLayout from "./AppLayout";
 import Auth from "./components/Auth";
 import { initPushNotifications } from "./pushNotifications";
 

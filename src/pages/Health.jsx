@@ -140,7 +140,17 @@ async function fetchOSM(query) {
   throw lastError || new Error("All OpenStreetMap servers unavailable");
 }
 
-function convertResults(elements) {
+function distanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function convertResults(elements, originLat, originLon) {
   const seen = new Set();
 
   return elements.map(item => {
@@ -181,9 +191,12 @@ function convertResults(elements) {
       hours: tags.opening_hours || "",
       type,
       lat,
-      lon
+      lon,
+      distance: Number.isFinite(originLat) && Number.isFinite(originLon)
+        ? distanceKm(originLat, originLon, lat, lon)
+        : null
     };
-  }).filter(Boolean);
+  }).filter(Boolean).sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity));
 }
 
 function normalizeName(value) {
@@ -246,7 +259,11 @@ export default function Health() {
   const [nearbyMode, setNearbyMode] = useState(false);
   const [placeName, setPlaceName] = useState("");
   const [lastSearch, setLastSearch] = useState("");
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("nk_health_favorites") || "[]"); }
+    catch { return []; }
+  });
+  const [visibleCount, setVisibleCount] = useState(50);
 
   const kn = language === "kn";
 
@@ -256,12 +273,13 @@ export default function Health() {
     setLoading(true);
     setError("");
     setFacilities([]);
+    setVisibleCount(50);
     setLastSearch(label);
 
     try {
       const query = makeQuery(lat, lon, radius, selectedCategory);
       const elements = await fetchOSM(query);
-      const results = convertResults(elements);
+      const results = convertResults(elements, lat, lon);
 
       setFacilities(results);
 
@@ -432,11 +450,13 @@ export default function Health() {
   });
 
   const toggleFavorite = id => {
-    setFavorites(old =>
-      old.includes(id)
+    setFavorites(old => {
+      const next = old.includes(id)
         ? old.filter(x => x !== id)
-        : [...old, id]
-    );
+        : [...old, id];
+      try { localStorage.setItem("nk_health_favorites", JSON.stringify(next)); } catch {}
+      return next;
+    });
   };
 
   return (
@@ -598,14 +618,17 @@ export default function Health() {
           </div>
         )}
 
-        {!loading && !error && filtered.map(item => (
+        {!loading && !error && filtered.slice(0, visibleCount).map(item => (
           <article key={item.id} style={styles.facility}>
             <div style={styles.facilityTop}>
               <div style={styles.hospitalIcon}>🏥</div>
 
               <div style={{ flex: 1, minWidth: 0 }}>
                 <b style={styles.facilityName}>{item.name}</b>
-                <div style={styles.type}>{item.type}</div>
+                <div style={styles.type}>
+                  {item.type}
+                  {item.distance != null && ` • ${item.distance < 1 ? Math.round(item.distance * 1000) + " m" : item.distance.toFixed(1) + " km"}`}
+                </div>
               </div>
 
               <button
@@ -661,6 +684,15 @@ export default function Health() {
             </div>
           </article>
         ))}
+
+        {!loading && !error && filtered.length > visibleCount && (
+          <button
+            style={styles.searchButton}
+            onClick={() => setVisibleCount(c => c + 50)}
+          >
+            {title(`Show more (${filtered.length - visibleCount} remaining)`, `ಇನ್ನಷ್ಟು ತೋರಿಸಿ (${filtered.length - visibleCount} ಉಳಿದಿವೆ)`)}
+          </button>
+        )}
 
         {!loading && !error && filtered.length === 0 && facilities.length > 0 && (
           <div style={styles.message}>
