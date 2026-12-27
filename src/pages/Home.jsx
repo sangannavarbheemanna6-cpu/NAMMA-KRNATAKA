@@ -305,6 +305,7 @@ export default function Home() {
         </button>
       ) : null}
 
+      <button type="button" onClick={() => { const text = "NAMMA KARNATAKA - Karnataka Super App: https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/"; if (navigator.share) navigator.share({ title: "NAMMA KARNATAKA", text }); else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }} className="w-full py-4 rounded-2xl bg-yellow-400 text-black font-extrabold shadow-lg">📤 {R("Share App with Friends","ಗೆಳೆಯರಿಗೆ ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ")}</button>
       {/* All services */}
       <section>
         <h3 className="section-title mb-3">
