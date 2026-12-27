@@ -127,6 +127,7 @@ export default function AppLayout() {
             </div>
           ))}
         </div>
+        <a href="https://github.com/sangannavarbheemanna6-cpu/NAMMA-KRNATAKA/issues" target="_blank" rel="noopener" className="inline-block mt-3 px-4 py-2 rounded-full bg-yellow-400 text-black text-sm font-extrabold">💬 Feedback | ಅಭಿಪ್ರಾಯ</a>
         <p className="nk-footer-note">NAMMA KARNATAKA • {R("First People, Then Money","ಮೊದಲು ಜನ, ನಂತರ ಹಣ")} • {R("Population: Govt of India projection, 1 Mar 2026","ಜನಸಂಖ್ಯೆ: ಭಾರತ ಸರ್ಕಾರದ ಅಂದಾಜು, 1 ಮಾರ್ಚ್ 2026")}</p>
       </footer>
 
