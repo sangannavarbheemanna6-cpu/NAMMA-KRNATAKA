@@ -184,7 +184,7 @@ async function handleGold() {
     });
     const html = await res.text();
     const clean = html.replace(/&#x20b9;|&#[0-9]+;/g, "Rs ");
-    const m = clean.match(/stands at\s*<strong>Rs\s*([0-9,]+)<\/strong>\s*per gram for 24 karat[^0-9]*([0-9,]+)[^0-9]*per gram for 22 karat[^0-9]*([0-9,]+)[^0-9]*per gram for 18/i);
+    const m = clean.match(/stands at\s*<strong>Rs\s*([0-9,]+)<\/strong>\s*per gram for 24 karat[\s\S]*?<strong>Rs\s*([0-9,]+)<\/strong>\s*per gram for 22 karat[\s\S]*?<strong>Rs\s*([0-9,]+)<\/strong>\s*per gram for 18/i);
     if (m) {
       records.push(mk("Gold 24K", Number(m[1].replace(/,/g, ""))));
       records.push(mk("Gold 22K", Number(m[2].replace(/,/g, ""))));
@@ -197,9 +197,7 @@ async function handleGold() {
     });
     const html = await res.text();
     const cleanS = html.replace(/&#x20b9;|&#[0-9]+;/g, "Rs ");
-    const m = cleanS.match(/silver price in Bangalore stands at[^0-9]*([0-9,]+(?:\.[0-9]+)?)/i)
-      || cleanS.match(/Silver[^<]*₹\s*([0-9,]+(?:\.[0-9]+)?)\s*\/\s*(?:gm|gram)/i);
-    if (m) records.push(mk("Silver", Number(m[1].replace(/,/g, ""))));
+    const m = cleanS.match(/silver in Bangalore today is\s*<strong>Rs\s*([0-9,]+(?:\.[0-9]+)?)<\/strong>\s*per gram/i);
   } catch {}
   return new Response(JSON.stringify({ records }), {
     status: records.length ? 200 : 502,
