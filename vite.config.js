@@ -23,16 +23,7 @@ export default defineConfig({
       lang: 'en-IN',
       dir: 'ltr',
       categories: ['government', 'utilities', 'news', 'education', 'health'],
-      icons: [
-        { src: '/icon-48.png', sizes: '48x48', type: 'image/png' },
-        { src: '/icon-72.png', sizes: '72x72', type: 'image/png' },
-        { src: '/icon-96.png', sizes: '96x96', type: 'image/png' },
-        { src: '/icon-144.png', sizes: '144x144', type: 'image/png' },
-        { src: '/namma-karnataka-splash.jpeg', sizes: '1024x1024', type: 'image/jpeg', purpose: 'any' },
-        { src: '/icon-192-maskable.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-        { src: '/namma-karnataka-splash.jpeg', sizes: '1024x1024', type: 'image/jpeg', purpose: 'maskable' },
-        { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-      ]
+      icons: [{ src: '/nk-icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: '/nk-icon.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
     },
     workbox: {
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
