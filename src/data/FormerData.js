@@ -121,7 +121,7 @@ const ENDPOINTS = {
   // (via your own proxy, so the API key never ships in the app).
   farm: import.meta.env.VITE_FARM_PRICES_URL ||
     "https://mandi-api.onrender.com/v1/prices?state=Karnataka&limit=200",
-  fuel: import.meta.env.VITE_FUEL_PRICES_URL,
+  fuel: null, // handled by fetchFuelPrices (/api/fuel Worker route)
   gold: import.meta.env.VITE_GOLD_PRICES_URL,
   construction: import.meta.env.VITE_CONSTRUCTION_PRICES_URL,
   grocery: import.meta.env.VITE_GROCERY_PRICES_URL,
@@ -338,7 +338,18 @@ async function fetchConstructionPrices() {
   ];
 }
 
+
+async function fetchFuelPrices(signal) {
+  const url = import.meta.env.VITE_FUEL_PRICES_URL || "/api/fuel";
+  const data = await fetchJson(url, signal);
+  const rows = Array.isArray(data) ? data : data.records;
+  if (!Array.isArray(rows)) throw new Error("Invalid fuel response");
+  return rows.map((row) => normalizePriceRecord(row, "fuel"))
+    .filter((row) => row.item && row.price !== null);
+}
+
 const LIVE_FETCHERS = {
+  fuel: fetchFuelPrices,
   construction: fetchConstructionPrices,
   gold: fetchGoldPrices,
   currency: fetchCurrencyPrices,
