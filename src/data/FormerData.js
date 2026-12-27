@@ -220,8 +220,123 @@ export function normalizePriceRecord(record, category) {
   };
 }
 
+
+/* ---- Live keyless sources (real data only) ---- */
+async function fetchJson(url, signal) {
+  const r = await fetch(url, { headers: { Accept: "application/json" }, signal });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+async function usdInr(signal) {
+  const d = await fetchJson(
+    "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR,GBP,JPY,AUD,CAD,SGD",
+    signal
+  );
+  return d; // { date, rates: { INR, EUR, ... } } per 1 USD
+}
+
+async function fetchGoldPrices(signal) {
+  const [fx, gold, silver, platinum] = await Promise.all([
+    usdInr(signal),
+    fetchJson("https://api.gold-api.com/price/XAU", signal),
+    fetchJson("https://api.gold-api.com/price/XAG", signal),
+    fetchJson("https://api.gold-api.com/price/XPT", signal),
+  ]);
+  const inr = fx.rates.INR;
+  const perGram = (usdPerOz) => (usdPerOz * inr) / 31.1034768;
+  const g24 = perGram(gold.price);
+  const date = (gold.updatedAt || "").slice(0, 10);
+  const mk = (item, price) => ({
+    id: "gold-" + item, category: "gold", item, variety: "",
+    market: "International spot (converted)", district: "",
+    price: Math.round(price), minPrice: null, maxPrice: null,
+    modalPrice: Math.round(price), unit: "₹/gram", date,
+    source: "Gold-API spot × USD/INR (ECB)", latitude: null, longitude: null,
+  });
+  return [
+    mk("Gold 24K", g24),
+    mk("Gold 22K", g24 * 22 / 24),
+    mk("Gold 18K", g24 * 18 / 24),
+    mk("Silver", perGram(silver.price)),
+    mk("Platinum", perGram(platinum.price)),
+  ];
+}
+
+async function fetchCurrencyPrices(signal) {
+  const fx = await usdInr(signal);
+  const names = { USD: "USD", EUR: "EUR", GBP: "GBP", JPY: "JPY (per 100)", AUD: "AUD", CAD: "CAD", SGD: "SGD" };
+  return Object.keys(names).map((code) => {
+    const perUsd = code === "USD" ? 1 : fx.rates[code];
+    let inrPerUnit = fx.rates.INR / perUsd;
+    if (code === "JPY") inrPerUnit *= 100;
+    return {
+      id: "currency-" + code, category: "currency", item: names[code],
+      variety: "", market: "ECB reference rate", district: "",
+      price: Math.round(inrPerUnit * 100) / 100,
+      minPrice: null, maxPrice: null,
+      modalPrice: Math.round(inrPerUnit * 100) / 100,
+      unit: "₹", date: fx.date || "",
+      source: "Frankfurter / European Central Bank",
+      latitude: null, longitude: null,
+    };
+  });
+}
+
+async function fetchMetalPrices(signal) {
+  const [fx, copper] = await Promise.all([
+    usdInr(signal),
+    fetchJson("https://api.gold-api.com/price/HG", signal),
+  ]);
+  // HG is USD per pound -> INR per kg
+  const inrPerKg = copper.price * fx.rates.INR * 2.20462;
+  return [{
+    id: "metals-copper", category: "metals", item: "Copper",
+    variety: "", market: "International spot (converted)", district: "",
+    price: Math.round(inrPerKg), minPrice: null, maxPrice: null,
+    modalPrice: Math.round(inrPerKg), unit: "₹/kg",
+    date: (copper.updatedAt || "").slice(0, 10),
+    source: "Gold-API spot × USD/INR (ECB)",
+    latitude: null, longitude: null,
+  }];
+}
+
+const GROCERY_COMMODITIES = [
+  "Rice", "Wheat", "Tur", "Bengal Gram", "Green Gram", "Black Gram",
+  "Sugar", "Onion", "Potato", "Tomato", "Groundnut", "Sunflower",
+];
+
+async function fetchGroceryPrices(signal) {
+  const farm = await fetchCategoryPrices("farm", { signal });
+  const wanted = GROCERY_COMMODITIES.map((c) => c.toLowerCase());
+  return farm.records
+    .filter((r) => wanted.some((w) => r.item.toLowerCase().includes(w)))
+    .map((r) => ({ ...r, id: "grocery-" + r.id, category: "grocery" }));
+}
+
+const LIVE_FETCHERS = {
+  gold: fetchGoldPrices,
+  currency: fetchCurrencyPrices,
+  metals: fetchMetalPrices,
+  grocery: fetchGroceryPrices,
+};
+
 export async function fetchCategoryPrices(category, options = {}) {
   const endpoint = ENDPOINTS[category];
+
+  if (!endpoint && LIVE_FETCHERS[category]) {
+    try {
+      const records = await LIVE_FETCHERS[category](options.signal);
+      return {
+        category,
+        status: records.length ? "success" : "empty",
+        records,
+      };
+    } catch (error) {
+      if (error.name === "AbortError") throw error;
+      return { category, status: "unavailable", records: [] };
+    }
+  }
 
   if (!endpoint) {
     return {
