@@ -203,7 +203,7 @@ export default function Home() {
         : fToday[0].f
       : "";
 
-  const [live, setLive] = useState({ temp: null, gold: null, silver: null, petrol: null, diesel: null });
+  const [live, setLive] = useState({ temp: null, gold: null, silver: null, petrol: null, diesel: null, mandi: null });
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -222,6 +222,12 @@ export default function Home() {
         const gold = g.records?.find(r => r.item === "Gold 24K")?.price;
         const silver = g.records?.find(r => r.item === "Silver")?.price;
         if (alive) setLive(s => ({ ...s, gold, silver }));
+      } catch {}
+      try {
+        const m = await fetch("https://mandi-api.onrender.com/v1/prices?state=Karnataka&limit=200").then(r => r.json());
+        const rows = (m.data || []).filter(x => x.modal_price);
+        const top = rows.sort((a,b)=>b.modal_price-a.modal_price)[0];
+        if (alive && top) setLive(s => ({ ...s, mandi: top }));
       } catch {}
     })();
     return () => { alive = false; };
@@ -290,6 +296,14 @@ export default function Home() {
           </button>
         </div>
       </section>
+
+      {live.mandi ? (
+        <button type="button" onClick={() => nav("/market-prices")} className="w-full text-left nk-hero p-5">
+          <p className="text-[11px] font-bold tracking-widest text-yellow-300">🌾 {R("TOP MANDI PRICE TODAY","ಇಂದಿನ ಟಾಪ್ ಮಂಡಿ ಬೆಲೆ")}</p>
+          <p className="text-xl font-extrabold mt-2">{live.mandi.commodity} — ₹{Number(live.mandi.modal_price).toLocaleString("en-IN")}/quintal</p>
+          <p className="text-sm text-orange-100 mt-1">{live.mandi.market}, {live.mandi.district} • {live.mandi.arrival_date}</p>
+        </button>
+      ) : null}
 
       {/* All services */}
       <section>

@@ -185,6 +185,7 @@ export default function Weather(){
         </div>
       </div>
 
+      {fc.length>0?<div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700"><h3 className="font-bold text-gray-800 dark:text-gray-100 mb-2">🌾 {R("Farmer Advisory","ರೈತ ಸಲಹೆ")}</h3><p className="text-sm text-gray-700 dark:text-gray-300">{(fc[0].rain||0)>=50?R("Rain chance is high today ("+fc[0].rain+"%). Avoid spraying pesticide/fertilizer today.","ಇಂದು ಮಳೆ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು ("+fc[0].rain+"%). ಇಂದು ಸಿಂಪರಣೆ ಮಾಡಬೇಡಿ."):(fc[0].rain||0)>=25?R("Some rain chance today ("+fc[0].rain+"%). Spray early morning only if needed.","ಇಂದು ಸ್ವಲ್ಪ ಮಳೆ ಸಾಧ್ಯತೆ ("+fc[0].rain+"%). ಬೇಕಾದರೆ ಬೆಳಿಗ್ಗೆ ಮಾತ್ರ ಸಿಂಪರಿಸಿ."):R("Rain chance is low today ("+(fc[0].rain||0)+"%). Good day for spraying and field work.","ಇಂದು ಮಳೆ ಸಾಧ್ಯತೆ ಕಡಿಮೆ ("+(fc[0].rain||0)+"%). ಸಿಂಪರಣೆ ಮತ್ತು ಹೊಲದ ಕೆಲಸಕ್ಕೆ ಒಳ್ಳೆಯ ದಿನ.")}</p></div>:null}
       {fc.length>0?<div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700">
         <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-3">{R(TR.en.forecast,TR.kn.forecast)}</h3>
         <div className="space-y-1">
