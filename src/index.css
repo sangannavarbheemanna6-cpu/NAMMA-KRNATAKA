@@ -420,7 +420,7 @@
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
   background: linear-gradient(90deg, var(--nk-yellow) 0 50%, var(--nk-red) 50% 100%);
 }
-.nk-live-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nk-live-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .nk-live-card {
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
   border-radius: 16px; padding: 10px 6px; text-align: center; backdrop-filter: blur(8px);

@@ -203,7 +203,7 @@ export default function Home() {
         : fToday[0].f
       : "";
 
-  const [live, setLive] = useState({ temp: null, gold: null, petrol: null, diesel: null });
+  const [live, setLive] = useState({ temp: null, gold: null, silver: null, petrol: null, diesel: null });
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -218,12 +218,10 @@ export default function Home() {
         if (alive) setLive(s => ({ ...s, petrol, diesel }));
       } catch {}
       try {
-        const [g, fx] = await Promise.all([
-          fetch("https://api.gold-api.com/price/XAU").then(r => r.json()),
-          fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR").then(r => r.json()),
-        ]);
-        const perTola = Math.round((g.price / 31.1035) * fx.rates.INR * 11.6638);
-        if (alive) setLive(s => ({ ...s, gold: perTola }));
+        const g = await fetch("/api/gold").then(r => r.json());
+        const gold = g.records?.find(r => r.item === "Gold 24K")?.price;
+        const silver = g.records?.find(r => r.item === "Silver")?.price;
+        if (alive) setLive(s => ({ ...s, gold, silver }));
       } catch {}
     })();
     return () => { alive = false; };
@@ -277,6 +275,10 @@ export default function Home() {
           <button type="button" className="nk-live-card" onClick={() => nav("/market-prices")}>
             <div className="v">{live.gold ? "₹" + live.gold.toLocaleString("en-IN") : "—"}</div>
             <div className="l">🥇 {R("Gold /tola", "ಚಿನ್ನ /ತೊಲ")}</div>
+          </button>
+          <button type="button" className="nk-live-card" onClick={() => nav("/market-prices")}>
+            <div className="v">{live.silver ? "₹" + live.silver.toLocaleString("en-IN") : "—"}</div>
+            <div className="l">🥈 {R("Silver /tola", "ಬೆಳ್ಳಿ /ತೊಲ")}</div>
           </button>
           <button type="button" className="nk-live-card" onClick={() => nav("/market-prices")}>
             <div className="v">{live.petrol ? "₹" + live.petrol : "—"}</div>
