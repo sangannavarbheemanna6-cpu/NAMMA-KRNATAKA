@@ -247,11 +247,12 @@ async function fetchGoldPrices(signal) {
   const perGram = (usdPerOz) => (usdPerOz * inr) / 31.1034768;
   const g24 = perGram(gold.price);
   const date = (gold.updatedAt || "").slice(0, 10);
-  const mk = (item, price) => ({
+  // Karnataka quotes gold/silver per tola (10 gram)
+  const mk = (item, pricePerGram) => ({
     id: "gold-" + item, category: "gold", item, variety: "",
     market: "International spot (converted)", district: "",
-    price: Math.round(price), minPrice: null, maxPrice: null,
-    modalPrice: Math.round(price), unit: "₹/gram", date,
+    price: Math.round(pricePerGram * 10), minPrice: null, maxPrice: null,
+    modalPrice: Math.round(pricePerGram * 10), unit: "₹/tola (10g)", date,
     source: "Gold-API spot × USD/INR (ECB)", latitude: null, longitude: null,
   });
   return [
