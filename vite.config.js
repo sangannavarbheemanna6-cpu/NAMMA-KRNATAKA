@@ -36,10 +36,10 @@ export default defineConfig({
     },
     workbox: {
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-      globPatterns: ['**/*.{js,css,html,svg,png,json}'],
+      globPatterns: ['**/*.{js,css,html}'],
       runtimeCaching: [
         { urlPattern: /open-meteo/, handler: 'NetworkFirst', options: { cacheName: 'weather', expiration: { maxAgeSeconds: 1800 } } },
-        { urlPattern: /rss2json/, handler: 'NetworkFirst', options: { cacheName: 'news', expiration: { maxAgeSeconds: 600 } } },
+        { urlPattern: /api\/rss/, handler: 'NetworkFirst', options: { cacheName: 'news', expiration: { maxAgeSeconds: 600 } } },
         { urlPattern: /overpass-api/, handler: 'NetworkFirst', options: { cacheName: 'osm', expiration: { maxAgeSeconds: 3600 } } },
         { urlPattern: /fonts\.googleapis/, handler: 'CacheFirst', options: { cacheName: 'fonts', expiration: { maxAgeSeconds: 2592000 } } },
         { urlPattern: /fonts\.gstatic/, handler: 'CacheFirst', options: { cacheName: 'fonts-static', expiration: { maxAgeSeconds: 2592000 } } }
