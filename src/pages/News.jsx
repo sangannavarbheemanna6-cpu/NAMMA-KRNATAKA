@@ -603,6 +603,15 @@ export default function News() {
         </div>
       </div>
 
+      <div className="flex gap-2 overflow-x-auto pb-2 mb-2" style={{scrollbarWidth:"none"}}>
+        {["All Districts","Bengaluru","Mysuru","Hubballi","Mangaluru","Belagavi","Kalaburagi","Davanagere","Shivamogga","Tumakuru","Vijayapura","Ballari","Udupi","Koppal","Raichur","Hassan","Mandya"].map((d) => (
+          <button key={d} type="button" onClick={() => { setSearchQuery(d === "All Districts" ? "" : d); setShowSearch(d !== "All Districts"); }}
+            className={"shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border " + ((d === "All Districts" && !searchQuery) || searchQuery === d ? "bg-yellow-400 text-black border-yellow-400" : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700")}>
+            📍 {d}
+          </button>
+        ))}
+      </div>
+
       {/* ── Search bar ── */}
       {showSearch && (
         <div className="mb-3 animate-fadeIn">
