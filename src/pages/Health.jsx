@@ -50,6 +50,7 @@ const CATEGORIES = [
   { id: "doctors", en: "Doctors", kn: "ವೈದ್ಯರು" },
   { id: "dentist", en: "Dental Clinics", kn: "ದಂತ ಚಿಕಿತ್ಸಾಲಯ" },
   { id: "lab", en: "Diagnostic Labs", kn: "ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಲ್ಯಾಬ್" },
+  { id: "blood_bank", en: "🩸 Blood Banks", kn: "🩸 ರಕ್ತ ಬ್ಯಾಂಕ್‌ಗಳು" },
   { id: "health_centre", en: "Health Centres", kn: "ಆರೋಗ್ಯ ಕೇಂದ್ರಗಳು" }
 ];
 
@@ -80,6 +81,11 @@ const CATEGORY_QUERIES = {
   `,
   lab: `
     nwr["healthcare"="laboratory"]AREA;
+  `,
+  blood_bank: `
+    nwr["healthcare"="blood_bank"]AREA;
+    nwr["amenity"="blood_bank"]AREA;
+    nwr["name"~"blood bank",i]AREA;
   `,
   health_centre: `
     nwr["healthcare"~"^(health_centre|centre)$"]AREA;
