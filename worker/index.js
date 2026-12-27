@@ -70,12 +70,25 @@ async function handleFuel() {
 // Bengaluru Traffic Police publishes advisories on its website/app/X with no
 // public API, so we surface real, dated reports (source + time shown in app)
 // and keep official links in the app. No sample/fabricated alerts.
-const TRAFFIC_FEEDS = [
-  "https://news.google.com/rss/search?q=%22Bengaluru%20traffic%20police%22%20advisory%20OR%20diversion%20OR%20restriction&hl=en-IN&gl=IN&ceid=IN:en",
-  "https://news.google.com/rss/search?q=Karnataka%20highway%20traffic%20diversion%20OR%20%22road%20closed%22%20OR%20congestion&hl=en-IN&gl=IN&ceid=IN:en",
-  "https://news.google.com/rss/search?q=Bengaluru%20traffic%20jam%20OR%20%22slow-moving%20traffic%22%20OR%20%22traffic%20restriction%22&hl=en-IN&gl=IN&ceid=IN:en",
+const TRAFFIC_CITIES = [
+  { district: "bengaluru-urban", query: '"Bengaluru traffic" advisory OR diversion OR congestion OR "heavy traffic"' },
+  { district: "mysuru", query: '"Mysuru traffic" OR "Mysore traffic" diversion OR congestion OR advisory' },
+  { district: "dharwad", query: '"Hubballi traffic" OR "Hubli traffic" OR "Dharwad traffic" diversion OR congestion' },
+  { district: "dakshina-kannada", query: '"Mangaluru traffic" OR "Mangalore traffic" diversion OR congestion OR jam' },
+  { district: "belagavi", query: '"Belagavi traffic" OR "Belgaum traffic" diversion OR congestion' },
+  { district: "kalaburagi", query: '"Kalaburagi traffic" OR "Gulbarga traffic" diversion OR congestion' },
+  { district: "davanagere", query: '"Davanagere traffic" diversion OR congestion OR jam' },
+  { district: "shivamogga", query: '"Shivamogga traffic" OR "Shimoga traffic" diversion OR congestion' },
+  { district: "tumakuru", query: '"Tumakuru traffic" OR "Tumkur traffic" diversion OR congestion OR highway' },
+  { district: "vijayapura", query: '"Vijayapura traffic" OR "Bijapur traffic" diversion OR congestion' },
+  { district: "ballari", query: '"Ballari traffic" OR "Bellary traffic" diversion OR congestion' },
+  { district: "udupi", query: '"Udupi traffic" diversion OR congestion OR jam' },
 ];
-const TRAFFIC_KEYWORDS = /advisory|diversion|congestion|heavy traffic|road closed|restriction|parking ban|traffic jam|slow-moving|alternate route|alternative route/i;
+const TRAFFIC_FEEDS = TRAFFIC_CITIES.map(c => ({
+  district: c.district,
+  url: "https://news.google.com/rss/search?q=" + encodeURIComponent(c.query) + "&hl=en-IN&gl=IN&ceid=IN:en",
+}));
+const TRAFFIC_KEYWORDS = /traffic|jam|congestion|diversion|advisory|blocked|road closed|restriction|slow-moving|parking ban/i;
 
 function decodeXml(s) {
   return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -100,7 +113,7 @@ async function handleTraffic() {
   const cutoff = Date.now() - 4 * 24 * 3600 * 1000;
   for (const feed of TRAFFIC_FEEDS) {
     try {
-      const res = await fetch(feed, { headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" } });
+      const res = await fetch(feed.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" } });
       if (!res.ok) continue;
       const xml = await res.text();
       for (const block of xml.match(/<item>[\s\S]*?<\/item>/g) || []) {
@@ -120,7 +133,7 @@ async function handleTraffic() {
           descriptionEn: "Live traffic update reported by " + source + ". Tap the source link for full details and follow traffic police instructions.",
           descriptionKn: source + " ವರದಿ ಮಾಡಿದ ನೇರ ಸಂಚಾರ ಮಾಹಿತಿ. ಪೂರ್ಣ ವಿವರಕ್ಕೆ ಮೂಲ ಲಿಂಕ್ ಒತ್ತಿ, ಸಂಚಾರ ಪೊಲೀಸರ ಸೂಚನೆ ಪಾಲಿಸಿ.",
           category: classifyTraffic(cleanTitle),
-          district: /mysuru|mysore/i.test(cleanTitle) ? "mysuru" : "bengaluru-urban",
+          district: feed.district,
           publishedAt: new Date(pub).toISOString(),
           activeUntil: new Date(pub + 48 * 3600 * 1000).toISOString(),
           sourceName: source,
@@ -130,7 +143,7 @@ async function handleTraffic() {
     } catch { /* one feed failing should not hide the other */ }
   }
   items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-  return new Response(JSON.stringify({ items: items.slice(0, 30) }), {
+  return new Response(JSON.stringify({ items: items.slice(0, 60) }), {
     status: items.length ? 200 : 502,
     headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=900" },
   });

@@ -58,6 +58,22 @@ const validAlert = (a) => {
   );
 };
 
+
+const CITY_TRAFFIC = [
+  { id: "bengaluru-urban", en: "Bengaluru", kn: "ಬೆಂಗಳೂರು", lat: 12.9716, lng: 77.5946 },
+  { id: "mysuru", en: "Mysuru", kn: "ಮೈಸೂರು", lat: 12.2958, lng: 76.6394 },
+  { id: "dharwad", en: "Hubballi-Dharwad", kn: "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ", lat: 15.3647, lng: 75.1240 },
+  { id: "dakshina-kannada", en: "Mangaluru", kn: "ಮಂಗಳೂರು", lat: 12.9141, lng: 74.8560 },
+  { id: "belagavi", en: "Belagavi", kn: "ಬೆಳಗಾವಿ", lat: 15.8497, lng: 74.4977 },
+  { id: "kalaburagi", en: "Kalaburagi", kn: "ಕಲಬುರಗಿ", lat: 17.3297, lng: 76.8343 },
+  { id: "davanagere", en: "Davanagere", kn: "ದಾವಣಗೆರೆ", lat: 14.4644, lng: 75.9218 },
+  { id: "shivamogga", en: "Shivamogga", kn: "ಶಿವಮೊಗ್ಗ", lat: 13.9299, lng: 75.5681 },
+  { id: "tumakuru", en: "Tumakuru", kn: "ತುಮಕೂರು", lat: 13.3392, lng: 77.1140 },
+  { id: "vijayapura", en: "Vijayapura", kn: "ವಿಜಯಪುರ", lat: 16.8302, lng: 75.7100 },
+  { id: "ballari", en: "Ballari", kn: "ಬಳ್ಳಾರಿ", lat: 15.1394, lng: 76.9214 },
+  { id: "udupi", en: "Udupi", kn: "ಉಡುಪಿ", lat: 13.3409, lng: 74.7421 },
+];
+
 export default function Traffic() {
   const navigate = useNavigate();
 
@@ -185,8 +201,9 @@ export default function Traffic() {
     c => c.id === "all" || alerts.some(a => a.category === c.id)
   );
 
+  const MAIN_CITIES = ["bengaluru-urban","mysuru","dharwad","dakshina-kannada","belagavi","kalaburagi","davanagere","shivamogga","tumakuru","vijayapura","ballari","udupi"];
   const selectedDistricts = districts.filter(
-    d => d.id === "all" || alerts.some(a => a.district === d.id)
+    d => d.id === "all" || MAIN_CITIES.includes(d.id)
   );
 
   return (
@@ -379,6 +396,32 @@ export default function Traffic() {
           </article>
         );
       })}
+
+
+      {/* City-wise live traffic map */}
+      <div className="mt-5 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 p-4">
+        <h2 className="text-sm font-bold mb-1 text-gray-700 dark:text-gray-200">
+          🗺️ {text("City-wise Live Traffic Map", "ನಗರವಾರು ನೇರ ಸಂಚಾರ ನಕ್ಷೆ")}
+        </h2>
+        <p className="text-xs text-gray-500 mb-3">
+          {text("Tap your city to see live road congestion (green = free, red = jam).", "ನಿಮ್ಮ ನಗರ ಒತ್ತಿ ನೇರ ರಸ್ತೆ ದಟ್ಟಣೆ ನೋಡಿ (ಹಸಿರು = ಮುಕ್ತ, ಕೆಂಪು = ಜಾಮ್).")}
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {CITY_TRAFFIC.map(city => (
+            <a
+              key={city.id}
+              href={`https://www.google.com/maps/@${city.lat},${city.lng},12z/data=!5m1!1e1`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setDistrict(city.id)}
+              className="flex items-center justify-between px-3 py-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 border dark:border-gray-700 text-sm font-semibold text-gray-800 dark:text-gray-100"
+            >
+              {text(city.en, city.kn)}
+              <HiExternalLink className="text-primary-600 dark:text-primary-400" />
+            </a>
+          ))}
+        </div>
+      </div>
 
       {/* Official sources */}
       <div className="mt-5 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 p-4">
