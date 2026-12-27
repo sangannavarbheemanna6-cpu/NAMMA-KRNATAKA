@@ -107,6 +107,7 @@ export default function AppLayout() {
       </main>
 
 
+      <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed right-4 bottom-24 z-50 w-11 h-11 rounded-full bg-yellow-400 text-black font-extrabold shadow-lg">↑</button>
       <footer className="nk-footer">
         <div className="nk-footer-grid">
           <div><div className="nk-footer-v">6.90 {R("crore","ಕೋಟಿ")}</div><div className="nk-footer-l">🟡🔴 {R("Karnataka Population (2026 est.)","ಕರ್ನಾಟಕ ಜನಸಂಖ್ಯೆ (2026 ಅಂದಾಜು)")}</div></div>
