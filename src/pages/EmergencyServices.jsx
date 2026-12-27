@@ -6,6 +6,7 @@ const CATS=[
 {n:"100",d:"Police",dk:"ಪೊಲೀಸ್",tel:"100"},
 {n:"101",d:"Fire Service",dk:"ಅಗ್ನಿಶಾಮಕ ಸೇವೆ",tel:"101"},
 {n:"108",d:"Ambulance",dk:"ಆಂಬುಲೆನ್ಸ್",tel:"108"},
+{n:"1930",d:"Cyber Crime Helpline",dk:"ಸೈಬರ್ ಅಪರಾಧ ಸಹಾಯವಾಣಿ",tel:"1930"},
 {n:"1075",d:"National Health Helpline",dk:"ರಾಷ್ಟ್ರೀಯ ಆರೋಗ್ಯ ಸಹಾಯವಾಣಿ",tel:"1075"}
 ]},
 {id:"women",en:"Women & Children",kn:"ಮಹಿಳೆಯರು & ಮಕ್ಕಳು",nums:[
@@ -34,7 +35,7 @@ export default function EmergencyServices(){const n=useNavigate();const[l,sl]=us
 
 return<div className="max-w-2xl mx-auto px-4 py-4"><div className="flex items-center gap-3 mb-4"><button onClick={()=>n("/")} className="w-9 h-9 rounded-lg bg-white dark:bg-gray-800 shadow-sm border dark:border-gray-700 flex items-center justify-center text-gray-500"><HiArrowLeft size={18}/></button><h1 className="text-lg font-bold text-gray-800 dark:text-gray-100">{R(T.en.t,T.kn.t)}</h1></div>
 
-<a href="tel:112" className="block bg-gradient-to-br from-red-500 to-red-700 rounded-2xl p-6 text-white shadow-lg mb-4 hover:shadow-xl transition-shadow"><div className="flex items-center justify-between"><div><h2 className="text-lg font-bold">{R(T.en.sos,T.kn.sos)}</h2><p className="text-red-100 text-xs mt-1">{R(T.en.sosDesc,T.kn.sosDesc)}</p></div><div className="bg-white/20 rounded-xl p-4 backdrop-blur-sm text-center"><div className="text-2xl">📞</div><p className="text-xs font-bold mt-1">112</p></div></div></a>
+<a href="tel:112" className="block nk-hero p-6 mb-4"><div className="flex items-center justify-between"><div><h2 className="text-lg font-bold">{R(T.en.sos,T.kn.sos)}</h2><p className="text-red-100 text-xs mt-1">{R(T.en.sosDesc,T.kn.sosDesc)}</p></div><div className="bg-white/20 rounded-xl p-4 backdrop-blur-sm text-center"><div className="text-2xl">📞</div><p className="text-xs font-bold mt-1">112</p></div></div></a>
 
 <div className="flex gap-1.5 mb-4 overflow-x-auto scrollbar-none pb-1">{CATS.map(c=><button key={c.id} onClick={()=>sa(c.id)} className={"flex-shrink-0 px-4 py-2 rounded-lg text-sm font-medium transition-all "+(ac===c.id?"bg-red-600 text-white shadow":"bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border dark:border-gray-700")}>{R(c.en,c.kn)}</button>)}</div>
 

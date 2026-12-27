@@ -14,7 +14,7 @@ useEffect(function(){var h=function(e){slg(e.detail)};window.addEventListener("l
 var tfav=function(id){var nf;if(favs.includes(id))nf=favs.filter(function(f){return f!==id});else nf=[...favs,id];sfv(nf);sf(nf)};
 var open=function(s){var nu=[s.id].concat(used.filter(function(u){return u!==s.id}));sused(nu);sru(nu);window.open(s.url,"_blank")};
 var filt=services.filter(function(s){var ql=q.toLowerCase();var m=s.en.toLowerCase().includes(ql)||s.kn.includes(q);if(cat!=="all")m=m&&s.cat===cat;return m});
-var rf=function(){var u=lr();fv=lf();sused(u);sfv(fv)};
+var rf=function(){var u=lr();var fv=lf();sused(u);sfv(fv)};
 var showF=favs.length>0&&cat==="all"&&!q;
 var flt=filt;if(showF)flt=flt.filter(function(s){return favs.includes(s.id)}).concat(flt.filter(function(s){return !favs.includes(s.id)}));
 return<div className="max-w-4xl mx-auto px-4 py-4">
