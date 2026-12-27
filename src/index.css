@@ -472,3 +472,7 @@ body{background:linear-gradient(180deg,#eef7ee 0%,#f7f3e3 55%,#fdf8e7 100%)}
 .bg-gray-50,.bg-slate-50{background-color:#f3f7ec!important}
 .bg-gray-100,.bg-slate-100{background-color:#e9f2df!important}
 main{background:linear-gradient(180deg,rgba(232,245,233,.65),rgba(255,248,225,.65))}
+
+/* Header below phone status bar / notch */
+.nk-header{padding-top:env(safe-area-inset-top,0px)}
+@supports not (padding-top:env(safe-area-inset-top)){.nk-header{padding-top:12px}}
