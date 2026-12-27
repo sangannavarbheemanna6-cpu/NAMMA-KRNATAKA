@@ -453,3 +453,15 @@ body{background:linear-gradient(180deg,#eef7ee 0%,#f7f3e3 55%,#fdf8e7 100%)}
 .nk-splash-bar span{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ffd400,#e4002b);animation:nkLoad 1.2s ease-in-out infinite}
 @keyframes nkPop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes nkLoad{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+
+/* Premium auth (no white anywhere) */
+.nk-auth{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1d6b45 0%,#0b3d27 45%,#062417 100%)}
+.nk-auth-card{width:100%;max-width:420px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,0,.35);border-radius:28px;padding:34px 26px;backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.nk-auth-logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:3px solid #ffd400;margin:0 auto 16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.nk-auth-title{color:#fff;font-size:26px;font-weight:900;letter-spacing:.5px}
+.nk-auth-welcome{color:#ffe98a;font-size:22px;font-weight:800;margin-top:14px}
+.nk-auth-sub{color:#cdeeda;font-size:17px;font-weight:700;margin-top:2px}
+.nk-auth-text{color:#eafff2;font-size:16px;margin-top:26px}
+.nk-auth-muted{color:#b9d9c6;font-size:14px;margin-top:8px;font-weight:600}
+.nk-auth-btn{margin-top:30px;width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(90deg,#ffd400,#ffb300);color:#231a00;font-size:17px;font-weight:900;box-shadow:0 14px 34px rgba(255,180,0,.35);cursor:pointer}
+.nk-auth-btn:active{transform:scale(.98)}
