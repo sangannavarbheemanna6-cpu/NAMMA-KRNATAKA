@@ -71,22 +71,22 @@ async function handleFuel() {
 // public API, so we surface real, dated reports (source + time shown in app)
 // and keep official links in the app. No sample/fabricated alerts.
 const TRAFFIC_CITIES = [
-  { district: "bengaluru-urban", query: '"Bengaluru traffic" advisory OR diversion OR congestion OR "heavy traffic"' },
-  { district: "mysuru", query: '"Mysuru traffic" OR "Mysore traffic" diversion OR congestion OR advisory' },
-  { district: "dharwad", query: '"Hubballi traffic" OR "Hubli traffic" OR "Dharwad traffic" diversion OR congestion' },
-  { district: "dakshina-kannada", query: '"Mangaluru traffic" OR "Mangalore traffic" diversion OR congestion OR jam' },
-  { district: "belagavi", query: '"Belagavi traffic" OR "Belgaum traffic" diversion OR congestion' },
-  { district: "kalaburagi", query: '"Kalaburagi traffic" OR "Gulbarga traffic" diversion OR congestion' },
-  { district: "davanagere", query: '"Davanagere traffic" diversion OR congestion OR jam' },
-  { district: "shivamogga", query: '"Shivamogga traffic" OR "Shimoga traffic" diversion OR congestion' },
-  { district: "tumakuru", query: '"Tumakuru traffic" OR "Tumkur traffic" diversion OR congestion OR highway' },
-  { district: "vijayapura", query: '"Vijayapura traffic" OR "Bijapur traffic" diversion OR congestion' },
-  { district: "ballari", query: '"Ballari traffic" OR "Bellary traffic" diversion OR congestion' },
-  { district: "udupi", query: '"Udupi traffic" diversion OR congestion OR jam' },
+  { district: "bengaluru-urban", query: "Bengaluru traffic advisory diversion congestion" },
+  { district: "mysuru", query: "Mysuru traffic advisory diversion congestion" },
+  { district: "dharwad", query: "Hubballi traffic advisory diversion congestion" },
+  { district: "dakshina-kannada", query: "Mangaluru traffic advisory diversion congestion" },
+  { district: "belagavi", query: "Belagavi traffic advisory diversion congestion" },
+  { district: "kalaburagi", query: "Kalaburagi traffic advisory diversion congestion" },
+  { district: "davanagere", query: "Davanagere traffic advisory diversion congestion" },
+  { district: "shivamogga", query: "Shivamogga traffic advisory diversion congestion" },
+  { district: "tumakuru", query: "Tumakuru traffic advisory diversion congestion" },
+  { district: "vijayapura", query: "Vijayapura traffic advisory diversion congestion" },
+  { district: "ballari", query: "Ballari traffic advisory diversion congestion" },
+  { district: "udupi", query: "Udupi traffic advisory diversion congestion" },
 ];
 const TRAFFIC_FEEDS = TRAFFIC_CITIES.map(c => ({
   district: c.district,
-  url: "https://news.google.com/rss/search?q=" + encodeURIComponent(c.query) + "&hl=en-IN&gl=IN&ceid=IN:en",
+  url: "https://www.bing.com/news/search?q=" + encodeURIComponent(c.query.replace(/"/g, "")) + "&format=RSS",
 }));
 const TRAFFIC_KEYWORDS = /traffic|jam|congestion|diversion|advisory|blocked|road closed|restriction|slow-moving|parking ban/i;
 
@@ -110,7 +110,7 @@ function classifyTraffic(title) {
 async function handleTraffic() {
   const items = [];
   const seen = new Set();
-  const cutoff = Date.now() - 4 * 24 * 3600 * 1000;
+  const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
   await Promise.all(TRAFFIC_FEEDS.map(async (feed) => {
     try {
       const res = await fetch(feed.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" } });
@@ -120,7 +120,7 @@ async function handleTraffic() {
         const title = decodeXml((block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
         const link = decodeXml((block.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
         const pub = Date.parse((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "");
-        const source = decodeXml((block.match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1] || "News report");
+        const source = decodeXml((block.match(/<News:Source>([\s\S]*?)<\/News:Source>/) || [])[1] || "News report");
         if (!title || !link || !Number.isFinite(pub) || pub < cutoff) continue;
         if (!TRAFFIC_KEYWORDS.test(title)) continue;
         const cleanTitle = title.replace(/\s+-\s+[^-]+$/, "").trim();
