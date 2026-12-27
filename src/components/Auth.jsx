@@ -68,12 +68,13 @@ export default function Auth({ onAuthenticated }) {
 
   if (step === "splash") {
     return (
-      <div className="fixed inset-0 bg-white flex items-center justify-center">
-        <img
-          src="/namma-karnataka-splash.jpeg"
-          alt="NAMMA KARNATAKA"
-          className="max-w-full max-h-full object-contain"
-        />
+      <div className="nk-splash">
+        <div className="nk-splash-glow" />
+        <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-splash-img" />
+        <h1 className="nk-splash-title">NAMMA KARNATAKA</h1>
+        <p className="nk-splash-sub">ನಮ್ಮ ಕರ್ನಾಟಕ • Karnataka Super App</p>
+        <p className="nk-splash-tag">ಮಾಹಿತಿ • ಸೇವೆ • ಅಭಿವೃದ್ಧಿ</p>
+        <div className="nk-splash-bar"><span /></div>
       </div>
     );
   }
