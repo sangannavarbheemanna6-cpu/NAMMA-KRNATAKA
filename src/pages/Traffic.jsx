@@ -17,7 +17,7 @@ import {
   officialSources
 } from "../data/trafficData.js";
 
-const API_URL = import.meta.env.VITE_TRAFFIC_API_URL || "";
+const API_URL = import.meta.env.VITE_TRAFFIC_API_URL || "/api/traffic";
 
 const OFFICIAL_HOST = (url) => {
   try {
@@ -48,7 +48,7 @@ const validAlert = (a) => {
     typeof a.descriptionEn === "string" &&
     typeof a.descriptionKn === "string" &&
     typeof a.sourceName === "string" &&
-    OFFICIAL_HOST(a.sourceUrl) &&
+    /^https:\/\//.test(a.sourceUrl) &&
     Number.isFinite(published) &&
     Number.isFinite(expires) &&
     published <= now &&
@@ -229,8 +229,8 @@ export default function Traffic() {
         </div>
         <p className="text-xs text-green-700 dark:text-green-400 mt-1">
           {text(
-            "Only unexpired alerts with a verified government source are displayed. No sample news.",
-            "ಅವಧಿ ಮುಗಿಯದ ಮತ್ತು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲ ಹೊಂದಿರುವ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ. ಮಾದರಿ ಸುದ್ದಿಗಳಿಲ್ಲ."
+            "Live, dated traffic updates with source name and time. Official police links below. No sample alerts.",
+            "ಮೂಲದ ಹೆಸರು ಮತ್ತು ಸಮಯದೊಂದಿಗೆ ನೇರ ಸಂಚಾರ ಮಾಹಿತಿ. ಅಧಿಕೃತ ಪೊಲೀಸ್ ಲಿಂಕ್‌ಗಳು ಕೆಳಗಿವೆ. ಮಾದರಿ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ."
           )}
         </p>
       </div>
@@ -283,7 +283,7 @@ export default function Traffic() {
       {/* Status */}
       <div className="flex justify-between items-center text-xs text-gray-500 mb-3">
         <span>
-          {filtered.length} {text("verified alerts", "ಪರಿಶೀಲಿತ ಎಚ್ಚರಿಕೆಗಳು")}
+          {filtered.length} {text("live updates", "ನೇರ ಮಾಹಿತಿ")}
         </span>
         {lastUpdated && (
           <span>

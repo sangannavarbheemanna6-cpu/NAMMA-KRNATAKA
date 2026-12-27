@@ -65,9 +65,83 @@ async function handleFuel() {
   });
 }
 
+
+// /api/traffic — live Karnataka traffic updates from dated news reports.
+// Bengaluru Traffic Police publishes advisories on its website/app/X with no
+// public API, so we surface real, dated reports (source + time shown in app)
+// and keep official links in the app. No sample/fabricated alerts.
+const TRAFFIC_FEEDS = [
+  "https://news.google.com/rss/search?q=%22Bengaluru%20traffic%20police%22%20advisory%20OR%20diversion%20OR%20restriction&hl=en-IN&gl=IN&ceid=IN:en",
+  "https://news.google.com/rss/search?q=Karnataka%20highway%20traffic%20diversion%20OR%20%22road%20closed%22%20OR%20congestion&hl=en-IN&gl=IN&ceid=IN:en",
+  "https://news.google.com/rss/search?q=Bengaluru%20traffic%20jam%20OR%20%22slow-moving%20traffic%22%20OR%20%22traffic%20restriction%22&hl=en-IN&gl=IN&ceid=IN:en",
+];
+const TRAFFIC_KEYWORDS = /advisory|diversion|congestion|heavy traffic|road closed|restriction|parking ban|traffic jam|slow-moving|alternate route|alternative route/i;
+
+function decodeXml(s) {
+  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").trim();
+}
+
+function classifyTraffic(title) {
+  const t = title.toLowerCase();
+  if (/road closed|closure|blocked/.test(t)) return "road-closure";
+  if (/diversion|alternate|alternative route/.test(t)) return "diversion";
+  if (/restriction|parking ban|no parking|ban/.test(t)) return "restriction";
+  if (/highway|expressway/.test(t)) return "highway";
+  if (/rain|flood|weather/.test(t)) return "weather";
+  if (/work|construction|white-top/.test(t)) return "construction";
+  return "traffic";
+}
+
+async function handleTraffic() {
+  const items = [];
+  const seen = new Set();
+  const cutoff = Date.now() - 4 * 24 * 3600 * 1000;
+  for (const feed of TRAFFIC_FEEDS) {
+    try {
+      const res = await fetch(feed, { headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" } });
+      if (!res.ok) continue;
+      const xml = await res.text();
+      for (const block of xml.match(/<item>[\s\S]*?<\/item>/g) || []) {
+        const title = decodeXml((block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+        const link = decodeXml((block.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+        const pub = Date.parse((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "");
+        const source = decodeXml((block.match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1] || "News report");
+        if (!title || !link || !Number.isFinite(pub) || pub < cutoff) continue;
+        if (!TRAFFIC_KEYWORDS.test(title)) continue;
+        const cleanTitle = title.replace(/\s+-\s+[^-]+$/, "").trim();
+        if (seen.has(cleanTitle.toLowerCase())) continue;
+        seen.add(cleanTitle.toLowerCase());
+        items.push({
+          id: "traffic-" + pub + "-" + items.length,
+          titleEn: cleanTitle,
+          titleKn: cleanTitle,
+          descriptionEn: "Live traffic update reported by " + source + ". Tap the source link for full details and follow traffic police instructions.",
+          descriptionKn: source + " ವರದಿ ಮಾಡಿದ ನೇರ ಸಂಚಾರ ಮಾಹಿತಿ. ಪೂರ್ಣ ವಿವರಕ್ಕೆ ಮೂಲ ಲಿಂಕ್ ಒತ್ತಿ, ಸಂಚಾರ ಪೊಲೀಸರ ಸೂಚನೆ ಪಾಲಿಸಿ.",
+          category: classifyTraffic(cleanTitle),
+          district: /mysuru|mysore/i.test(cleanTitle) ? "mysuru" : "bengaluru-urban",
+          publishedAt: new Date(pub).toISOString(),
+          activeUntil: new Date(pub + 48 * 3600 * 1000).toISOString(),
+          sourceName: source,
+          sourceUrl: link,
+        });
+      }
+    } catch { /* one feed failing should not hide the other */ }
+  }
+  items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return new Response(JSON.stringify({ items: items.slice(0, 30) }), {
+    status: items.length ? 200 : 502,
+    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=900" },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/traffic") {
+      return handleTraffic();
+    }
     if (url.pathname === "/api/fuel") {
       return handleFuel();
     }
