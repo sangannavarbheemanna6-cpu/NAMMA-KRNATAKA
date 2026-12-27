@@ -203,6 +203,8 @@ export default function Home() {
         : fToday[0].f
       : "";
 
+  const [installEvt, setInstallEvt] = useState(null);
+  useEffect(() => { const h = (e) => { e.preventDefault(); setInstallEvt(e); }; window.addEventListener("beforeinstallprompt", h); return () => window.removeEventListener("beforeinstallprompt", h); }, []);
   const [live, setLive] = useState({ temp: null, gold: null, silver: null, petrol: null, diesel: null, mandi: null });
   useEffect(() => {
     let alive = true;
@@ -305,6 +307,7 @@ export default function Home() {
         </button>
       ) : null}
 
+      {installEvt ? <button type="button" onClick={async () => { installEvt.prompt(); }} className="w-full py-4 rounded-2xl bg-green-700 text-white font-extrabold shadow-lg">📲 {R("Install App","ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ")}</button> : null}
       <button type="button" onClick={() => { const text = "NAMMA KARNATAKA - Karnataka Super App: https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/"; if (navigator.share) navigator.share({ title: "NAMMA KARNATAKA", text }); else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }} className="w-full py-4 rounded-2xl bg-yellow-400 text-black font-extrabold shadow-lg">📤 {R("Share App with Friends","ಗೆಳೆಯರಿಗೆ ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ")}</button>
       {/* All services */}
       <section>
