@@ -484,3 +484,11 @@ main{background:linear-gradient(180deg,rgba(232,245,233,.65),rgba(255,248,225,.6
 .nk-footer-v{font-size:19px;font-weight:900;color:#ffd400}
 .nk-footer-l{font-size:12px;color:#dbe7ff;margin-top:3px;font-weight:600}
 .nk-footer-note{text-align:center;font-size:11px;color:#aebadd;margin-top:16px}
+
+.nk-day-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:16px;padding-bottom:4px}
+.nk-day-strip::-webkit-scrollbar{display:none}
+.nk-day-card{flex:0 0 62%;scroll-snap-align:start;background:rgba(255,255,255,.09);border:1px solid rgba(255,212,0,.4);border-radius:18px;padding:14px;text-align:left}
+.nk-day-date{color:#ffd400;font-weight:900;font-size:13px}
+.nk-day-name{color:#fff;font-weight:800;margin-top:5px}
+.nk-day-kn{color:#cdeeda;font-size:13px;margin-top:2px}
+.nk-day-in{color:#ffe98a;font-size:12px;font-weight:700;margin-top:8px}

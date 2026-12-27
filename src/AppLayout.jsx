@@ -30,6 +30,24 @@ function specialDay() {
   return s ? "🎉 " + s[0] + " | " + s[1] : "🌾 " + n.toLocaleDateString("en-IN", { weekday: "long" });
 }
 
+
+function upcomingDays() {
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const out = [];
+  for (let y = now.getFullYear(); y <= now.getFullYear() + 1 && out.length < 12; y++) {
+    for (const key of Object.keys(SPECIAL).sort()) {
+      const [m, d] = key.split("-").map(Number);
+      const date = new Date(y, m - 1, d);
+      const diff = Math.round((date - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      if (diff >= 0 && diff <= 366 && out.length < 12) {
+        out.push({ key: y + key, en: SPECIAL[key][0], kn: SPECIAL[key][1], inDays: diff,
+          label: date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) });
+      }
+    }
+  }
+  return out.sort((a, b) => a.inDays - b.inDays).slice(0, 12);
+}
+
 export default function AppLayout() {
   const [t, setT] = useState("");
   const [lg, setLg] = useState(() => {
@@ -93,7 +111,17 @@ export default function AppLayout() {
         <div className="nk-footer-grid">
           <div><div className="nk-footer-v">6.90 {R("crore","ಕೋಟಿ")}</div><div className="nk-footer-l">🟡🔴 {R("Karnataka Population (2026 est.)","ಕರ್ನಾಟಕ ಜನಸಂಖ್ಯೆ (2026 ಅಂದಾಜು)")}</div></div>
           <div><div className="nk-footer-v">142.59 {R("crore","ಕೋಟಿ")}</div><div className="nk-footer-l">🇮🇳 {R("India Population (2026 est.)","ಭಾರತ ಜನಸಂಖ್ಯೆ (2026 ಅಂದಾಜು)")}</div></div>
-          <div><div className="nk-footer-v">{specialDay()}</div><div className="nk-footer-l">📅 {t}</div></div>
+          <div><div className="nk-footer-v">📅 {t}</div><div className="nk-footer-l">{R("Today","ಇಂದು")}</div></div>
+        </div>
+        <div className="nk-day-strip">
+          {upcomingDays().map((d) => (
+            <div key={d.key} className="nk-day-card">
+              <div className="nk-day-date">{d.label}</div>
+              <div className="nk-day-name">🎉 {d.en}</div>
+              <div className="nk-day-kn">{d.kn}</div>
+              <div className="nk-day-in">{d.inDays === 0 ? R("Today!","ಇಂದು!") : R("in " + d.inDays + " days", d.inDays + " ದಿನಗಳಲ್ಲಿ")}</div>
+            </div>
+          ))}
         </div>
         <p className="nk-footer-note">NAMMA KARNATAKA • {R("First People, Then Money","ಮೊದಲು ಜನ, ನಂತರ ಹಣ")} • {R("Population: Govt of India projection, 1 Mar 2026","ಜನಸಂಖ್ಯೆ: ಭಾರತ ಸರ್ಕಾರದ ಅಂದಾಜು, 1 ಮಾರ್ಚ್ 2026")}</p>
       </footer>
