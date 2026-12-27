@@ -10,6 +10,26 @@ const items = [
   { to: "/more", icon: HiSearch, en: "More", kn: "ಇನ್ನಷ್ಟು" },
 ];
 
+
+const SPECIAL = {
+  "01-01": ["New Year", "ಹೊಸ ವರ್ಷ"], "01-12": ["National Youth Day", "ರಾಷ್ಟ್ರೀಯ ಯುವ ದಿನ"],
+  "01-15": ["Army Day", "ಸೇನಾ ದಿನ"], "01-26": ["Republic Day", "ಗಣರಾಜ್ಯೋತ್ಸವ"],
+  "02-28": ["National Science Day", "ರಾಷ್ಟ್ರೀಯ ವಿಜ್ಞಾನ ದಿನ"], "03-08": ["Women's Day", "ಮಹಿಳಾ ದಿನ"],
+  "03-22": ["World Water Day", "ವಿಶ್ವ ಜಲ ದಿನ"], "04-07": ["World Health Day", "ವಿಶ್ವ ಆರೋಗ್ಯ ದಿನ"],
+  "04-14": ["Ambedkar Jayanti", "ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ"], "04-22": ["Earth Day", "ಭೂ ದಿನ"],
+  "05-01": ["May Day", "ಕಾರ್ಮಿಕ ದಿನ"], "06-05": ["Environment Day", "ಪರಿಸರ ದಿನ"],
+  "06-21": ["Yoga Day", "ಯೋಗ ದಿನ"], "08-15": ["Independence Day", "ಸ್ವಾತಂತ್ರ್ಯ ದಿನ"],
+  "09-05": ["Teachers' Day", "ಶಿಕ್ಷಕರ ದಿನ"], "10-02": ["Gandhi Jayanti", "ಗಾಂಧಿ ಜಯಂತಿ"],
+  "11-01": ["Karnataka Rajyotsava", "ಕರ್ನಾಟಕ ರಾಜ್ಯೋತ್ಸವ"], "11-14": ["Children's Day", "ಮಕ್ಕಳ ದಿನ"],
+  "12-23": ["Kisan Diwas", "ಕಿಸಾನ್ ದಿನ"], "12-25": ["Christmas", "ಕ್ರಿಸ್ಮಸ್"],
+};
+function specialDay() {
+  const n = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const key = String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  const s = SPECIAL[key];
+  return s ? "🎉 " + s[0] + " | " + s[1] : "🌾 " + n.toLocaleDateString("en-IN", { weekday: "long" });
+}
+
 export default function AppLayout() {
   const [t, setT] = useState("");
   const [lg, setLg] = useState(() => {
@@ -67,6 +87,16 @@ export default function AppLayout() {
       <main className={"flex-1 " + (show ? "pb-24" : "pb-6")}>
         <Outlet />
       </main>
+
+
+      <footer className="nk-footer">
+        <div className="nk-footer-grid">
+          <div><div className="nk-footer-v">6.90 {R("crore","ಕೋಟಿ")}</div><div className="nk-footer-l">🟡🔴 {R("Karnataka Population (2026 est.)","ಕರ್ನಾಟಕ ಜನಸಂಖ್ಯೆ (2026 ಅಂದಾಜು)")}</div></div>
+          <div><div className="nk-footer-v">142.59 {R("crore","ಕೋಟಿ")}</div><div className="nk-footer-l">🇮🇳 {R("India Population (2026 est.)","ಭಾರತ ಜನಸಂಖ್ಯೆ (2026 ಅಂದಾಜು)")}</div></div>
+          <div><div className="nk-footer-v">{specialDay()}</div><div className="nk-footer-l">📅 {t}</div></div>
+        </div>
+        <p className="nk-footer-note">NAMMA KARNATAKA • {R("First People, Then Money","ಮೊದಲು ಜನ, ನಂತರ ಹಣ")} • {R("Population: Govt of India projection, 1 Mar 2026","ಜನಸಂಖ್ಯೆ: ಭಾರತ ಸರ್ಕಾರದ ಅಂದಾಜು, 1 ಮಾರ್ಚ್ 2026")}</p>
+      </footer>
 
       {show && (
         <nav className="fixed bottom-3 left-3 right-3 z-50 nk-bottom-nav">
