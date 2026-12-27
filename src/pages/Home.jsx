@@ -203,16 +203,36 @@ export default function Home() {
         : fToday[0].f
       : "";
 
-  const ql = [
-    { t: "Weather", p: "/weather", e: "🌤️" },
-    { t: "Govt Services", p: "/govt-services", e: "🏛️" },
-    { t: "News", p: "/news", e: "📰" },
-  ];
+  const [live, setLive] = useState({ temp: null, gold: null, petrol: null, diesel: null });
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const w = await fetch("https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m").then(r => r.json());
+        if (alive) setLive(s => ({ ...s, temp: Math.round(w.current.temperature_2m) }));
+      } catch {}
+      try {
+        const f = await fetch("/api/fuel").then(r => r.json());
+        const petrol = f.records?.find(r => r.item === "Petrol")?.price;
+        const diesel = f.records?.find(r => r.item === "Diesel")?.price;
+        if (alive) setLive(s => ({ ...s, petrol, diesel }));
+      } catch {}
+      try {
+        const [g, fx] = await Promise.all([
+          fetch("https://api.gold-api.com/price/XAU").then(r => r.json()),
+          fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR").then(r => r.json()),
+        ]);
+        const perTola = Math.round((g.price / 31.1035) * fx.rates.INR * 10);
+        if (alive) setLive(s => ({ ...s, gold: perTola }));
+      } catch {}
+    })();
+    return () => { alive = false; };
+  }, []);
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-5 space-y-5">
       {/* Welcome banner */}
-      <section className="bg-gradient-to-br from-orange-500 via-red-500 to-primary-700 rounded-2xl p-6 text-white shadow-lg">
+      <section className="nk-hero p-6">
         <p className="text-orange-100 text-sm font-medium">{d}</p>
 
         <div className="mt-3 flex items-center gap-2 bg-white/15 rounded-xl p-2.5 backdrop-blur-sm">
@@ -246,18 +266,26 @@ export default function Home() {
           </div>
         ) : null}
 
-        <div className="flex gap-2 mt-3">
-          {ql.map((item) => (
-            <button
-              key={item.p}
-              type="button"
-              onClick={() => nav(item.p)}
-              className="flex-1 bg-white/20 rounded-xl p-2.5 text-center hover:bg-white/30 transition-colors"
-            >
-              <span className="text-xl">{item.e}</span>
-              <p className="text-[10px] text-white mt-1">{item.t}</p>
-            </button>
-          ))}
+        <p className="text-[11px] font-bold tracking-widest text-yellow-300 mt-4 mb-2">
+          {R("TODAY IN KARNATAKA", "ಇಂದು ಕರ್ನಾಟಕ")}
+        </p>
+        <div className="nk-live-strip">
+          <button type="button" className="nk-live-card" onClick={() => nav("/weather")}>
+            <div className="v">{live.temp !== null ? live.temp + "°C" : "—"}</div>
+            <div className="l">🌤️ {R("Bengaluru", "ಬೆಂಗಳೂರು")}</div>
+          </button>
+          <button type="button" className="nk-live-card" onClick={() => nav("/market-prices")}>
+            <div className="v">{live.gold ? "₹" + live.gold.toLocaleString("en-IN") : "—"}</div>
+            <div className="l">🥇 {R("Gold /tola", "ಚಿನ್ನ /ತೊಲ")}</div>
+          </button>
+          <button type="button" className="nk-live-card" onClick={() => nav("/market-prices")}>
+            <div className="v">{live.petrol ? "₹" + live.petrol : "—"}</div>
+            <div className="l">⛽ {R("Petrol", "ಪೆಟ್ರೋಲ್")}</div>
+          </button>
+          <button type="button" className="nk-live-card" onClick={() => nav("/market-prices")}>
+            <div className="v">{live.diesel ? "₹" + live.diesel : "—"}</div>
+            <div className="l">⛽ {R("Diesel", "ಡೀಸೆಲ್")}</div>
+          </button>
         </div>
       </section>
 

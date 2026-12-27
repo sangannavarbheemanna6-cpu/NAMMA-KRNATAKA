@@ -356,3 +356,74 @@
     padding: 12px;
   }
 }
+
+/* =========================================
+   NAMMA KARNATAKA — PREMIUM BRAND SYSTEM
+   Karnataka flag: yellow + red, deep navy ink
+========================================= */
+:root {
+  --nk-yellow: #ffd400;
+  --nk-red: #e4002b;
+  --nk-ink: #141a2e;
+  --nk-navy: #1b2452;
+}
+.nk-app-bg {
+  background:
+    radial-gradient(900px 420px at 110% -80px, rgba(255, 212, 0, 0.16), transparent 60%),
+    radial-gradient(800px 420px at -10% 0%, rgba(228, 0, 43, 0.08), transparent 55%),
+    linear-gradient(180deg, #fffaf0 0%, #f6f7fb 220px, #f6f7fb 100%);
+}
+.dark .nk-app-bg { background: #0d1120; }
+.nk-header {
+  background: linear-gradient(120deg, rgba(20,26,46,.97), rgba(27,36,82,.97));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(20,26,46,.28);
+}
+.nk-flag-bar { height: 4px; background: linear-gradient(90deg, var(--nk-yellow) 0 50%, var(--nk-red) 50% 100%); }
+.nk-logo {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--nk-yellow) 0 50%, var(--nk-red) 50% 100%);
+  box-shadow: 0 8px 20px rgba(228,0,43,.35), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.nk-logo span { font-weight: 900; font-size: 16px; color: #141a2e; background: rgba(255,255,255,.88); border-radius: 8px; padding: 2px 6px; letter-spacing: .5px; }
+.nk-brand-title { font-size: 17px; font-weight: 900; letter-spacing: .6px; color: #fff; line-height: 1.1; }
+.nk-brand-sub { font-size: 10px; color: rgba(255,255,255,.72); margin-top: 2px; }
+.nk-lang-switch { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 3px; }
+.nk-lang-btn { padding: 5px 9px; border-radius: 9px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.75); }
+.nk-lang-btn.active { background: linear-gradient(135deg, var(--nk-yellow), #ffb300); color: #141a2e; box-shadow: 0 4px 12px rgba(255,179,0,.4); }
+.nk-bottom-nav {
+  background: rgba(20,26,46,.94); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.12); border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(20,26,46,.4);
+}
+.nk-bottom-nav .bottom-nav-item { color: rgba(255,255,255,.62); border-radius: 16px; padding: 7px 12px; transition: all .2s; }
+.nk-bottom-nav .bottom-nav-item.active { color: #141a2e; background: linear-gradient(135deg, var(--nk-yellow), #ffb300); box-shadow: 0 8px 18px rgba(255,179,0,.35); }
+.feature-card {
+  border-radius: 20px !important;
+  border: 1px solid rgba(20,26,46,.06) !important;
+  box-shadow: 0 6px 18px rgba(20,26,46,.06), inset 0 1px 0 #fff !important;
+  padding: 18px 10px !important;
+}
+.feature-card:hover { box-shadow: 0 14px 30px rgba(20,26,46,.12) !important; transform: translateY(-2px); }
+.section-title { font-size: 19px !important; font-weight: 900 !important; letter-spacing: -.2px; color: var(--nk-ink); }
+.dark .section-title { color: #f3f4f6; }
+.nk-hero {
+  position: relative; overflow: hidden; border-radius: 28px; color: #fff;
+  background:
+    radial-gradient(520px 260px at 105% -40px, rgba(255,212,0,.5), transparent 60%),
+    radial-gradient(420px 240px at -10% 110%, rgba(228,0,43,.55), transparent 60%),
+    linear-gradient(130deg, #141a2e 0%, #232c63 55%, #7a0c22 130%);
+  box-shadow: 0 24px 50px rgba(20,26,46,.35);
+}
+.nk-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+  background: linear-gradient(90deg, var(--nk-yellow) 0 50%, var(--nk-red) 50% 100%);
+}
+.nk-live-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nk-live-card {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px; padding: 10px 6px; text-align: center; backdrop-filter: blur(8px);
+}
+.nk-live-card .v { font-size: 14px; font-weight: 900; color: #fff; white-space: nowrap; }
+.nk-live-card .l { font-size: 9px; color: rgba(255,255,255,.72); margin-top: 2px; }
