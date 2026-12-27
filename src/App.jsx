@@ -9,10 +9,7 @@ import { initPushNotifications } from "./pushNotifications";
 
 import Home from "./pages/Home";
 import Weather from "./pages/Weather";
-import News from "./pages/News";
 import EmergencyServices from "./pages/EmergencyServices";
-import Health from "./pages/Health";
-import Education from "./pages/Education";
 import Bus from "./pages/Bus";
 import YouthHub from "./pages/YouthHub";
 import Search from "./pages/Search";
@@ -24,8 +21,11 @@ import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 import GovtServices from "./pages/GovtServices";
 import Traffic from "./pages/Traffic";
-import Tourism from "./pages/Tourism";
 
+const News = lazy(() => import("./pages/News"));
+const Health = lazy(() => import("./pages/Health"));
+const Education = lazy(() => import("./pages/Education"));
+const Tourism = lazy(() => import("./pages/Tourism"));
 // Lazy-loaded Market Prices
 const MarketPrices = lazy(() => import("./pages/MarketPrices"));
 
