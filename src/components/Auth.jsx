@@ -25,7 +25,7 @@ export default function Auth({ onAuthenticated }) {
       } else {
         setStep((s) => (s === "splash" ? "welcome" : s));
       }
-    }, 1200);
+    }, 2800);
 
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
