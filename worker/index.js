@@ -198,6 +198,7 @@ async function handleGold() {
     const html = await res.text();
     const cleanS = html.replace(/&#x20b9;|&#[0-9]+;/g, "Rs ");
     const m = cleanS.match(/silver in Bangalore today is\s*<strong>Rs\s*([0-9,]+(?:\.[0-9]+)?)<\/strong>\s*per gram/i);
+    if (m) records.push(mk("Silver", Number(m[1].replace(/,/g, ""))));
   } catch {}
   return new Response(JSON.stringify({ records }), {
     status: records.length ? 200 : 502,
