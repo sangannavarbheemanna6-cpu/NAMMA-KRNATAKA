@@ -47,7 +47,7 @@ async function handleFuel() {
       const res = await fetch(page.url, {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" },
       });
-      if (!res.ok) continue;
+      if (!res.ok) return;
       const record = parseFuelPage(await res.text(), page.item);
       if (record) records.push(record);
     } catch {
@@ -111,10 +111,10 @@ async function handleTraffic() {
   const items = [];
   const seen = new Set();
   const cutoff = Date.now() - 4 * 24 * 3600 * 1000;
-  for (const feed of TRAFFIC_FEEDS) {
+  await Promise.all(TRAFFIC_FEEDS.map(async (feed) => {
     try {
       const res = await fetch(feed.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" } });
-      if (!res.ok) continue;
+      if (!res.ok) return;
       const xml = await res.text();
       for (const block of xml.match(/<item>[\s\S]*?<\/item>/g) || []) {
         const title = decodeXml((block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
@@ -141,7 +141,7 @@ async function handleTraffic() {
         });
       }
     } catch { /* one feed failing should not hide the other */ }
-  }
+  }));
   items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   return new Response(JSON.stringify({ items: items.slice(0, 60) }), {
     status: items.length ? 200 : 502,
