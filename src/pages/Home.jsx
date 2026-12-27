@@ -309,6 +309,7 @@ export default function Home() {
 
       {installEvt ? <button type="button" onClick={async () => { installEvt.prompt(); }} className="w-full py-4 rounded-2xl bg-green-700 text-white font-extrabold shadow-lg">📲 {R("Install App","ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ")}</button> : null}
       <button type="button" onClick={() => { const text = "NAMMA KARNATAKA - Karnataka Super App: https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/"; if (navigator.share) navigator.share({ title: "NAMMA KARNATAKA", text }); else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }} className="w-full py-4 rounded-2xl bg-yellow-400 text-black font-extrabold shadow-lg">📤 {R("Share App with Friends","ಗೆಳೆಯರಿಗೆ ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ")}</button>
+      <div className="nk-hero p-5"><p className="font-extrabold text-lg">{(() => { const h = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"})).getHours(); return h < 12 ? R("☀️ Good Morning, Karnataka!","☀️ ಶುಭೋದಯ, ಕರ್ನಾಟಕ!") : h < 17 ? R("🌤️ Good Afternoon, Karnataka!","🌤️ ಶುಭ ಮಧ್ಯಾಹ್ನ, ಕರ್ನಾಟಕ!") : R("🌙 Good Evening, Karnataka!","🌙 ಶುಭ ಸಂಜೆ, ಕರ್ನಾಟಕ!"); })()}</p><p className="text-sm text-orange-100 mt-1">{R("First People, Then Money","ಮೊದಲು ಜನ, ನಂತರ ಹಣ")}</p></div>
       {/* All services */}
       <section>
         <h3 className="section-title mb-3">
