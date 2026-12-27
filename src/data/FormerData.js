@@ -315,7 +315,31 @@ async function fetchGroceryPrices(signal) {
     .map((r) => ({ ...r, id: "grocery-" + r.id, category: "grocery" }));
 }
 
+
+// Karnataka PWD Common Schedule of Rates 2023-24 (official government
+// schedule, steel revised 4 Apr 2026). These are official schedule rates,
+// not daily market prices, and are labelled as such in the app.
+async function fetchConstructionPrices() {
+  const mk = (item, price, unit, date) => ({
+    id: "construction-" + item, category: "construction", item,
+    variety: "KPWD Schedule of Rates", market: "Karnataka PWD (official schedule)",
+    district: "", price, minPrice: null, maxPrice: null, modalPrice: price,
+    unit, date, source: "Karnataka PWD Common SR 2023-24",
+    latitude: null, longitude: null,
+  });
+  return [
+    mk("TMT Steel Fe550", 60963, "₹/tonne", "2026-04-04"),
+    mk("TMT Steel Fe550", 61, "₹/kg", "2026-04-04"),
+    mk("Bricks (non-modular)", 8, "₹/piece", "2023-11-15"),
+    mk("M-Sand", 1476, "₹/m³", "2023-11-15"),
+    mk("Aggregate 20mm", 1333, "₹/m³", "2023-11-15"),
+    mk("M20 Concrete", 6630, "₹/m³", "2023-11-15"),
+    mk("M25 Concrete", 6843, "₹/m³", "2023-11-15"),
+  ];
+}
+
 const LIVE_FETCHERS = {
+  construction: fetchConstructionPrices,
   gold: fetchGoldPrices,
   currency: fetchCurrencyPrices,
   metals: fetchMetalPrices,
