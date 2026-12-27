@@ -99,17 +99,20 @@ async function fetchTrafficFallback(signal) {
   await Promise.all(Object.entries(CITY_QUERIES).map(async ([districtId, query]) => {
     try {
       const rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=en-IN&gl=IN&ceid=IN:en";
-      const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss), { signal });
+      const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(rss), { signal });
       if (!res.ok) return;
       const data = await res.json();
-      for (const item of data.items || []) {
-        const pub = Date.parse(item.pubDate);
-        const title = (item.title || "").replace(/\s+-\s+[^-]+$/, "").trim();
-        if (!title || !item.link || !Number.isFinite(pub) || pub < cutoff) continue;
+      const xml = new DOMParser().parseFromString(data.contents || "", "text/xml");
+      for (const node of xml.querySelectorAll("item")) {
+        const rawTitle = node.querySelector("title")?.textContent || "";
+        const link = node.querySelector("link")?.textContent || "";
+        const pub = Date.parse(node.querySelector("pubDate")?.textContent || "");
+        const title = rawTitle.replace(/\s+-\s+[^-]+$/, "").trim();
+        if (!title || !link || !Number.isFinite(pub) || pub < cutoff) continue;
         if (!/traffic|jam|congestion|diversion|advisory|blocked|restriction/i.test(title)) continue;
         if (seen.has(title.toLowerCase())) continue;
         seen.add(title.toLowerCase());
-        const source = (item.title.match(/-\s+([^-]+)$/) || [])[1]?.trim() || "News report";
+        const source = node.querySelector("source")?.textContent?.trim() || "News report";
         items.push({
           id: "traffic-" + pub + "-" + items.length,
           titleEn: title, titleKn: title,
@@ -118,7 +121,7 @@ async function fetchTrafficFallback(signal) {
           category: "traffic", district: districtId,
           publishedAt: new Date(pub).toISOString(),
           activeUntil: new Date(pub + 48 * 3600 * 1000).toISOString(),
-          sourceName: source, sourceUrl: item.link,
+          sourceName: source, sourceUrl: link,
         });
       }
     } catch { /* one city failing should not hide others */ }
