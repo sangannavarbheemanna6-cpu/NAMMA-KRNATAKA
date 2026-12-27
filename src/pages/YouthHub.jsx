@@ -5,7 +5,7 @@ const LINKS=[{en:"UPSC - Civil Services",kn:"UPSC - ನಾಗರಿಕ ಸೇವ
 const T={en:{t:"Youth Hub",news:"Latest Updates",ld:"Loading...",err:"Could not load updates.",rf:"Refresh",portals:"Official Career Portals",read:"Open"},kn:{t:"ಯುವ ಕೇಂದ್ರ",news:"ಇತ್ತೀಚಿನ ನವೀಕರಣಗಳು",ld:"ಲೋಡ್ ಆಗುತ್ತಿದೆ...",err:"ನವೀಕರಣಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ.",rf:"ರಿಫ್ರೆಶ್",portals:"ಅಧಿಕೃತ ವೃತ್ತಿ ಪೋರ್ಟಲ್‌ಗಳು",read:"ತೆರೆಯಿರಿ"}};
 
 async function FF(url){
-  var r=await fetch("/api/rss?url="+encodeURIComponent(url));
+  var r=await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url="+encodeURIComponent(url));
   var d=await r.json();
   return (d.items||[]).slice(0,10).map(function(item){
     return{title:item.title||"",desc:(item.description||"").replace(/<[^>]*>/g,"").substring(0,160),link:item.link||"",date:item.pubDate||""};

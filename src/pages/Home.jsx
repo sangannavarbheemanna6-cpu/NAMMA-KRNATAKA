@@ -214,13 +214,13 @@ export default function Home() {
         if (alive) setLive(s => ({ ...s, temp: Math.round(w.current.temperature_2m) }));
       } catch {}
       try {
-        const f = await fetch("/api/fuel").then(r => r.json());
+        const f = await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/fuel").then(r => r.json());
         const petrol = f.records?.find(r => r.item === "Petrol")?.price;
         const diesel = f.records?.find(r => r.item === "Diesel")?.price;
         if (alive) setLive(s => ({ ...s, petrol, diesel }));
       } catch {}
       try {
-        const g = await fetch("/api/gold").then(r => r.json());
+        const g = await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/gold").then(r => r.json());
         const gold = g.records?.find(r => r.item === "Gold 24K")?.price;
         const silver = g.records?.find(r => r.item === "Silver")?.price;
         if (alive) setLive(s => ({ ...s, gold, silver }));

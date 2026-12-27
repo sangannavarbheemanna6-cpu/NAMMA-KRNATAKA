@@ -238,7 +238,7 @@ async function usdInr(signal) {
 
 async function fetchGoldPrices(signal) {
   try {
-    const data = await fetchJson("/api/gold", signal);
+    const data = await fetchJson("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/gold", signal);
     if (Array.isArray(data.records) && data.records.length) {
       return data.records.map((row) => normalizePriceRecord(row, "gold"));
     }
@@ -346,7 +346,7 @@ async function fetchConstructionPrices() {
 
 
 async function fetchFuelPrices(signal) {
-  const url = import.meta.env.VITE_FUEL_PRICES_URL || "/api/fuel";
+  const url = import.meta.env.VITE_FUEL_PRICES_URL || "https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/fuel";
   const data = await fetchJson(url, signal);
   const rows = Array.isArray(data) ? data : data.records;
   if (!Array.isArray(rows)) throw new Error("Invalid fuel response");

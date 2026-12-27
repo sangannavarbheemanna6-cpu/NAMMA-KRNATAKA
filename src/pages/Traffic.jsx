@@ -17,7 +17,7 @@ import {
   officialSources
 } from "../data/trafficData.js";
 
-const API_URL = import.meta.env.VITE_TRAFFIC_API_URL || "/api/traffic";
+const API_URL = import.meta.env.VITE_TRAFFIC_API_URL || "https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/traffic";
 
 const OFFICIAL_HOST = (url) => {
   try {

@@ -320,7 +320,7 @@ function extractImage(item) {
 
 async function fetchFeed(url) {
   const proxyUrl =
-    "/api/rss?url=" +
+    "https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url=" +
     encodeURIComponent(url);
   const resp = await fetch(proxyUrl);
   if (!resp.ok) throw new Error("HTTP " + resp.status);
