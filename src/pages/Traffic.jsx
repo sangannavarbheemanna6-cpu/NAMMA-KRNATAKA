@@ -120,7 +120,7 @@ async function fetchTrafficFallback(signal) {
           descriptionKn: source + " ವರದಿ ಮಾಡಿದ ನೇರ ಸಂಚಾರ ಮಾಹಿತಿ. ಪೂರ್ಣ ವಿವರಕ್ಕೆ ಮೂಲ ಲಿಂಕ್ ಒತ್ತಿ.",
           category: "traffic", district: districtId,
           publishedAt: new Date(pub).toISOString(),
-          activeUntil: new Date(pub + 48 * 3600 * 1000).toISOString(),
+          activeUntil: new Date(pub + 7 * 24 * 3600 * 1000).toISOString(),
           sourceName: source, sourceUrl: link,
         });
       }

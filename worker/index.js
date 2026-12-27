@@ -135,7 +135,7 @@ async function handleTraffic() {
           category: classifyTraffic(cleanTitle),
           district: feed.district,
           publishedAt: new Date(pub).toISOString(),
-          activeUntil: new Date(pub + 48 * 3600 * 1000).toISOString(),
+          activeUntil: new Date(pub + 7 * 24 * 3600 * 1000).toISOString(),
           sourceName: source,
           sourceUrl: link,
         });
