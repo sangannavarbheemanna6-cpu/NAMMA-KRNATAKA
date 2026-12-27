@@ -47,7 +47,7 @@ async function geoSearch(q){
 }
 
 async function fw(lat,lon){
-  var u="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia/Kolkata&forecast_days=7";
+  var u="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,precipitation_sum,sunrise,sunset&timezone=Asia/Kolkata&forecast_days=7";
   var rs=await fetch(u);
   if(!rs.ok)throw new Error("API error "+rs.status);
   return rs.json();
@@ -109,7 +109,7 @@ export default function Weather(){
     try{
       var d=await fw(lat,lon);
       swx(d.current);
-      sfc(d.daily.time.map(function(t,i){return{date:t,hi:d.daily.temperature_2m_max[i],lo:d.daily.temperature_2m_min[i],code:String(d.daily.weather_code[i])}}));
+      sfc(d.daily.time.map(function(t,i){return{date:t,hi:d.daily.temperature_2m_max[i],lo:d.daily.temperature_2m_min[i],code:String(d.daily.weather_code[i]),rain:(d.daily.precipitation_probability_max||[])[i],mm:(d.daily.precipitation_sum||[])[i]}}));
       sld(false);
     }catch(e){ser("fetch");sld(false)}
   };
@@ -168,7 +168,7 @@ export default function Weather(){
     :er==="fetch"?<div className="bg-red-50 dark:bg-red-900/30 rounded-xl p-5 border border-red-200 dark:border-red-800 text-center"><p className="text-red-700 dark:text-red-300 text-sm mb-3">{R(TR.en.fetchError,TR.kn.fetchError)}</p><button onClick={function(){if(lo)lwx(lo.lat,lo.lon,lo.name);else detectLocation()}} className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm">{R(TR.en.refresh,TR.kn.refresh)}</button></div>
     :wx?<div className="space-y-3">
 
-      <div className="bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl p-5 text-white shadow-lg">
+      <div className="nk-hero p-6">
         <div className="flex items-start justify-between">
           <div className="min-w-0 flex-1 mr-2">
             <p className="text-sky-100 text-sm font-medium truncate">{lo?lo.name:"..."}</p>
@@ -188,7 +188,7 @@ export default function Weather(){
       {fc.length>0?<div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700">
         <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-3">{R(TR.en.forecast,TR.kn.forecast)}</h3>
         <div className="space-y-1">
-          {fc.map(function(d,i){return<div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50"><span className="text-2xl w-9 text-center">{WC[d.code]?WC[d.code].split(" ")[0]:"☀️"}</span><span className="flex-1 ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">{new Date(d.date).toLocaleDateString(lg==="kn"?"kn-IN":"en-IN",{weekday:"long",day:"numeric",month:"short"})}</span><div className="flex gap-3 text-sm"><span className="text-gray-800 dark:text-gray-200 font-medium">{Math.round(d.hi)}°</span><span className="text-gray-400 dark:text-gray-500">{Math.round(d.lo)}°</span></div></div>})}
+          {fc.map(function(d,i){return<div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50"><span className="text-2xl w-9 text-center">{WC[d.code]?WC[d.code].split(" ")[0]:"☀️"}</span><span className="flex-1 ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">{new Date(d.date).toLocaleDateString(lg==="kn"?"kn-IN":"en-IN",{weekday:"long",day:"numeric",month:"short"})}</span><span className="text-xs text-sky-600 dark:text-sky-300 font-semibold mr-2">{d.rain!=null?"🌧️ "+d.rain+"%":""}</span><div className="flex gap-3 text-sm"><span className="text-gray-800 dark:text-gray-200 font-medium">{Math.round(d.hi)}°</span><span className="text-gray-400 dark:text-gray-500">{Math.round(d.lo)}°</span></div></div>})}
         </div>
       </div>:null}
 

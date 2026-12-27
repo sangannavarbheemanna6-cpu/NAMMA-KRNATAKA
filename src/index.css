@@ -427,3 +427,11 @@
 }
 .nk-live-card .v { font-size: 14px; font-weight: 900; color: #fff; white-space: nowrap; }
 .nk-live-card .l { font-size: 9px; color: rgba(255,255,255,.72); margin-top: 2px; }
+
+/* Premium cards everywhere */
+.bg-white.rounded-xl, .bg-white.rounded-2xl {
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(20,26,46,.07) !important;
+  border-color: rgba(20,26,46,.06) !important;
+}
+input, select, textarea { border-radius: 14px !important; }
