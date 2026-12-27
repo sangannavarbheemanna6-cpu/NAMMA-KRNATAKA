@@ -143,6 +143,22 @@ async function handleTraffic() {
     } catch { /* one feed failing should not hide the other */ }
   }));
   items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  // Bing sometimes returns nothing to Cloudflare IPs; serve last good copy.
+  try {
+    const cache = caches.default;
+    const cacheKey = new Request("https://namma-karnataka.internal/api/traffic-last-good");
+    if (items.length) {
+      await cache.put(cacheKey, new Response(JSON.stringify({ items: items.slice(0, 60) }), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400" },
+      }));
+    } else {
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        const data = await cached.json();
+        if (Array.isArray(data.items) && data.items.length) items.push(...data.items);
+      }
+    }
+  } catch { /* cache is best-effort */ }
   return new Response(JSON.stringify({ items: items.slice(0, 60) }), {
     status: items.length ? 200 : 502,
     headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=900" },
