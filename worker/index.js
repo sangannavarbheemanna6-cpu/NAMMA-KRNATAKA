@@ -206,11 +206,38 @@ async function handleGold() {
   });
 }
 
+
+// /api/rss?url=... — RSS proxy returning rss2json-shaped JSON
+async function handleRss(url) {
+  const target = url.searchParams.get("url") || "";
+  if (!/^https:\/\//.test(target)) return new Response(JSON.stringify({status:"error",items:[]}),{status:400,headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"}});
+  try {
+    const res = await fetch(target, { headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" } });
+    const xml = await res.text();
+    const items = [];
+    const blocks = xml.split(/<item[\s>]/).slice(1, 31);
+    const pick = (b, tag) => {
+      const m = b.match(new RegExp("<" + tag + "[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</" + tag + ">", "i"));
+      return m ? m[1].trim() : "";
+    };
+    for (const b of blocks) {
+      const img = (b.match(/<media:content[^>]+url="([^"]+)"/i) || b.match(/<enclosure[^>]+url="([^"]+)"/i) || [])[1] || "";
+      items.push({ title: pick(b,"title"), link: pick(b,"link"), pubDate: pick(b,"pubDate"), description: pick(b,"description"), thumbnail: img, "media:content": img ? {url: img} : null });
+    }
+    return new Response(JSON.stringify({ status: "ok", items }), { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=600" } });
+  } catch {
+    return new Response(JSON.stringify({status:"error",items:[]}),{status:502,headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"}});
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/traffic") {
       return handleTraffic();
+    }
+    if (url.pathname === "/api/rss") {
+      return handleRss(url);
     }
     if (url.pathname === "/api/gold") {
       return handleGold();

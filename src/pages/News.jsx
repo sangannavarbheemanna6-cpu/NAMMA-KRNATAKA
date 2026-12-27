@@ -320,7 +320,7 @@ function extractImage(item) {
 
 async function fetchFeed(url) {
   const proxyUrl =
-    "https://api.rss2json.com/v1/api.json?rss_url=" +
+    "/api/rss?url=" +
     encodeURIComponent(url);
   const resp = await fetch(proxyUrl);
   if (!resp.ok) throw new Error("HTTP " + resp.status);

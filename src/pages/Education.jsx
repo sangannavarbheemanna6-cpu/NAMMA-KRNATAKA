@@ -126,7 +126,7 @@ export default function Education() {
       const source = FEEDS[selectedFeed];
 
       const apiUrl =
-        `https://api.rss2json.com/v1/api.json?rss_url=` +
+        `/api/rss?url=` +
         encodeURIComponent(source.url);
 
       const response = await fetch(apiUrl, {
