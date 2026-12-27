@@ -237,6 +237,12 @@ async function usdInr(signal) {
 }
 
 async function fetchGoldPrices(signal) {
+  try {
+    const data = await fetchJson("/api/gold", signal);
+    if (Array.isArray(data.records) && data.records.length) {
+      return data.records.map((row) => normalizePriceRecord(row, "gold"));
+    }
+  } catch { /* fall back to international spot below */ }
   const [fx, gold, silver, platinum] = await Promise.all([
     usdInr(signal),
     fetchJson("https://api.gold-api.com/price/XAU", signal),
@@ -247,12 +253,12 @@ async function fetchGoldPrices(signal) {
   const perGram = (usdPerOz) => (usdPerOz * inr) / 31.1034768;
   const g24 = perGram(gold.price);
   const date = (gold.updatedAt || "").slice(0, 10);
-  // Karnataka quotes gold/silver per tola (10 gram)
+  // 1 tola = 11.6638 grams
   const mk = (item, pricePerGram) => ({
     id: "gold-" + item, category: "gold", item, variety: "",
     market: "International spot (converted)", district: "",
-    price: Math.round(pricePerGram * 10), minPrice: null, maxPrice: null,
-    modalPrice: Math.round(pricePerGram * 10), unit: "₹/tola (10g)", date,
+    price: Math.round(pricePerGram * 11.6638), minPrice: null, maxPrice: null,
+    modalPrice: Math.round(pricePerGram * 11.6638), unit: "₹/tola (11.6638g)", date,
     source: "Gold-API spot × USD/INR (ECB)", latitude: null, longitude: null,
   });
   return [

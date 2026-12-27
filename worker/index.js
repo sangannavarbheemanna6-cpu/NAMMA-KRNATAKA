@@ -165,11 +165,56 @@ async function handleTraffic() {
   });
 }
 
+
+// /api/gold — Bengaluru gold & silver rates (India retail, per tola 11.6638g)
+const TOLA_GRAMS = 11.6638;
+async function handleGold() {
+  const records = [];
+  const today = new Date().toISOString().slice(0, 10);
+  const mk = (item, perGram) => ({
+    id: "gold-" + item, category: "gold", item, variety: "",
+    market: "Bengaluru", district: "Bengaluru Urban",
+    price: Math.round(perGram * TOLA_GRAMS), minPrice: null, maxPrice: null,
+    modalPrice: Math.round(perGram * TOLA_GRAMS), unit: "₹/tola (11.6638g)",
+    date: today, source: "Goodreturns Bengaluru daily rate", latitude: null, longitude: null,
+  });
+  try {
+    const res = await fetch("https://www.goodreturns.in/gold-rates/bangalore.html", {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" },
+    });
+    const html = await res.text();
+    const clean = html.replace(/&#x20b9;|&#[0-9]+;/g, "Rs ");
+    const m = clean.match(/stands at\s*<strong>Rs\s*([0-9,]+)<\/strong>\s*per gram for 24 karat[^0-9]*([0-9,]+)[^0-9]*per gram for 22 karat[^0-9]*([0-9,]+)[^0-9]*per gram for 18/i);
+    if (m) {
+      records.push(mk("Gold 24K", Number(m[1].replace(/,/g, ""))));
+      records.push(mk("Gold 22K", Number(m[2].replace(/,/g, ""))));
+      records.push(mk("Gold 18K", Number(m[3].replace(/,/g, ""))));
+    }
+  } catch {}
+  try {
+    const res = await fetch("https://www.goodreturns.in/silver-rates/bangalore.html", {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; NammaKarnataka/1.0)" },
+    });
+    const html = await res.text();
+    const cleanS = html.replace(/&#x20b9;|&#[0-9]+;/g, "Rs ");
+    const m = cleanS.match(/silver price in Bangalore stands at[^0-9]*([0-9,]+(?:\.[0-9]+)?)/i)
+      || cleanS.match(/Silver[^<]*₹\s*([0-9,]+(?:\.[0-9]+)?)\s*\/\s*(?:gm|gram)/i);
+    if (m) records.push(mk("Silver", Number(m[1].replace(/,/g, ""))));
+  } catch {}
+  return new Response(JSON.stringify({ records }), {
+    status: records.length ? 200 : 502,
+    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=3600" },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/traffic") {
       return handleTraffic();
+    }
+    if (url.pathname === "/api/gold") {
+      return handleGold();
     }
     if (url.pathname === "/api/fuel") {
       return handleFuel();

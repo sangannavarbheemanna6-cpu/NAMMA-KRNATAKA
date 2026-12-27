@@ -222,7 +222,7 @@ export default function Home() {
           fetch("https://api.gold-api.com/price/XAU").then(r => r.json()),
           fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR").then(r => r.json()),
         ]);
-        const perTola = Math.round((g.price / 31.1035) * fx.rates.INR * 10);
+        const perTola = Math.round((g.price / 31.1035) * fx.rates.INR * 11.6638);
         if (alive) setLive(s => ({ ...s, gold: perTola }));
       } catch {}
     })();
