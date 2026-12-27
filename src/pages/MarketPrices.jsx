@@ -133,6 +133,9 @@ export default function MarketPrices() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [favOnly, setFavOnly] = useState(false);
+  const [favs, setFavs] = useState(() => { try { return JSON.parse(localStorage.getItem("nk_fav_crops") || "[]"); } catch { return []; } });
+  const toggleFav = (item) => setFavs((prev) => { const next = prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]; try { localStorage.setItem("nk_fav_crops", JSON.stringify(next)); } catch {} return next; });
   const [category, setCategory] = useState("all");
   const [selectedItem, setSelectedItem] = useState("all");
   const [selectedMarket, setSelectedMarket] = useState("all");
@@ -484,12 +487,13 @@ export default function MarketPrices() {
           </div>
         ) : (
           <>
-            <p className="text-sm text-slate-500 mb-3">
-              {filteredRecords.length} {t.available}
-            </p>
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-sm text-slate-500">{filteredRecords.length} {t.available}</p>
+              <button type="button" onClick={() => setFavOnly(!favOnly)} className={"px-3 py-1.5 rounded-full text-xs font-bold border " + (favOnly ? "bg-yellow-400 text-black border-yellow-400" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700")}>⭐ {language === "kn" ? "ನನ್ನ ಬೆಳೆಗಳು" : "My Crops"} ({favs.length})</button>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {filteredRecords.map((record, index) => (
+              {(favOnly ? filteredRecords.filter((r) => favs.includes(r.item)) : filteredRecords).map((record, index) => (
                 <article
                   key={`${record.item}-${record.market}-${record.date}-${index}`}
                   className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-4 shadow-sm"
@@ -503,8 +507,9 @@ export default function MarketPrices() {
                         {record.market || record.marketName || record.location || record.district || t.allLocations}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-lg bg-green-50 dark:bg-green-950/40 text-green-800 dark:text-green-300 px-3 py-1 text-xs">
-                      {record.unit || "—"}
+                    <span className="flex items-center gap-2 shrink-0">
+                      <button type="button" onClick={() => toggleFav(record.item)} className="text-xl" title="Favourite">{favs.includes(record.item) ? "⭐" : "☆"}</button>
+                      <span className="rounded-lg bg-green-50 dark:bg-green-950/40 text-green-800 dark:text-green-300 px-3 py-1 text-xs">{record.unit || "—"}</span>
                     </span>
                   </div>
 
