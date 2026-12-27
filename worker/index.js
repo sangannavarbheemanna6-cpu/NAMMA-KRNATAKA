@@ -137,7 +137,7 @@ async function handleTraffic() {
           publishedAt: new Date(pub).toISOString(),
           activeUntil: new Date(pub + 7 * 24 * 3600 * 1000).toISOString(),
           sourceName: source,
-          sourceUrl: link,
+          sourceUrl: link.replace(/^http:/, "https:"),
         });
       }
     } catch { /* one feed failing should not hide the other */ }

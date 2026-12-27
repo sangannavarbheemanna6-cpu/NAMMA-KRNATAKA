@@ -48,7 +48,7 @@ const validAlert = (a) => {
     typeof a.descriptionEn === "string" &&
     typeof a.descriptionKn === "string" &&
     typeof a.sourceName === "string" &&
-    /^https:\/\//.test(a.sourceUrl) &&
+    /^https?:\/\//.test(a.sourceUrl) &&
     Number.isFinite(published) &&
     Number.isFinite(expires) &&
     published <= now &&
