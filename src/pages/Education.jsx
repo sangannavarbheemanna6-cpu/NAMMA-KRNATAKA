@@ -20,6 +20,8 @@ const FEEDS = {
 };
 
 const LINKS = [
+  { title: "KEA - CET / Exam Updates", kn: "KEA - CET / ಪರೀಕ್ಷೆ ಮಾಹಿತಿ", desc: "Official exam dates & notifications", knDesc: "ಅಧಿಕೃತ ಪರೀಕ್ಷೆ ದಿನಾಂಕ ಮತ್ತು ಸೂಚನೆಗಳು", url: "https://cetonline.karnataka.gov.in/kea/" },
+  { title: "KSEAB - SSLC / PUC Results", kn: "KSEAB - SSLC / PUC ಫಲಿತಾಂಶ", desc: "Official results & exam info", knDesc: "ಅಧಿಕೃತ ಫಲಿತಾಂಶ ಮತ್ತು ಪರೀಕ್ಷೆ ಮಾಹಿತಿ", url: "https://kseab.karnataka.gov.in/" },
   {
     title: "National Scholarship Portal",
     kn: "ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್",
