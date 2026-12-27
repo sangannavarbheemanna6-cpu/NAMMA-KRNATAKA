@@ -28,9 +28,9 @@ export default defineConfig({
         { src: '/icon-72.png', sizes: '72x72', type: 'image/png' },
         { src: '/icon-96.png', sizes: '96x96', type: 'image/png' },
         { src: '/icon-144.png', sizes: '144x144', type: 'image/png' },
-        { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/namma-karnataka-splash.jpeg', sizes: '1024x1024', type: 'image/jpeg', purpose: 'any' },
         { src: '/icon-192-maskable.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-        { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/namma-karnataka-splash.jpeg', sizes: '1024x1024', type: 'image/jpeg', purpose: 'maskable' },
         { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ]
     },
