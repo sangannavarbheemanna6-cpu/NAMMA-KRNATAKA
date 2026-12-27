@@ -492,3 +492,5 @@ main{background:linear-gradient(180deg,rgba(232,245,233,.65),rgba(255,248,225,.6
 .nk-day-name{color:#fff;font-weight:800;margin-top:5px}
 .nk-day-kn{color:#cdeeda;font-size:13px;margin-top:2px}
 .nk-day-in{color:#ffe98a;font-size:12px;font-weight:700;margin-top:8px}
+
+.nk-offline{background:#b91c1c;color:#fff;text-align:center;font-weight:800;padding:10px}
