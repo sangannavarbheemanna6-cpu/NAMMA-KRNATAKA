@@ -128,7 +128,7 @@ export default function Education() {
       const source = FEEDS[selectedFeed];
 
       const apiUrl =
-        `/api/rss?url=` +
+        `https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url=` +
         encodeURIComponent(source.url);
 
       const response = await fetch(apiUrl, {
