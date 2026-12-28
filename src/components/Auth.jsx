@@ -73,7 +73,7 @@ export default function Auth({ onAuthenticated }) {
     return (
       <div className="nk-splash">
         <div className="nk-splash-glow" />
-        <img src="/nk-icon.png?v=7" alt="NAMMA KARNATAKA" className="nk-splash-img" />
+        <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-splash-img" />
         <h1 className="nk-splash-title">NAMMA KARNATAKA</h1>
         <p className="nk-splash-sub">ನಮ್ಮ ಕರ್ನಾಟಕ • Karnataka Super App</p>
         <p className="nk-splash-tag">ಮಾಹಿತಿ • ಸೇವೆ • ಅಭಿವೃದ್ಧಿ</p>
@@ -86,7 +86,7 @@ export default function Auth({ onAuthenticated }) {
     return (
       <div className="nk-auth">
         <div className="nk-auth-card">
-          <img src="/nk-icon.png?v=7" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
+          <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
             NAMMA KARNATAKA
           </h1>
           <p className="nk-auth-welcome">
@@ -120,7 +120,7 @@ export default function Auth({ onAuthenticated }) {
     return (
       <div className="nk-auth">
         <div className="nk-auth-card">
-          <img src="/nk-icon.png?v=7" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
+          <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
             NAMMA KARNATAKA
           </h1>
           <button
