@@ -34,21 +34,16 @@ function fmtDist(km) {
 }
 
 function osmEmbedUrl(lat, lon) {
-  var b = 0.008;
-  return "https://www.openstreetmap.org/export/embed.html?bbox=" +
-    (lon - b) + "%2C" + (lat - b * 0.6) + "%2C" + (lon + b) + "%2C" + (lat + b * 0.6) +
-    "&layer=mapnik&marker=" + lat + "%2C" + lon;
+  return "https://maps.google.com/maps?q=" + lat + "," + lon + "&z=15&output=embed";
 }
 
 function osmDirectionsUrl(lat, lon, flat, flon) {
-  var base = "https://www.openstreetmap.org/directions?to=" + lat + "%2C" + lon;
-  if (flat && flon) base += "&from=" + flat + "%2C" + flon;
-  return base;
+  return "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lon;
 }
 
 // Featured places (hand-picked)
 function osmMapUrl(lat, lon, zoom) {
-  return "https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lon + "&zoom=" + (zoom || 15);
+  return "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon;
 }
 
 function getPlaceImage(p) {
@@ -998,7 +993,7 @@ export default function Tourism() {
                 rel="noopener"
                 className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 active:scale-95 transition-all shadow-sm"
               >
-                <HiMap size={16} /> {T("OpenStreetMap", "ಓಪನ್ ಸ್ಟ್ರೀಟ್ ಮ್ಯಾಪ್")}
+                <HiMap size={16} /> {T("Google Maps", "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್")}
               </a>
               <button
                 onClick={function () {
