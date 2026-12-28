@@ -75,7 +75,7 @@ var nearbyGroups = [
   ]},
   { label: "Explore", labelK: "ಅನ್ವೇಷಣೆ", cats: [
     { id: "tourism", e: "Attractions", k: "ಆಕರ್ಷಣೆ", i: "🏞️", q: "tourism attraction" },
-    { id: "temple", e: "Temples", k: "ದೇವಾಲಯ", i: "🛕", q: "hindu temple" },
+    { id: "temple", e: "Temples", k: "ದೇವಾಲಯ", i: "🛕", q: "temple" },
     { id: "museum", e: "Museums", k: "ಮ್ಯೂಸಿಯಂ", i: "🏛️", q: "museum" },
     { id: "viewpoint", e: "Viewpoints", k: "ವೀಕ್ಷಣಾ", i: "🌄", q: "viewpoint" }
   ]}
