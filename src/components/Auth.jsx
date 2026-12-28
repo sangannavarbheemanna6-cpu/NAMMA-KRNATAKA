@@ -7,7 +7,12 @@ import {
   getAuth,
   setPersistence,
   browserLocalPersistence,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  linkWithCredential,
+  PhoneAuthProvider,
 } from "firebase/auth";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import app from "../firebase";
 
 const auth = getAuth(app);
@@ -17,7 +22,7 @@ const provider = new GoogleAuthProvider();
 export default function Auth({ onAuthenticated }) {
   const [step, setStep] = useState("splash");
   const [user, setUser] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(""); const [phone,setPhone]=useState(""); const [otp,setOtp]=useState(""); const [confirm,setConfirm]=useState(null);
 
   useEffect(() => {
     let splashDone = false;
@@ -49,8 +54,7 @@ export default function Auth({ onAuthenticated }) {
 
       const result = await signInWithPopup(auth, provider);
 
-      setUser(result.user); try { localStorage.setItem("nk_logged_in","1"); } catch {}
-      onAuthenticated?.();
+      setUser(result.user); setStep("phone");
     } catch (err) {
       console.error(err);
       setError(err?.message || "Google login failed.");
@@ -116,6 +120,7 @@ export default function Auth({ onAuthenticated }) {
     );
   }
 
+  if(step==="phone"){return(<div className="nk-auth"><div className="nk-auth-card"><h1 className="nk-auth-title">Mobile Verification</h1><p className="nk-auth-text">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಿ</p><div id="recaptcha"></div>{!confirm?<><input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91 Mobile Number" className="w-full p-3 rounded-xl mt-3 text-black"/><button className="nk-auth-btn mt-3" onClick={async()=>{try{const v=new RecaptchaVerifier(auth,"recaptcha",{size:"invisible"});const c=await signInWithPhoneNumber(auth,phone.startsWith("+")?phone:"+91"+phone,v);setConfirm(c);}catch(e){setError(e.message)}}}>Send OTP</button></>:<><input value={otp} onChange={e=>setOtp(e.target.value)} placeholder="OTP" className="w-full p-3 rounded-xl mt-3 text-black"/><button className="nk-auth-btn mt-3" onClick={async()=>{try{const cred=PhoneAuthProvider.credential(confirm.verificationId,otp);await linkWithCredential(auth.currentUser,cred);const db=getFirestore(app);const ref=doc(db,"users",auth.currentUser.uid);const snap=await getDoc(ref);if(!snap.exists()){await setDoc(ref,{uid:auth.currentUser.uid,email:auth.currentUser.email,mobile:phone,trialUsed:true,trialStart:serverTimestamp(),trialEnd:new Date(Date.now()+30*864e5),subscriptionStatus:"trial"});}onAuthenticated?.();}catch(e){setError(e.message)}}}>Verify OTP</button></>}{error?<p className="text-red-300 text-sm mt-2">{error}</p>:null}</div></div>);}
   if (step === "google") {
     return (
       <div className="nk-auth">
