@@ -361,8 +361,8 @@ async function fetchFuelPrices(signal) {
 }
 
 async function fetchFertilizerPrices(){const mk=(item,price,unit)=>({id:"fert-"+item,category:"fertilizer",item,variety:"",market:"Govt MRP Rabi 2026-27",district:"",price,minPrice:null,maxPrice:null,modalPrice:price,unit,date:"2026-10-01",source:"Govt of India / BigHaat",latitude:null,longitude:null});return[mk("Urea 45kg",266.5,"₹/bag"),mk("DAP 50kg",1350,"₹/bag"),mk("NPK 10:26:26 50kg",1815,"₹/bag"),mk("NPK 12:32:16 50kg",1712,"₹/bag"),mk("MOP 50kg",1711,"₹/bag")];}
-async function fetchChemicalPrices(){return[];}
-async function fetchOrganicPrices(){return[];}
+async function fetchChemicalPrices(){const mk=(item,price,unit)=>({id:"chem-"+item,category:"chemical",item,variety:"",market:"Indicative MRP, check bag",district:"",price,minPrice:null,maxPrice:null,modalPrice:price,unit,date:"2026-12-01",source:"KisanPe / market",latitude:null,longitude:null});return[mk("Nano Urea 500ml",225,"₹/bottle"),mk("Nano DAP 500ml",600,"₹/bottle"),mk("SSP 50kg",515,"₹/bag")];}
+async function fetchOrganicPrices(){const mk=(item,price,unit)=>({id:"org-"+item,category:"organic",item,variety:"",market:"Indicative market range",district:"",price,minPrice:null,maxPrice:null,modalPrice:price,unit,date:"2026-12-01",source:"KisanPe / ICAR",latitude:null,longitude:null});return[mk("Vermicompost",10,"₹/kg"),mk("Neem Cake",30,"₹/kg"),mk("FYM Trolley",1850,"₹/trolley"),mk("PROM 50kg",1075,"₹/bag")];}
 const LIVE_FETCHERS = {
   fertilizer: fetchFertilizerPrices,
   chemical: fetchChemicalPrices,
