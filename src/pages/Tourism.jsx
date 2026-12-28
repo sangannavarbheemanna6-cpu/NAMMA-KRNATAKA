@@ -43,7 +43,7 @@ function osmDirectionsUrl(lat, lon, flat, flon) {
 
 // Featured places (hand-picked)
 function osmMapUrl(lat, lon, zoom) {
-  return "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon;
+  return "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lon;
 }
 
 function getPlaceImage(p) {
@@ -257,7 +257,7 @@ export default function Tourism() {
               d: haversine(lat, lon, parseFloat(item.lat), parseFloat(item.lon)),
               lat: parseFloat(item.lat),
               lon: parseFloat(item.lon),
-              maps: "https://www.google.com/maps/search/?api=1&query=" + item.lat + "," + item.lon
+              maps: "https://www.google.com/maps/dir/?api=1&destination=" + item.lat + "," + item.lon
             });
           }
         });
@@ -377,7 +377,7 @@ export default function Tourism() {
             nearby: [],
             featured: false,
             img: "",
-            maps: "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon,
+            maps: "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lon,
             isOSM: true
           });
         });
@@ -916,9 +916,9 @@ export default function Tourism() {
                 <div className="flex flex-wrap gap-1.5">
                   {(selected.nearby || []).map(function (nb, i) {
                     return (
-                      <a key={i} href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(nb+" Karnataka")} target="_blank" rel="noopener" className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded-full flex items-center gap-1">
+                      <a key={i} href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(nb+" Karnataka")} target="_blank" rel="noopener" className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded-full flex items-center gap-1">
                         <HiLocationMarker size={10} className="text-primary-500" />
-                        {nb} 🗺️
+                        {nb} 🗺️ Google Maps
                       </a>
                     );
                   })}
