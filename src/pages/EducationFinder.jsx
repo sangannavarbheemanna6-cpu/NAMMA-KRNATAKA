@@ -51,7 +51,7 @@ export default function EducationFinder(){
     try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place+", Karnataka"));const d=await r.json();
     if(d[0])search(parseFloat(d[0].lat),parseFloat(d[0].lon),place);else setError(R("Place not found","ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ"));}catch{setError(R("Network issue","ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ"));}
   }
-  useEffect(()=>{searchDistrict()},[cat]);
+  useEffect(()=>{if(place.trim())searchPlace();else searchDistrict()},[cat]);
 
   return <div className="max-w-4xl mx-auto px-4 py-4">
     <button onClick={()=>nav("/education")} className="mb-3 px-3 py-2 rounded-xl bg-white dark:bg-gray-800 shadow">← {R("Education","ಶಿಕ್ಷಣ")}</button>
@@ -75,6 +75,7 @@ export default function EducationFinder(){
     </div>
 
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
+    {origin&&items.length?<p className="text-xs font-bold mb-2">{R("Distance from","ಇಲ್ಲಿಂದ ದೂರ")}: {place||district}</p>:null}
     {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
     <div className="space-y-3">{items.slice(0,200).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
       <p className="font-extrabold">{x.name}</p>
