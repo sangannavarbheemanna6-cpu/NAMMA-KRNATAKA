@@ -12,6 +12,7 @@ const QUIZ=[
  {q:["Which animal gives milk?","ಹಾಲು ಕೊಡುವ ಪ್ರಾಣಿ?"],o:["Dog","Cat","Cow","Horse"],a:2},
  {q:["Mysuru Palace is famous for?","ಮೈಸೂರು ಅರಮನೆ ಪ್ರಸಿದ್ಧ?"],o:["Dasara","Holi","Onam","Pongal"],a:0},
 ];
+const RIDDLES=[["I have hands but cannot clap. Who am I?","ನನಗೆ ಕೈಗಳಿವೆ ಆದ್ರೆ ಚಪ್ಪಾಳೆ ಹೊಡೆಯಲ್ಲ. ನಾನು ಯಾರು?","⏰ Clock | ಗಡಿಯಾರ"],["What has a neck but no head?","ಕುತ್ತಿಗೆ ಇದೆ ತಲೆ ಇಲ್ಲ. ಏನು?","🍾 Bottle | ಬಾಟಲಿ"],["What gets wet while drying?","ಒಣಗಿಸುವಾಗ ಒದ್ದೆ ಆಗುವುದು?","🧺 Towel | ಟವೆಲ್"],["What has teeth but cannot bite?","ಹಲ್ಲು ಇದೆ ಕಚ್ಚಲ್ಲ. ಏನು?","🪮 Comb | ಬಾಚಣಿಗೆ"],["What runs but never walks?","ಓಡುತ್ತದೆ ನಡೆಯಲ್ಲ. ಏನು?","💧 Water | ನೀರು"]];
 const ANIMALS=[["🐘","Elephant","ಆನೆ"],["🦁","Lion","ಸಿಂಹ"],["🐄","Cow","ಹಸು"],["🐶","Dog","ನಾಯಿ"],["🐱","Cat","ಬೆಕ್ಕು"],["🦚","Peacock","ನವಿಲು"]];
 export default function Games(){
  const nav=useNavigate();
@@ -19,7 +20,7 @@ export default function Games(){
  useEffect(()=>{const h=()=>setLg(localStorage.getItem("nk_lang")||"bi");window.addEventListener("langchange",h);return()=>window.removeEventListener("langchange",h)},[]);
  const R=(e,k)=>lg==="en"?e:lg==="kn"?k:e+" | "+k;
  const [i,setI]=useState(0); const [score,setScore]=useState(0); const [picked,setPicked]=useState(null);
- const [animal,setAnimal]=useState(null);
+ const [animal,setAnimal]=useState(null); const [rid,setRid]=useState(0); const [col,setCol]=useState(null);
  const q=QUIZ[i%QUIZ.length];
  const pick=j=>{if(picked!==null)return;setPicked(j);if(j===q.a)setScore(s=>s+1)};
  const next=()=>{setPicked(null);setI(v=>v+1)};
@@ -44,8 +45,19 @@ export default function Games(){
    {animal&&<p style={{fontSize:24,textAlign:"center",fontWeight:800}}>{animal[0]} {R(animal[1],animal[2])}</p>}
   </div>
   <div style={card}><h2>💡 {R("Riddle","ಒಗಟು")}</h2>
-   <p>{R("I have hands but cannot clap. Who am I?","ನನಗೆ ಕೈಗಳಿವೆ ಆದ್ರೆ ಚಪ್ಪಾಳೆ ಹೊಡೆಯಲ್ಲ. ನಾನು ಯಾರು?")}</p>
-   <details><summary style={{fontWeight:800,cursor:"pointer"}}>{R("Show Answer","ಉತ್ತರ ನೋಡಿ")}</summary><p>⏰ {R("Clock","ಗಡಿಯಾರ")}</p></details>
+   <p style={{fontSize:18}}>{R(RIDDLES[rid%RIDDLES.length][0],RIDDLES[rid%RIDDLES.length][1])}</p>
+   <details key={rid}><summary style={{fontWeight:800,cursor:"pointer"}}>{R("Show Answer","ಉತ್ತರ ನೋಡಿ")}</summary><p>{RIDDLES[rid%RIDDLES.length][2]}</p></details>
+   <button onClick={()=>setRid(v=>v+1)} style={btn}>{R("Next Riddle","ಮುಂದಿನ ಒಗಟು")} →</button>
+  </div>
+  <div style={card}><h2>🎨 {R("Kids — Colours","ಮಕ್ಕಳು — ಬಣ್ಣಗಳು")}</h2>
+   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10}}>
+   {[["🔴","Red","ಕೆಂಪು"],["🔵","Blue","ನೀಲಿ"],["🟢","Green","ಹಸಿರು"],["🟡","Yellow","ಹಳದಿ"],["🟠","Orange","ಕಿತ್ತಳೆ"],["🟣","Purple","ನೇರಳೆ"]].map((c,j)=><button key={j} onClick={()=>setCol(c)} style={{fontSize:40,padding:12,borderRadius:16,background:"#fff",border:"2px solid #ffd400"}}>{c[0]}</button>)}
+   </div>
+   {col&&<p style={{fontSize:24,textAlign:"center",fontWeight:800}}>{col[0]} {R(col[1],col[2])}</p>}
+  </div>
+  <div style={card}><h2>🔢 {R("Kids — Numbers","ಮಕ್ಕಳು — ಸಂಖ್ಯೆಗಳು")}</h2>
+   <p style={{fontSize:28,textAlign:"center",fontWeight:900}}>1 2 3 4 5 6 7 8 9 10</p>
+   <p style={{textAlign:"center"}}>{R("Count with family daily","ದಿನಾ ಕುಟುಂಬದ ಜೊತೆ ಎಣಿಸಿ")}</p>
   </div>
  </div>
 }
