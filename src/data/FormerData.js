@@ -50,6 +50,9 @@ export const GROUPS = [
   { id: "grocery", en: "Grocery & Essentials", kn: "ದಿನಸಿ ಮತ್ತು ಅಗತ್ಯ ವಸ್ತುಗಳು", icon: "🛒" },
   { id: "metals", en: "Industrial Metals", kn: "ಕೈಗಾರಿಕಾ ಲೋಹಗಳು", icon: "🔩" },
   { id: "currency", en: "Currency Exchange", kn: "ಕರೆನ್ಸಿ ವಿನಿಮಯ", icon: "💱" },
+  { id: "fertilizer", en: "Fertilizer Prices", kn: "ರಸಗೊಬ್ಬರ ಬೆಲೆಗಳು", icon: "🧪" },
+  { id: "chemical", en: "Chemical Prices", kn: "ರಾಸಾಯನಿಕ ಬೆಲೆಗಳು", icon: "⚗️" },
+  { id: "organic", en: "Organic Fertilizer Prices", kn: "ಸಾವಯವ ಗೊಬ್ಬರ ಬೆಲೆಗಳು", icon: "🌿" },
 ];
 
 export const CATEGORY_ITEMS = {
@@ -84,6 +87,9 @@ export const CATEGORY_ITEMS = {
     "Copper", "Aluminium", "Iron", "Zinc",
     "Lead", "Nickel",
   ],
+  fertilizer: ["Urea","DAP","NPK","MOP","SSP"],
+  chemical: ["Pesticide","Herbicide","Fungicide"],
+  organic: ["Vermicompost","Neem Cake","FYM"],
   currency: [
     "USD", "EUR", "GBP", "AED", "SAR",
     "JPY", "AUD", "CAD", "SGD",
@@ -354,7 +360,13 @@ async function fetchFuelPrices(signal) {
     .filter((row) => row.item && row.price !== null);
 }
 
+async function fetchFertilizerPrices(){const mk=(item,price,unit)=>({id:"fert-"+item,category:"fertilizer",item,variety:"",market:"Govt MRP Rabi 2026-27",district:"",price,minPrice:null,maxPrice:null,modalPrice:price,unit,date:"2026-10-01",source:"Govt of India / BigHaat",latitude:null,longitude:null});return[mk("Urea 45kg",266.5,"₹/bag"),mk("DAP 50kg",1350,"₹/bag"),mk("NPK 10:26:26 50kg",1815,"₹/bag"),mk("NPK 12:32:16 50kg",1712,"₹/bag"),mk("MOP 50kg",1711,"₹/bag")];}
+async function fetchChemicalPrices(){return[];}
+async function fetchOrganicPrices(){return[];}
 const LIVE_FETCHERS = {
+  fertilizer: fetchFertilizerPrices,
+  chemical: fetchChemicalPrices,
+  organic: fetchOrganicPrices,
   fuel: fetchFuelPrices,
   construction: fetchConstructionPrices,
   gold: fetchGoldPrices,
