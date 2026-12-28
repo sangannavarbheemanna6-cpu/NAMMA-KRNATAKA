@@ -78,7 +78,7 @@ export default function EducationFinder(){
     {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
     <div className="space-y-3">{items.slice(0,200).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
       <p className="font-extrabold">{x.name}</p>
-      <p className="text-xs text-gray-500 mt-1">{x.type} • {x.d.toFixed(1)} km</p>
+      <p className="text-xs text-gray-500 mt-1">{x.name.toLowerCase().includes("polytechnic")?"Polytechnic":x.name.toLowerCase().includes("iti")?"ITI":x.name.toLowerCase().includes("university")?"University":x.name.toLowerCase().includes("college")?"College":x.name.toLowerCase().includes("high school")?"High School":"School"} • {x.d<1?Math.round(x.d*1000)+" m":x.d.toFixed(2)+" km"}</p>
       <div className="flex gap-2 mt-3 flex-wrap">
         <a href={`https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`} target="_blank" rel="noopener" className="px-3 py-2 rounded-lg bg-green-700 text-white text-xs font-bold">🗺️ Google Maps</a>
         {x.phone?<a href={`tel:${x.phone}`} className="px-3 py-2 rounded-lg bg-yellow-400 text-black text-xs font-bold">📞 {R("Call","ಕರೆ")}</a>:null}
