@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const SERVERS = ["https://ovp.dresel.systems/api-as/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"];
+const DISTRICTS = [["Bagalkot","ಬಾಗಲಕೋಟೆ",16.18,75.69],["Ballari","ಬಳ್ಳಾರಿ",15.14,76.92],["Belagavi","ಬೆಳಗಾವಿ",15.85,74.50],["Bengaluru Urban","ಬೆಂಗಳೂರು ನಗರ",12.97,77.59],["Bengaluru Rural","ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",13.28,77.55],["Bidar","ಬೀದರ್",17.91,77.52],["Chamarajanagar","ಚಾಮರಾಜನಗರ",11.92,76.94],["Chikkaballapur","ಚಿಕ್ಕಬಳ್ಳಾಪುರ",13.43,77.72],["Chikkamagaluru","ಚಿಕ್ಕಮಗಳೂರು",13.31,75.77],["Chitradurga","ಚಿತ್ರದುರ್ಗ",14.23,76.40],["Dakshina Kannada","ದಕ್ಷಿಣ ಕನ್ನಡ",12.87,74.88],["Davanagere","ದಾವಣಗೆರೆ",14.46,75.92],["Dharwad","ಧಾರವಾಡ",15.46,75.01],["Gadag","ಗದಗ",15.43,75.63],["Hassan","ಹಾಸನ",13.00,76.10],["Haveri","ಹಾವೇರಿ",14.79,75.40],["Kalaburagi","ಕಲಬುರಗಿ",17.33,76.83],["Kodagu","ಕೊಡಗು",12.42,75.74],["Kolar","ಕೋಲಾರ",13.13,78.13],["Koppal","ಕೊಪ್ಪಳ",15.35,76.15],["Mandya","ಮಂಡ್ಯ",12.52,76.89],["Mysuru","ಮೈಸೂರು",12.30,76.65],["Raichur","ರಾಯಚೂರು",16.20,77.36],["Ramanagara","ರಾಮನಗರ",12.72,77.28],["Shivamogga","ಶಿವಮೊಗ್ಗ",13.93,75.57],["Tumakuru","ತುಮಕೂರು",13.34,77.10],["Udupi","ಉಡುಪಿ",13.34,74.74],["Uttara Kannada","ಉತ್ತರ ಕನ್ನಡ",14.80,74.13],["Vijayapura","ವಿಜಯಪುರ",16.83,75.71],["Yadgir","ಯಾದಗಿರಿ",16.77,77.13],["Vijayanagara","ವಿಜಯನಗರ",15.27,76.39]];
+const CATS = [
+  ["all","All","ಎಲ್ಲಾ",'nwr["amenity"~"^(school|college|university|kindergarten)$"]'],
+  ["school","School","ಶಾಲೆ",'nwr["amenity"="school"]'],
+  ["high","High School","ಪ್ರೌಢಶಾಲೆ",'nwr["amenity"="school"]["name"~"high school|secondary",i]'],
+  ["college","College / PU","ಕಾಲೇಜು / PU",'nwr["amenity"="college"]'],
+  ["degree","Degree / University","ಪದವಿ / ವಿಶ್ವವಿದ್ಯಾಲಯ",'nwr["amenity"~"^(college|university)$"]'],
+];
+function distKm(a,b,c,d){const R=6371,t=(x)=>x*Math.PI/180;const h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+
+export default function EducationFinder(){
+  const nav=useNavigate();
+  const [lang,setLang]=useState(()=>{try{return localStorage.getItem("nk_lang")||"bi"}catch{return "bi"}});
+  useEffect(()=>{const h=(e)=>setLang(e.detail);window.addEventListener("langchange",h);return()=>window.removeEventListener("langchange",h)},[]);
+  const R=(en,kn)=>lang==="en"?en:lang==="kn"?kn:en+" | "+kn;
+  const [district,setDistrict]=useState("Koppal");
+  const [place,setPlace]=useState("");
+  const [cat,setCat]=useState("all");
+  const [items,setItems]=useState([]);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState("");
+  const [origin,setOrigin]=useState(null);
+
+  async function search(lat,lon,label){
+    setLoading(true);setError("");setOrigin([lat,lon]);
+    const q=CATS.find(c=>c[0]===cat)[3];
+    const query=`[out:json][timeout:25];(${q}(around:15000,${lat},${lon}););out center tags 200;`;
+    for(const s of SERVERS){
+      try{
+        const r=await fetch(s,{method:"POST",body:"data="+encodeURIComponent(query)});
+        const d=await r.json();
+        const list=(d.elements||[]).map(e=>{const la=e.lat||e.center?.lat,lo=e.lon||e.center?.lon;return{name:e.tags?.name||"",type:e.tags?.amenity||"",lat:la,lon:lo,phone:e.tags?.phone||e.tags?.["contact:phone"]||"",web:e.tags?.website||e.tags?.["contact:website"]||"",d:la?distKm(lat,lon,la,lo):999}}).filter(x=>x.name&&x.lat).sort((a,b)=>a.d-b.d);
+        setItems(list);setLoading(false);
+        if(!list.length)setError(R("No institutions found here. Try another category.","ಇಲ್ಲಿ ಸಂಸ್ಥೆಗಳು ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ವರ್ಗ ಪ್ರಯತ್ನಿಸಿ."));
+        return;
+      }catch{}
+    }
+    setLoading(false);setError(R("Network issue. Please try again.","ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."));
+  }
+  function searchDistrict(){const d=DISTRICTS.find(x=>x[0]===district);if(d)search(d[2],d[3],district);}
+  function useLocation(){navigator.geolocation.getCurrentPosition(p=>search(p.coords.latitude,p.coords.longitude,"My Location"),()=>setError(R("Location permission needed","ಸ್ಥಳ ಅನುಮತಿ ಬೇಕು")));}
+  async function searchPlace(){
+    if(!place.trim())return searchDistrict();
+    try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place+", Karnataka"));const d=await r.json();
+    if(d[0])search(parseFloat(d[0].lat),parseFloat(d[0].lon),place);else setError(R("Place not found","ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ"));}catch{setError(R("Network issue","ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ"));}
+  }
+  useEffect(()=>{searchDistrict()},[cat]);
+
+  return <div className="max-w-4xl mx-auto px-4 py-4">
+    <button onClick={()=>nav("/education")} className="mb-3 px-3 py-2 rounded-xl bg-white dark:bg-gray-800 shadow">← {R("Education","ಶಿಕ್ಷಣ")}</button>
+    <div className="nk-hero p-6 mb-4"><h1 className="text-2xl font-extrabold">🎓 {R("Education Finder","ಶಿಕ್ಷಣ ಹುಡುಕಿ")}</h1>
+    <p className="text-orange-100 text-sm mt-1">{R("School, High School, College, Degree — near you","ಶಾಲೆ, ಪ್ರೌಢಶಾಲೆ, ಕಾಲೇಜು, ಪದವಿ — ನಿಮ್ಮ ಹತ್ತಿರ")}</p></div>
+
+    <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow mb-4 space-y-3">
+      <select value={district} onChange={e=>setDistrict(e.target.value)} className="w-full p-3 rounded-xl border dark:bg-gray-900">
+        {DISTRICTS.map(d=><option key={d[0]} value={d[0]}>{R(d[0],d[1])}</option>)}
+      </select>
+      <input value={place} onChange={e=>setPlace(e.target.value)} placeholder={R("Taluk / City / Place name","ತಾಲೂಕು / ನಗರ / ಸ್ಥಳದ ಹೆಸರು")} className="w-full p-3 rounded-xl border dark:bg-gray-900"/>
+      <div className="flex gap-2 overflow-x-auto pb-1">{CATS.map(c=><button key={c[0]} onClick={()=>setCat(c[0])} className={"shrink-0 px-3 py-2 rounded-full text-xs font-bold border "+(cat===c[0]?"bg-yellow-400 text-black border-yellow-400":"bg-white dark:bg-gray-900")}>{R(c[1],c[2])}</button>)}</div>
+      <div className="grid grid-cols-2 gap-2">
+        <button onClick={searchPlace} className="py-3 rounded-xl bg-green-700 text-white font-extrabold">🔍 {R("Search","ಹುಡುಕಿ")}</button>
+        <button onClick={useLocation} className="py-3 rounded-xl bg-yellow-400 text-black font-extrabold">📍 {R("Use My Location","ನನ್ನ ಸ್ಥಳ ಬಳಸಿ")}</button>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-2 gap-2 mb-4">
+      {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
+    </div>
+
+    {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
+    {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
+    <div className="space-y-3">{items.slice(0,60).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
+      <p className="font-extrabold">{x.name}</p>
+      <p className="text-xs text-gray-500 mt-1">{x.type} • {x.d.toFixed(1)} km</p>
+      <div className="flex gap-2 mt-3 flex-wrap">
+        <a href={`https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`} target="_blank" rel="noopener" className="px-3 py-2 rounded-lg bg-green-700 text-white text-xs font-bold">🗺️ Google Maps</a>
+        {x.phone?<a href={`tel:${x.phone}`} className="px-3 py-2 rounded-lg bg-yellow-400 text-black text-xs font-bold">📞 {R("Call","ಕರೆ")}</a>:null}
+        {x.web?<a href={x.web} target="_blank" rel="noopener" className="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-xs font-bold">🌐 Website</a>:null}
+      </div></div>)}</div>
+    <p className="text-xs text-gray-400 mt-4">{R("Data: OpenStreetMap. Verify admission/fees with institution.","ಮಾಹಿತಿ: OpenStreetMap. ಪ್ರವೇಶ/ಶುಲ್ಕ ಸಂಸ್ಥೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.")}</p>
+  </div>;
+}

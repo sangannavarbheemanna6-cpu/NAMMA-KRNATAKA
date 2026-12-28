@@ -20,6 +20,7 @@ const FEEDS = {
 };
 
 const LINKS = [
+  { title: "🎓 Education Finder", kn: "🎓 ಶಿಕ್ಷಣ ಹುಡುಕಿ", desc: "Find school, college near you", knDesc: "ನಿಮ್ಮ ಹತ್ತಿರ ಶಾಲೆ, ಕಾಲೇಜು ಹುಡುಕಿ", url: "/education-finder" },
   { title: "KEA - CET / Exam Updates", kn: "KEA - CET / ಪರೀಕ್ಷೆ ಮಾಹಿತಿ", desc: "Official exam dates & notifications", knDesc: "ಅಧಿಕೃತ ಪರೀಕ್ಷೆ ದಿನಾಂಕ ಮತ್ತು ಸೂಚನೆಗಳು", url: "https://cetonline.karnataka.gov.in/kea/" },
   { title: "KSEAB - SSLC / PUC Results", kn: "KSEAB - SSLC / PUC ಫಲಿತಾಂಶ", desc: "Official results & exam info", knDesc: "ಅಧಿಕೃತ ಫಲಿತಾಂಶ ಮತ್ತು ಪರೀಕ್ಷೆ ಮಾಹಿತಿ", url: "https://kseab.karnataka.gov.in/" },
   {
@@ -265,7 +266,7 @@ export default function Education() {
               <a
                 key={index}
                 href={item.url}
-                target="_blank"
+                target={item.url.startsWith("/") ? "_self" : "_blank"}
                 rel="noopener noreferrer"
                 className="aspect-square flex flex-col justify-between bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all"
               >
@@ -396,7 +397,7 @@ export default function Education() {
                 <a
                   key={`${article.link}-${index}`}
                   href={article.link}
-                  target="_blank"
+                  target={item.url.startsWith("/") ? "_self" : "_blank"}
                   rel="noopener noreferrer"
                   className="block bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow"
                 >
