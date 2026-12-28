@@ -523,7 +523,7 @@ export default function MarketPrices() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 mt-4">
+                  {(record.min || record.max) ? <div className="grid grid-cols-2 gap-3 mt-4">
                     <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3">
                       <p className="text-xs text-slate-500">{t.min}</p>
                       <p className="font-semibold mt-1">{formatPrice(record.min)}</p>
@@ -532,7 +532,7 @@ export default function MarketPrices() {
                       <p className="text-xs text-slate-500">{t.max}</p>
                       <p className="font-semibold mt-1">{formatPrice(record.max)}</p>
                     </div>
-                  </div>
+                  </div> : null}
 
                   {nearby && record._distance != null && (
                     <p className="text-xs text-green-700 dark:text-green-400 mt-3">

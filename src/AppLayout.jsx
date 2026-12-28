@@ -104,7 +104,7 @@ export default function AppLayout() {
         <div className="nk-flag-bar" />
       </header>
 
-      {!online ? <div className="nk-offline">📴 No Internet | ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ</div> : null}
+      {!online ? <div className="nk-offline">📴 Network Issue | ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ — ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ</div> : null}
       <main className={"flex-1 " + (show ? "pb-24" : "pb-6")}>
         <Outlet />
       </main>
