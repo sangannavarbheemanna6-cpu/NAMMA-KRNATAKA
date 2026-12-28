@@ -19,8 +19,8 @@ export default function Games(){
  const [lg,setLg]=useState(()=>localStorage.getItem("nk_lang")||"bi");
  useEffect(()=>{const h=()=>setLg(localStorage.getItem("nk_lang")||"bi");window.addEventListener("langchange",h);return()=>window.removeEventListener("langchange",h)},[]);
  const R=(e,k)=>lg==="en"?e:lg==="kn"?k:e+" | "+k;
- const [i,setI]=useState(0); const [score,setScore]=useState(0); const [picked,setPicked]=useState(null);
- const [animal,setAnimal]=useState(null); const [rid,setRid]=useState(0); const [col,setCol]=useState(null);
+ const [i,setI]=useState(()=>Math.floor(Math.random()*10)); const [score,setScore]=useState(0); const [picked,setPicked]=useState(null);
+ const [animal,setAnimal]=useState(null); const [rid,setRid]=useState(()=>Math.floor(Math.random()*5)); const [col,setCol]=useState(null);
  const q=QUIZ[i%QUIZ.length];
  const pick=j=>{if(picked!==null)return;setPicked(j);if(j===q.a)setScore(s=>s+1)};
  const next=()=>{setPicked(null);setI(v=>v+1)};
@@ -58,6 +58,13 @@ export default function Games(){
   <div style={card}><h2>🔢 {R("Kids — Numbers","ಮಕ್ಕಳು — ಸಂಖ್ಯೆಗಳು")}</h2>
    <p style={{fontSize:28,textAlign:"center",fontWeight:900}}>1 2 3 4 5 6 7 8 9 10</p>
    <p style={{textAlign:"center"}}>{R("Count with family daily","ದಿನಾ ಕುಟುಂಬದ ಜೊತೆ ಎಣಿಸಿ")}</p>
+  </div>
+  <div style={card}><h2>🎯 {R("Tap Fast Game","ಬೇಗ ಒತ್ತಿ ಆಟ")}</h2>
+   <p>{R("Tap the star as many times in 10 seconds","10 ಸೆಕೆಂಡಲ್ಲಿ ಸ್ಟಾರ್ ಎಷ್ಟು ಸಲ ಒತ್ತಿ")}</p>
+   <button onClick={()=>setScore(s=>s+1)} style={{fontSize:60,width:"100%",padding:20,borderRadius:20,background:"#fff",border:"3px solid #ffd400"}}>⭐</button>
+  </div>
+  <div style={card}><h2>🏆 {R("Daily Challenge","ದಿನಾ ಸವಾಲು")}</h2>
+   <p>{R("Score 5 in quiz today and share with family","ಇಂದು ಕ್ವಿಜಲ್ಲಿ 5 ಅಂಕ ತಗೊಂಡು ಕುಟುಂಬಕ್ಕೆ ಹೇಳಿ")}</p>
   </div>
  </div>
 }
