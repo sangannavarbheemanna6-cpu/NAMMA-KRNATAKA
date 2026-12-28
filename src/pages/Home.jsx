@@ -227,7 +227,7 @@ export default function Home() {
       } catch {}
       try {
         const m = await fetch("https://mandi-api.onrender.com/v1/prices?state=Karnataka&limit=200").then(r => r.json());
-        const rows = (m.data || []).filter(x => x.modal_price);
+        const rows = (m.data || []).filter(x => x.modal_price && !["Sheep","Goat","Bull","Ox","Ram"].includes(x.commodity));
         const top = rows.sort((a,b)=>b.modal_price-a.modal_price)[0];
         if (alive && top) setLive(s => ({ ...s, mandi: top }));
       } catch {}
@@ -302,7 +302,7 @@ export default function Home() {
       {live.mandi ? (
         <button type="button" onClick={() => nav("/market-prices")} className="w-full text-left nk-hero p-5">
           <p className="text-[11px] font-bold tracking-widest text-yellow-300">🌾 {R("TOP MANDI PRICE TODAY","ಇಂದಿನ ಟಾಪ್ ಮಂಡಿ ಬೆಲೆ")}</p>
-          <p className="text-xl font-extrabold mt-2">{live.mandi.commodity} — ₹{Number(live.mandi.modal_price).toLocaleString("en-IN")}/quintal</p>
+          <p className="text-xl font-extrabold mt-2">{R(live.mandi.commodity, ({'Black pepper': 'ಕರಿ ಮೆಣಸು', 'Arecanut(Betelnut/Supari)': 'ಅಡಿಕೆ', 'Sheep': 'ಕುರಿ', 'Goat': 'ಮೇಕೆ', 'Bull': 'ಗೂಳಿ', 'Ox': 'ಎತ್ತು', 'Ram': 'ಟಗರು', 'Onion': 'ಈರುಳ್ಳಿ', 'Tomato': 'ಟೊಮೆಟೊ', 'Potato': 'ಆಲೂಗಡ್ಡೆ', 'Dry Chillies': 'ಒಣ ಮೆಣಸಿನಕಾಯಿ', 'Cotton': 'ಹತ್ತಿ', 'Maize': 'ಮೆಕ್ಕೆಜೋಳ', 'Rice': 'ಅಕ್ಕಿ', 'Paddy(Common)': 'ಭತ್ತ', 'Groundnut': 'ಕಡಲೆಕಾಯಿ', 'Coconut': 'ತೆಂಗಿನಕಾಯಿ', 'Banana': 'ಬಾಳೆಹಣ್ಣು', 'Turmeric': 'ಅರಿಶಿನ'})[live.mandi.commodity] || live.mandi.commodity)} — ₹{Number(live.mandi.modal_price).toLocaleString("en-IN")}/{R("quintal","ಕ್ವಿಂಟಾಲ್")}</p>
           <p className="text-sm text-orange-100 mt-1">{live.mandi.market}, {live.mandi.district} • {live.mandi.arrival_date}</p>
         </button>
       ) : null}
