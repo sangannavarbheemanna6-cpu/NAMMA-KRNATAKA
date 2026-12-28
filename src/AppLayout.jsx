@@ -49,8 +49,8 @@ function upcomingDays() {
 }
 
 export default function AppLayout() {
-  const [online, setOnline] = useState(navigator.onLine);
-  useEffect(() => { const on = () => setOnline(true); const off = () => setOnline(false); window.addEventListener("online", on); window.addEventListener("offline", off); return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); }; }, []);
+  const [online, setOnline] = useState(navigator.onLine); const [back,setBack]=useState(false);
+  useEffect(() => { const on = () => {setOnline(true); setBack(true); setTimeout(()=>setBack(false),3000);}; const off = () => setOnline(false); window.addEventListener("online", on); window.addEventListener("offline", off); return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); }; }, []);
   const [t, setT] = useState("");
   const [lg, setLg] = useState(() => {
     try { return localStorage.getItem("nk_lang") || "bi"; } catch { return "bi"; }
@@ -104,7 +104,7 @@ export default function AppLayout() {
         <div className="nk-flag-bar" />
       </header>
 
-      {!online ? <div className="nk-offline">📴 Network Issue | ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ — ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ</div> : null}
+      {!online ? <div className="nk-offline">📴 Internet Issue | ಇಂಟರ್ನೆಟ್ ಸಮಸ್ಯೆ</div> : back ? <div className="nk-online">✅ Back Online | ಇಂಟರ್ನೆಟ್ ಬಂದಿದೆ</div> : null}
       <main className={"flex-1 " + (show ? "pb-24" : "pb-6")}>
         <Outlet />
       </main>
