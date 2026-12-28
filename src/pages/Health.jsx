@@ -671,11 +671,11 @@ export default function Health() {
 
               <a
                 style={styles.direction}
-                href={`https://www.openstreetmap.org/directions?from=&to=${item.lat}%2C${item.lon}`}
+                href={`https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                🧭 {title("Directions", "ದಾರಿ")}
+                🗺️ Google Maps
               </a>
 
               {item.website && (
