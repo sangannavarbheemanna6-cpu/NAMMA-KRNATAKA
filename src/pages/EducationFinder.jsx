@@ -54,7 +54,7 @@ export default function EducationFinder(){
   useEffect(()=>{if(place.trim())searchPlace();else searchDistrict()},[cat]);
 
   return <div className="max-w-4xl mx-auto px-4 py-4">
-    <button onClick={()=>nav("/education")} className="mb-3 px-3 py-2 rounded-xl bg-white dark:bg-gray-800 shadow">← {R("Education","ಶಿಕ್ಷಣ")}</button>
+    <button onClick={()=>nav(-1)} className="mb-3 px-3 py-2 rounded-xl bg-white dark:bg-gray-800 shadow">← {R("Back","ಹಿಂದೆ")}</button>
     <div className="nk-hero p-6 mb-4"><h1 className="text-2xl font-extrabold">🎓 {R("Education Finder","ಶಿಕ್ಷಣ ಹುಡುಕಿ")}</h1>
     <p className="text-orange-100 text-sm mt-1">{R("School, High School, College, Degree — near you","ಶಾಲೆ, ಪ್ರೌಢಶಾಲೆ, ಕಾಲೇಜು, ಪದವಿ — ನಿಮ್ಮ ಹತ್ತಿರ")}</p></div>
 
