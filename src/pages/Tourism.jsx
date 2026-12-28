@@ -231,26 +231,28 @@ export default function Tourism() {
     if (!myLoc) return;
     setShowNearby(true);
     setShowNearbyFromMe(true);
-    fetchNearby(cat.q, myLoc.lat, myLoc.lon);
+    fetchNearby(cat.q, myLoc.lat, myLoc.lon, cat.id);
     setActiveNearby(cat.id);
   }
 
   // Fetch nearby services via Nominatim
-  function fetchNearby(query, lat, lon) {
+  function fetchNearby(query, lat, lon, catId) {
     if (!query || !lat || !lon) return;
     setNearbyLoading(true);
     setNearbyError(null);
     setNearbyResults([]);
-
-    var url = "https://nominatim.openstreetmap.org/search?format=json&limit=20&q=" +
-      encodeURIComponent(query) + "&viewbox=" + (lon-0.5) + "," + (lat+0.5) + "," + (lon+0.5) + "," + (lat-0.5) + "&bounded=1";
+    var amenityMap = {temple:"place_of_worship",hospital:"hospital",police:"police",fire:"fire_station",pharmacy:"pharmacy",restaurant:"restaurant",cafe:"cafe",fuel:"fuel",parking:"parking",bus:"bus_station"};
+    var vb = "&viewbox=" + (lon-0.2) + "," + (lat+0.2) + "," + (lon+0.2) + "," + (lat-0.2) + "&bounded=1";
+    var url = amenityMap[catId]
+      ? "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=30&amenity=" + amenityMap[catId] + vb
+      : "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=30&q=" + encodeURIComponent(query) + vb;
     fetch(url, { headers: { "User-Agent": "NAMMA-KARNATAKA/1.0" } })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var results = [];
         (data || []).forEach(function (item) {
           var name = item.name || (item.display_name ? item.display_name.split(",")[0] : "");
-          if (name && name.length > 1) {
+          if (name && name.length > 1 && ["temple","hotel","restaurant","cafe","hospital","museum","viewpoint","lodging","parking"].indexOf(name.toLowerCase()) === -1) {
             results.push({
               e: name,
               type: item.type || "",
@@ -262,7 +264,7 @@ export default function Tourism() {
           }
         });
         setNearbyLoading(false);
-        setNearbyResults(results);
+        results.sort(function(a,b){return a.d-b.d}); setNearbyResults(results.slice(0,20));
         if (results.length === 0) setNearbyError("Nearby information is currently unavailable");
       })
       .catch(function () {
@@ -273,7 +275,7 @@ export default function Tourism() {
 
   function handleNearbyClick(cat) {
     if (selected) {
-      fetchNearby(cat.q, selected.lat, selected.lon);
+      fetchNearby(cat.q, selected.lat, selected.lon, cat.id);
       setShowNearby(true);
       setActiveNearby(cat.id);
     }
@@ -718,7 +720,7 @@ export default function Tourism() {
         /* ============================== */
         /* DETAIL VIEW                     */
         /* ============================== */
-        <div className="space-y-4">
+        <div className="space-y-4"><button onClick={function(){setSelected(null);window.scrollTo({top:0,behavior:"smooth"})}} className="px-3 py-2 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold">← Back | ಹಿಂದೆ</button>
           {/* HERO IMAGE */}
           <div className="relative rounded-2xl overflow-hidden shadow-sm bg-gray-200 dark:bg-gray-700" style={{paddingBottom:"50%"}}>
             {(function(){var ie=imgErrors[selected.p];return !ie?<img src={getPlaceImage(selected)} alt={selected.e} onError={function(){var n={};for(var k in imgErrors)n[k]=imgErrors[k];n[selected.p]=true;setImgErrors(n)}} className="absolute inset-0 w-full h-full object-cover" loading="eager"/>:<div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-50 to-blue-100 dark:from-gray-800 dark:to-gray-700"><span className="text-5xl">{selected.i}</span></div>})()}
