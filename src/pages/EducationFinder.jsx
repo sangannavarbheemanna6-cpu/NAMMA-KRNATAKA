@@ -9,6 +9,9 @@ const CATS = [
   ["high","High School","ಪ್ರೌಢಶಾಲೆ",'nwr["amenity"="school"]["name"~"high school|secondary",i]'],
   ["college","College / PU","ಕಾಲೇಜು / PU",'nwr["amenity"="college"]'],
   ["degree","Degree / University","ಪದವಿ / ವಿಶ್ವವಿದ್ಯಾಲಯ",'nwr["amenity"~"^(college|university)$"]'],
+  ["poly","Polytechnic","ಪಾಲಿಟೆಕ್ನಿಕ್",'nwr["name"~"polytechnic",i]'],
+  ["iti","ITI","ಐಟಿಐ",'nwr["name"~"ITI|industrial training",i]'],
+  ["hostel","Hostel","ವಸತಿ ನಿಲಯ",'nwr["name"~"hostel",i]'],
 ];
 function distKm(a,b,c,d){const R=6371,t=(x)=>x*Math.PI/180;const h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 
@@ -68,7 +71,7 @@ export default function EducationFinder(){
     </div>
 
     <div className="grid grid-cols-2 gap-2 mb-4">
-      {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
+      {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"],["🔧 Polytechnic","https://dte.karnataka.gov.in"],["🛠️ ITI","https://employment.karnataka.gov.in"],["🏥 Ayushman","https://sast.gov.in"],["💼 KPSC Jobs","https://kpsc.karnataka.gov.in"]].map,"https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
     </div>
 
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
