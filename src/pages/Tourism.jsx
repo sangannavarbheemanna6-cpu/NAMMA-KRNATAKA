@@ -254,7 +254,7 @@ export default function Tourism() {
             results.push({
               e: name,
               type: item.type || "",
-              d: haversine(lat, lon, parseFloat(item.lat), parseFloat(item.lon)),
+              d: haversine(myLoc?myLoc.lat:lat, myLoc?myLoc.lon:lon, parseFloat(item.lat), parseFloat(item.lon)),
               lat: parseFloat(item.lat),
               lon: parseFloat(item.lon),
               maps: "https://www.google.com/maps/dir/?api=1&destination=" + item.lat + "," + item.lon
