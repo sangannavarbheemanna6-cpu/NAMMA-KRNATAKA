@@ -242,7 +242,7 @@ export default function Tourism() {
     setNearbyError(null);
     setNearbyResults([]);
 
-    var url = "https://nominatim.openstreetmap.org/search?format=json&limit=12&q=" +
+    var url = "https://nominatim.openstreetmap.org/search?format=json&limit=20&q=" +
       encodeURIComponent(query) + "&viewbox=" + (lon-0.5) + "," + (lat+0.5) + "," + (lon+0.5) + "," + (lat-0.5) + "&bounded=1";
     fetch(url, { headers: { "User-Agent": "NAMMA-KARNATAKA/1.0" } })
       .then(function (r) { return r.json(); })
@@ -685,7 +685,7 @@ export default function Tourism() {
           ) : nearbyResults.length > 0 ? (
             <div className="space-y-1 max-h-48 overflow-y-auto">
               {nearbyResults.map(function (r, i) {
-                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span><span className="text-[10px] text-gray-400">{fmtDist(r.d)}</span></a>;
+                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span><span className="text-[10px] text-gray-400">{fmtDist(r.d)}</span><span className="text-[10px] text-gray-400">{fmtDist(r.d)}</span></a>;
               })}
             </div>
           ) : null}
@@ -976,7 +976,7 @@ export default function Tourism() {
                         className="flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"
                       >
                         <HiLocationMarker size={12} className="text-blue-500 flex-shrink-0" />
-                        <span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span>
+                        <span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span><span className="text-[10px] text-gray-400">{fmtDist(r.d)}</span>
                         
                       </a>
                     );
