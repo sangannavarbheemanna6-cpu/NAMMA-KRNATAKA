@@ -70,7 +70,7 @@ export default function EducationFinder(){
       </div>
     </div>
 
-    <div className="grid grid-cols-2 gap-2 mb-4">
+    <div className="flex gap-2 overflow-x-auto pb-2 mb-2">{[["Arts","ಕಲೆ"],["Science","ವಿಜ್ಞಾನ"],["Commerce","ವಾಣಿಜ್ಯ"]].map(c=><button key={c[0]} onClick={()=>{setPlace(place);setCat("college")}} className="shrink-0 px-3 py-2 rounded-full bg-green-700 text-white text-xs font-bold">{R(c[0]+" Colleges",c[1]+" ಕಾಲೇಜುಗಳು")}</button>)}</div><div className="grid grid-cols-2 gap-2 mb-4">
       {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"],["🔧 Polytechnic","https://dte.karnataka.gov.in"],["🛠️ ITI","https://employment.karnataka.gov.in"],["💼 KPSC Jobs","https://kpsc.karnataka.gov.in"],["📚 PU Board","https://kseab.karnataka.gov.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
     </div>
 
@@ -78,8 +78,8 @@ export default function EducationFinder(){
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
     {origin&&items.length?<p className="text-xs font-bold mb-2">{R("Distance from your location","ನಿಮ್ಮ ಸ್ಥಳದಿಂದ ದೂರ")}</p>:null}
     {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
-    <div className="space-y-3">{items.slice(0,200).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
-      <p className="font-extrabold">{x.name}</p>
+    {items.length?<h2 className="text-xl font-extrabold my-3">🏆 {cat==="school"||cat==="high"?R("Top Schools","ಟಾಪ್ ಶಾಲೆಗಳು"):R("Top Colleges","ಟಾಪ್ ಕಾಲೇಜುಗಳು")} — {place||district}</h2>:null}<div className="space-y-3">{items.slice(0,200).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
+      <p className="font-extrabold">{i<5?"🏆 Top "+(i+1)+" — ":""}{x.name}</p>{i===4?<p className="text-xs font-bold text-green-700 mt-1">{R("More colleges below","ಕೆಳಗೆ ಇನ್ನಷ್ಟು")}</p>:null}
       <p className="text-xs text-gray-500 mt-1">{x.name.toLowerCase().includes("polytechnic")?"Polytechnic":x.name.toLowerCase().includes("iti")?"ITI":x.name.toLowerCase().includes("university")?"University":x.name.toLowerCase().includes("college")?"College":x.name.toLowerCase().includes("high school")?"High School":"School"} • {x.d<1?Math.round(x.d*1000)+" m":x.d.toFixed(2)+" km"}</p>
       <p className="text-xs mt-2 font-semibold">{R("Admission: Check institution / official site","ಪ್ರವೇಶ: ಸಂಸ್ಥೆ / ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಿ")} • {R("Status: Verify running","ಸ್ಥಿತಿ: ನಡೆಯುತ್ತಿದೆಯೇ ಪರಿಶೀಲಿಸಿ")} • {R("Fee: Approx. verify at institution","ಶುಲ್ಕ: ಅಂದಾಜು, ಸಂಸ್ಥೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ")}</p>
       <div className="flex gap-2 mt-3 flex-wrap">
