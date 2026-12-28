@@ -71,7 +71,7 @@ export default function EducationFinder(){
     </div>
 
     <div className="grid grid-cols-2 gap-2 mb-4">
-      {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"],["🔧 Polytechnic","https://dte.karnataka.gov.in"],["🛠️ ITI","https://employment.karnataka.gov.in"],["🏥 Ayushman","https://sast.gov.in"],["💼 KPSC Jobs","https://kpsc.karnataka.gov.in"]].map,"https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
+      {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"],["🔧 Polytechnic","https://dte.karnataka.gov.in"],["🛠️ ITI","https://employment.karnataka.gov.in"],["💼 KPSC Jobs","https://kpsc.karnataka.gov.in"],["📚 PU Board","https://kseab.karnataka.gov.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
     </div>
 
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
