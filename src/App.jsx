@@ -27,7 +27,6 @@ const Health = lazy(() => import("./pages/Health"));
 const Education = lazy(() => import("./pages/Education"));
 const EducationFinder = lazy(() => import("./pages/EducationFinder"));
 const Tourism = lazy(() => import("./pages/Tourism"));
-const Games = lazy(() => import("./pages/Games"));
 // Lazy-loaded Market Prices
 const MarketPrices = lazy(() => import("./pages/MarketPrices"));
 
@@ -79,7 +78,6 @@ export default function App() {
             <Route path="/govt-services" element={<GovtServices />} />
             <Route path="/traffic" element={<Traffic />} />
             <Route path="/tourism" element={<Tourism />} />
-            <Route path="/games" element={<Games />} />
             <Route path="/market-prices" element={<MarketPrices />} />
             <Route path="/search" element={<Search />} />
             <Route path="/settings" element={<Settings />} />

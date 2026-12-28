@@ -75,12 +75,6 @@ const feats = [
     color: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-300",
   },
   {
-    label: [["Games 🎮", "ಆಟಗಳು 🎮"]],
-    icon: HiLightBulb,
-    path: "/games",
-    color: "bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-300",
-  },
-  {
     label: [["Youth Hub", "ಯುವ ಕೇಂದ್ರ"]],
     icon: HiLightBulb,
     path: "/youth-hub",
