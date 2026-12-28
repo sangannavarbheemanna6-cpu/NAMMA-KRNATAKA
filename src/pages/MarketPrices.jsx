@@ -117,7 +117,7 @@ const formatDate = (value) => {
 export default function MarketPrices() {
   const navigate = useNavigate();
 
-  const [language] = useState(() => {
+  const [language, setLanguage] = useState(() => {
     try {
       return localStorage.getItem("nk_lang") || "bi";
     } catch {
@@ -125,6 +125,9 @@ export default function MarketPrices() {
     }
   });
 
+  useEffect(() => { const h = (e) => setLanguage(e.detail); window.addEventListener("langchange", h); return () => window.removeEventListener("langchange", h); }, []);
+  const KN_ITEMS = {'Black pepper': 'ಕರಿ ಮೆಣಸು', 'Arecanut(Betelnut/Supari)': 'ಅಡಿಕೆ', 'Apple': 'ಸೇಬು', 'Banana': 'ಬಾಳೆಹಣ್ಣು', 'Beans': 'ಹುರುಳಿಕಾಯಿ', 'Beetroot': 'ಬೀಟ್\u200cರೂಟ್', 'Brinjal': 'ಬದನೆಕಾಯಿ', 'Cabbage': 'ಎಲೆಕೋಸು', 'Capsicum': 'ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ', 'Carrot': 'ಕ್ಯಾರೆಟ್', 'Cauliflower': 'ಹೂಕೋಸು', 'Coconut': 'ತೆಂಗಿನಕಾಯಿ', 'Copra': 'ಕೊಬ್ಬರಿ', 'Cotton': 'ಹತ್ತಿ', 'Dry Chillies': 'ಒಣ ಮೆಣಸಿನಕಾಯಿ', 'Garlic': 'ಬೆಳ್ಳುಳ್ಳಿ', 'Ginger(Green)': 'ಹಸಿ ಶುಂಠಿ', 'Grapes': 'ದ್ರಾಕ್ಷಿ', 'Green Chilli': 'ಹಸಿ ಮೆಣಸಿನಕಾಯಿ', 'Green Peas': 'ಹಸಿ ಬಟಾಣಿ', 'Groundnut': 'ಕಡಲೆಕಾಯಿ', 'Ground Nut Seed': 'ಕಡಲೆಕಾಯಿ ಬೀಜ', 'Gur(Jaggery)': 'ಬೆಲ್ಲ', 'Jowar(Sorghum)': 'ಜೋಳ', 'Ladies Finger': 'ಬೆಂಡೆಕಾಯಿ', 'Lime': 'ನಿಂಬೆಹಣ್ಣು', 'Maize': 'ಮೆಕ್ಕೆಜೋಳ', 'Onion': 'ಈರುಳ್ಳಿ', 'Paddy(Common)': 'ಭತ್ತ', 'Pineapple': 'ಅನಾನಸ್', 'Potato': 'ಆಲೂಗಡ್ಡೆ', 'Raddish': 'ಮೂಲಂಗಿ', 'Ragi(Finger Millet)': 'ರಾಗಿ', 'Rice': 'ಅಕ್ಕಿ', 'Soyabean': 'ಸೋಯಾಬೀನ್', 'Sunflower/Sunflower Seed': 'ಸೂರ್ಯಕಾಂತಿ', 'Sweet Potato': 'ಗೆಣಸು', 'Tomato': 'ಟೊಮೆಟೊ', 'Bajra(Pearl Millet/Cumbu)': 'ಸಜ್ಜೆ', 'Bengal Gram(Gram)(Whole)': 'ಕಡಲೆ', 'Bengal Gram Dal(Chana Dal)': 'ಕಡಲೆ ಬೇಳೆ', 'Bitter gourd': 'ಹಾಗಲಕಾಯಿ', 'Black Gram(Urd Beans)(Whole)': 'ಉದ್ದು', 'Black Gram Dal(Urd Dal)': 'ಉದ್ದಿನ ಬೇಳೆ', 'Bunch Beans': 'ಚವಳಿಕಾಯಿ', 'Chikoos(Sapota)': 'ಸಪೋಟಾ', 'Cowpea(Lobia/Karamani)': 'ಅಲಸಂದೆ', 'Cucumbar(Kheera)': 'ಸೌತೆಕಾಯಿ', 'Foxtail Millet(Navane)': 'ನವಣೆ', 'Green Gram(Moong)(Whole)': 'ಹೆಸರು', 'Kulthi(Horse Gram)': 'ಹುರುಳಿ', 'Red gram/Arhar/Tur(whole)': 'ತೊಗರಿ', 'Red gram split/Arhar dal/Tur dal': 'ತೊಗರಿ ಬೇಳೆ', 'Ridgeguard(Tori)': 'ಹೀರೆಕಾಯಿ', 'Safflower': 'ಕುಸುಬೆ', 'Tender Coconut': 'ಎಳನೀರು', 'Wheat': 'ಗೋಧಿ', 'Turmeric': 'ಅರಿಶಿನ', 'Sugar': 'ಸಕ್ಕರೆ', 'Mango': 'ಮಾವು', 'Papaya': 'ಪಪ್ಪಾಯಿ', 'Orange': 'ಕಿತ್ತಳೆ', 'Lemon': 'ನಿಂಬೆ', 'Gold 24K': 'ಚಿನ್ನ 24K', 'Gold 22K': 'ಚಿನ್ನ 22K', 'Gold 18K': 'ಚಿನ್ನ 18K', 'Silver': 'ಬೆಳ್ಳಿ', 'Platinum': 'ಪ್ಲಾಟಿನಂ', 'Petrol': 'ಪೆಟ್ರೋಲ್', 'Diesel': 'ಡೀಸೆಲ್', 'Copper': 'ತಾಮ್ರ'};
+  const itemName = (name) => language === "kn" ? (KN_ITEMS[name] || name) : language === "bi" && KN_ITEMS[name] ? name + " | " + KN_ITEMS[name] : name;
   const kn = language === "kn" || language === "bi";
   const t = translations[kn ? "kn" : "en"];
 
@@ -501,7 +504,7 @@ export default function MarketPrices() {
                   <div className="flex justify-between items-start gap-3">
                     <div className="min-w-0">
                       <h3 className="font-bold text-base break-words">
-                        {record.item || "—"}
+                        {itemName(record.item) || "—"}
                       </h3>
                       <p className="text-xs text-slate-500 mt-1">
                         {record.market || record.marketName || record.location || record.district || t.allLocations}

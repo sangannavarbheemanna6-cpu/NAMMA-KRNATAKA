@@ -254,7 +254,8 @@ async function getLocationDetails(lat, lon) {
 }
 
 export default function Health() {
-  const [language, setLanguage] = useState("kn");
+  const [language, setLanguage] = useState(() => { try { return localStorage.getItem("nk_lang") || "bi"; } catch { return "bi"; } });
+  useEffect(() => { const h = (e) => setLanguage(e.detail); window.addEventListener("langchange", h); return () => window.removeEventListener("langchange", h); }, []);
   const [district, setDistrict] = useState("Koppal");
   const [category, setCategory] = useState("all");
   const [facilities, setFacilities] = useState([]);
@@ -271,9 +272,9 @@ export default function Health() {
   });
   const [visibleCount, setVisibleCount] = useState(50);
 
-  const kn = language === "kn";
+  const kn = language === "kn" || language === "bi";
 
-  const title = (en, kannada) => kn ? kannada : en;
+  const title = (en, kannada) => language === "kn" ? kannada : language === "bi" ? en + " | " + kannada : en;
 
   const searchArea = useCallback(async (lat, lon, radius, selectedCategory, label) => {
     setLoading(true);
