@@ -75,12 +75,6 @@ const feats = [
     color: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-300",
   },
   {
-    label: [["My Life 💡", "ನನ್ನ ಜೀವನ 💡"]],
-    icon: HiLightBulb,
-    path: "/my-life",
-    color: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-300",
-  },
-  {
     label: [["Youth Hub", "ಯುವ ಕೇಂದ್ರ"]],
     icon: HiLightBulb,
     path: "/youth-hub",
