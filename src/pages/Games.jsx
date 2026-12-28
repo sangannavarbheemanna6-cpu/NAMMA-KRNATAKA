@@ -20,7 +20,7 @@ export default function Games(){
  useEffect(()=>{const h=()=>setLg(localStorage.getItem("nk_lang")||"bi");window.addEventListener("langchange",h);return()=>window.removeEventListener("langchange",h)},[]);
  const R=(e,k)=>lg==="en"?e:lg==="kn"?k:e+" | "+k;
  const [i,setI]=useState(()=>Math.floor(Math.random()*10)); const [score,setScore]=useState(0); const [picked,setPicked]=useState(null);
- const [animal,setAnimal]=useState(null); const [rid,setRid]=useState(()=>Math.floor(Math.random()*5)); const [col,setCol]=useState(null);
+ const [animal,setAnimal]=useState(null); const [pos,setPos]=useState(0); const [dice,setDice]=useState(null); const [jel,setJel]=useState(()=>Array.from({length:36},()=>["🍬","🍭","🧁","🍩","🍪"][Math.floor(Math.random()*5)])); const [sel,setSel]=useState(null); const [rid,setRid]=useState(()=>Math.floor(Math.random()*5)); const [col,setCol]=useState(null);
  const q=QUIZ[i%QUIZ.length];
  const pick=j=>{if(picked!==null)return;setPicked(j);if(j===q.a)setScore(s=>s+1)};
  const next=()=>{setPicked(null);setI(v=>v+1)};
@@ -65,6 +65,18 @@ export default function Games(){
   </div>
   <div style={card}><h2>🏆 {R("Daily Challenge","ದಿನಾ ಸವಾಲು")}</h2>
    <p>{R("Score 5 in quiz today and share with family","ಇಂದು ಕ್ವಿಜಲ್ಲಿ 5 ಅಂಕ ತಗೊಂಡು ಕುಟುಂಬಕ್ಕೆ ಹೇಳಿ")}</p>
+  </div>
+  <div style={card}><h2>🍬 {R("Jalebi Match Game","ಜಲೇಬಿ ಮ್ಯಾಚ್ ಆಟ")}</h2>
+   <p>{R("Tap two same sweets side by side to score","ಪಕ್ಕದ ಒಂದೇ ಸಿಹಿ ಎರಡು ಒತ್ತಿ ಅಂಕ ತಗೊಳ್ಳಿ")}</p>
+   <div style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:6}}>
+   {jel.map((s,j)=><button key={j} onClick={()=>{if(sel===null)setSel(j);else{if(jel[sel]===s&&Math.abs(sel-j)<=6){setScore(v=>v+2);const n=[...jel];n[sel]=n[j]=["🍬","🍭","🧁","🍩","🍪"][Math.floor(Math.random()*5)];setJel(n)}setSel(null)}}} style={{fontSize:28,padding:10,borderRadius:12,background:sel===j?"#ffd400":"#fff",border:"2px solid #f59e0b"}}>{s}</button>)}
+   </div>
+  </div>
+  <div style={card}><h2>🐍 {R("Snake & Ladder","ಹಾವು ಏಣಿ")}</h2>
+   <p style={{fontSize:20}}>{R("Your position","ನಿಮ್ಮ ಸ್ಥಾನ")}: {pos} / 100 {dice?"🎲 "+dice:""}</p>
+   <div style={{height:18,background:"#e5e7eb",borderRadius:10}}><div style={{height:18,width:pos+"%",background:"#15803d",borderRadius:10}}></div></div>
+   <button style={btn} onClick={()=>{const d=1+Math.floor(Math.random()*6);setDice(d);let n=Math.min(100,pos+d);const lad={4:25,13:46,33:49,50:69,62:81,74:92};const snk={27:5,40:3,54:31,76:58,89:53,99:41};if(lad[n])n=lad[n];if(snk[n])n=snk[n];setPos(n);if(n===100)setScore(s=>s+10)}}>🎲 {R("Roll Dice","ದಾಳ ಹಾಕಿ")}</button>
+   {pos===100&&<p style={{fontSize:22,fontWeight:900}}>🏆 {R("You Win!","ನೀವು ಗೆದ್ದಿರಿ!")}</p>}
   </div>
  </div>
 }
