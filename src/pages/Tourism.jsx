@@ -243,13 +243,13 @@ export default function Tourism() {
     setNearbyResults([]);
 
     var url = "https://nominatim.openstreetmap.org/search?format=json&limit=12&q=" +
-      encodeURIComponent(query) + "&lat=" + lat + "&lon=" + lon + "&bounded=1";
+      encodeURIComponent(query) + "&viewbox=" + (lon-0.15) + "," + (lat+0.15) + "," + (lon+0.15) + "," + (lat-0.15) + "&bounded=1";
     fetch(url, { headers: { "User-Agent": "NAMMA-KARNATAKA/1.0" } })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var results = [];
         (data || []).forEach(function (item) {
-          var name = item.display_name ? item.display_name.split(",")[0] : (item.name || "");
+          var name = item.name || (item.display_name ? item.display_name.split(",")[0] : "");
           if (name && name.length > 1) {
             results.push({
               e: name,
