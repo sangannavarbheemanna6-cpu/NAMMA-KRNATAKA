@@ -28,7 +28,7 @@ export default function Auth({ onAuthenticated }) {
       } else {
         setStep((s) => (s === "splash" ? "welcome" : s));
       }
-    }, 900);
+    }, 3000);
 
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser); try { if (currentUser) localStorage.setItem("nk_logged_in","1"); } catch {}
