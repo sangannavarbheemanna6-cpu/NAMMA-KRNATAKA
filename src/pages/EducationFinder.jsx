@@ -31,7 +31,7 @@ export default function EducationFinder(){
   async function search(lat,lon,label){
     setLoading(true);setError("");setOrigin([lat,lon]);
     const q=CATS.find(c=>c[0]===cat)[3];
-    const query=`[out:json][timeout:25];(${q}(around:15000,${lat},${lon}););out center tags 200;`;
+    const query=`[out:json][timeout:25];(${q}(around:30000,${lat},${lon}););out center tags 500;`;
     for(const s of SERVERS){
       try{
         const r=await fetch(s,{method:"POST",body:"data="+encodeURIComponent(query)});
@@ -61,8 +61,8 @@ export default function EducationFinder(){
     <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow mb-4 space-y-3">
       <select value={district} onChange={e=>setDistrict(e.target.value)} className="w-full p-3 rounded-xl border dark:bg-gray-900">
         {DISTRICTS.map(d=><option key={d[0]} value={d[0]}>{R(d[0],d[1])}</option>)}
-      </select>
-      <input value={place} onChange={e=>setPlace(e.target.value)} placeholder={R("Taluk / City / Place name","ತಾಲೂಕು / ನಗರ / ಸ್ಥಳದ ಹೆಸರು")} className="w-full p-3 rounded-xl border dark:bg-gray-900"/>
+      </select><datalist id="nk-places">{['Bengaluru', 'Mysuru', 'Hubballi', 'Dharwad', 'Mangaluru', 'Belagavi', 'Kalaburagi', 'Davanagere', 'Shivamogga', 'Tumakuru', 'Vijayapura', 'Ballari', 'Udupi', 'Koppal', 'Raichur', 'Hassan', 'Mandya', 'Bagalkot', 'Bidar', 'Chitradurga', 'Gadag', 'Haveri', 'Kolar', 'Kodagu', 'Yadgir', 'Gangavathi', 'Hospet', 'Hosapete', 'Sirsi', 'Karwar', 'Puttur', 'Karkala', 'Sagar', 'Ranebennur', 'Channapatna', 'Ramanagara', 'Kanakapura', 'Doddaballapur', 'Hoskote', 'Nelamangala', 'Bhadravati', 'Tiptur', 'Arsikere', 'Chikmagalur', 'Madikeri', 'Kushalnagar', 'Gokak', 'Athani', 'Jamkhandi', 'Mudhol', 'Sindhanur', 'Manvi', 'Lingasugur', 'Shahapur', 'Surpur', 'Chincholi', 'Sedam', 'Basavakalyan', 'Humnabad', 'Bhalki', 'Aurad'].map(x=><option key={x} value={x}/>)}</datalist>
+      <input value={place} onChange={e=>setPlace(e.target.value)} list="nk-places" placeholder={R("Taluk / City / Place name","ತಾಲೂಕು / ನಗರ / ಸ್ಥಳದ ಹೆಸರು")} className="w-full p-3 rounded-xl border dark:bg-gray-900"/>
       <div className="flex gap-2 overflow-x-auto pb-1">{CATS.map(c=><button key={c[0]} onClick={()=>setCat(c[0])} className={"shrink-0 px-3 py-2 rounded-full text-xs font-bold border "+(cat===c[0]?"bg-yellow-400 text-black border-yellow-400":"bg-white dark:bg-gray-900")}>{R(c[1],c[2])}</button>)}</div>
       <div className="grid grid-cols-2 gap-2">
         <button onClick={searchPlace} className="py-3 rounded-xl bg-green-700 text-white font-extrabold">🔍 {R("Search","ಹುಡುಕಿ")}</button>
@@ -76,7 +76,7 @@ export default function EducationFinder(){
 
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
     {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
-    <div className="space-y-3">{items.slice(0,60).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
+    <div className="space-y-3">{items.slice(0,200).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
       <p className="font-extrabold">{x.name}</p>
       <p className="text-xs text-gray-500 mt-1">{x.type} • {x.d.toFixed(1)} km</p>
       <div className="flex gap-2 mt-3 flex-wrap">
