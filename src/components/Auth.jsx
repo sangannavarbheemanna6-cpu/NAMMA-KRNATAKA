@@ -5,10 +5,13 @@ import {
   signOut,
   onAuthStateChanged,
   getAuth,
+  setPersistence,
+  browserLocalPersistence,
 } from "firebase/auth";
 import app from "../firebase";
 
 const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {});
 const provider = new GoogleAuthProvider();
 
 export default function Auth({ onAuthenticated }) {
@@ -25,10 +28,10 @@ export default function Auth({ onAuthenticated }) {
       } else {
         setStep((s) => (s === "splash" ? "welcome" : s));
       }
-    }, 2800);
+    }, 900);
 
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+      setUser(currentUser); try { if (currentUser) localStorage.setItem("nk_logged_in","1"); } catch {}
       if (currentUser && splashDone) {
         onAuthenticated?.();
       }
@@ -46,7 +49,7 @@ export default function Auth({ onAuthenticated }) {
 
       const result = await signInWithPopup(auth, provider);
 
-      setUser(result.user);
+      setUser(result.user); try { localStorage.setItem("nk_logged_in","1"); } catch {}
       onAuthenticated?.();
     } catch (err) {
       console.error(err);
@@ -70,7 +73,7 @@ export default function Auth({ onAuthenticated }) {
     return (
       <div className="nk-splash">
         <div className="nk-splash-glow" />
-        <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-splash-img" />
+        <img src="/nk-icon.png?v=7" alt="NAMMA KARNATAKA" className="nk-splash-img" />
         <h1 className="nk-splash-title">NAMMA KARNATAKA</h1>
         <p className="nk-splash-sub">ನಮ್ಮ ಕರ್ನಾಟಕ • Karnataka Super App</p>
         <p className="nk-splash-tag">ಮಾಹಿತಿ • ಸೇವೆ • ಅಭಿವೃದ್ಧಿ</p>
@@ -83,7 +86,7 @@ export default function Auth({ onAuthenticated }) {
     return (
       <div className="nk-auth">
         <div className="nk-auth-card">
-          <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
+          <img src="/nk-icon.png?v=7" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
             NAMMA KARNATAKA
           </h1>
           <p className="nk-auth-welcome">
@@ -117,7 +120,7 @@ export default function Auth({ onAuthenticated }) {
     return (
       <div className="nk-auth">
         <div className="nk-auth-card">
-          <img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
+          <img src="/nk-icon.png?v=7" alt="NAMMA KARNATAKA" className="nk-auth-logo" /><h1 className="nk-auth-title">
             NAMMA KARNATAKA
           </h1>
           <button

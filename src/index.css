@@ -445,7 +445,7 @@ body{background:linear-gradient(180deg,#eef7ee 0%,#f7f3e3 55%,#fdf8e7 100%)}
 .nk-app-bg{background:linear-gradient(180deg,#e8f5e9 0%,#f7f3e3 45%,#fffdf2 100%)}
 .nk-splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#1d6b45 0%,#0b3d27 45%,#062417 100%);overflow:hidden}
 .nk-splash-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.45),transparent 65%);top:8%;filter:blur(10px)}
-.nk-splash-img{position:relative;width:min(72vw,320px);height:min(72vw,320px);object-fit:cover;border-radius:50%;border:4px solid #ffd400;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 10px rgba(255,212,0,.15);animation:nkPop .7s ease both}
+.nk-splash-img{position:relative;width:min(72vw,320px);height:min(72vw,320px);object-fit:cover;border-radius:28px;background:#062417;border:4px solid #ffd400;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 10px rgba(255,212,0,.15);animation:nkPop .7s ease both}
 .nk-splash-title{position:relative;color:#fff;font-size:30px;font-weight:900;letter-spacing:1px;margin-top:14px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
 .nk-splash-sub{position:relative;color:#ffe98a;font-weight:700;font-size:16px}
 .nk-splash-tag{position:relative;color:#cdeeda;font-size:14px;font-weight:600}
@@ -457,7 +457,7 @@ body{background:linear-gradient(180deg,#eef7ee 0%,#f7f3e3 55%,#fdf8e7 100%)}
 /* Premium auth (no white anywhere) */
 .nk-auth{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1d6b45 0%,#0b3d27 45%,#062417 100%)}
 .nk-auth-card{width:100%;max-width:420px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,0,.35);border-radius:28px;padding:34px 26px;backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.nk-auth-logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:3px solid #ffd400;margin:0 auto 16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.nk-auth-logo{width:132px;height:132px;object-fit:cover;border-radius:24px;background:#062417;border:3px solid #ffd400;margin:0 auto 16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .nk-auth-title{color:#fff;font-size:26px;font-weight:900;letter-spacing:.5px}
 .nk-auth-welcome{color:#ffe98a;font-size:22px;font-weight:800;margin-top:14px}
 .nk-auth-sub{color:#cdeeda;font-size:17px;font-weight:700;margin-top:2px}
