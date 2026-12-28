@@ -115,7 +115,7 @@ export default function Tourism() {
     catch (e) { return []; }
   });
   var [imgErrors, setImgErrors] = useState({});
-  var [selected, setSelected] = useState(null);
+  var [selected, setSelected] = useState(null); useEffect(function(){var h=function(){setSelected(null)};window.addEventListener("popstate",h);return function(){window.removeEventListener("popstate",h)}},[]);
   var [showFavsOnly, setShowFavsOnly] = useState(false);
   var [sortByDist, setSortByDist] = useState(false);
 
@@ -1043,7 +1043,7 @@ export default function Tourism() {
                 return (
                   <div
                     key={p.p}
-                    onClick={function () { setSelected(p); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                    onClick={function () { window.history.pushState({place:1},""); setSelected(p); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:shadow-md active:scale-[0.98] transition-all cursor-pointer p-4"
                   >
                     <div className="flex items-start gap-3">
