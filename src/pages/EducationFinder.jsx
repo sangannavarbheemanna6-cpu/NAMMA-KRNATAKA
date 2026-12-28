@@ -26,7 +26,7 @@ export default function EducationFinder(){
   const [items,setItems]=useState([]);
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState("");
-  const [origin,setOrigin]=useState(null); const [info,setInfo]=useState({}); async function loadInfo(name){setInfo(s=>({...s,[name]:"Loading..."})); try{const u="https://news.google.com/rss/search?q="+encodeURIComponent(name+" admission fee"); const r=await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url="+encodeURIComponent(u)); const d=await r.json(); setInfo(s=>({...s,[name]:(d.items||[]).slice(0,3).map(x=>x.title).join(" • ")||"No result, verify at institution"}));}catch{setInfo(s=>({...s,[name]:"Network issue"}));}} const [userLoc,setUserLoc]=useState(null); useEffect(()=>{navigator.geolocation?.getCurrentPosition(p=>setUserLoc([p.coords.latitude,p.coords.longitude]),()=>{})},[]);
+  const [origin,setOrigin]=useState(null); const [info,setInfo]=useState({}); async function loadInfo(name){setInfo(s=>({...s,[name]:"Loading..."})); try{const u="https://www.bing.com/news/search?format=rss&q="+encodeURIComponent(name+" admission fee Karnataka"); const r=await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url="+encodeURIComponent(u)); const d=await r.json(); setInfo(s=>({...s,[name]:(d.items||[]).slice(0,3).map(x=>x.title).join(" • ")||"No result, verify at institution"}));}catch{setInfo(s=>({...s,[name]:"Network issue"}));}} const [userLoc,setUserLoc]=useState(null); useEffect(()=>{navigator.geolocation?.getCurrentPosition(p=>setUserLoc([p.coords.latitude,p.coords.longitude]),()=>{})},[]);
 
   async function search(lat,lon,label){
     setLoading(true);setError("");setOrigin([lat,lon]);
