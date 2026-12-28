@@ -74,6 +74,7 @@ export default function EducationFinder(){
       {[["🎓 SSP Scholarship","https://ssp.postmatric.karnataka.gov.in"],["📝 KEA Exams","https://cetonline.karnataka.gov.in/kea/"],["🏫 KSEAB Results","https://kseab.karnataka.gov.in/"],["🚌 KSRTC Bus Pass","https://ksrtc.in"],["🔧 Polytechnic","https://dte.karnataka.gov.in"],["🛠️ ITI","https://employment.karnataka.gov.in"],["💼 KPSC Jobs","https://kpsc.karnataka.gov.in"],["📚 PU Board","https://kseab.karnataka.gov.in"]].map(x=><a key={x[0]} href={x[1]} target="_blank" rel="noopener" className="p-3 rounded-xl bg-white dark:bg-gray-800 shadow text-sm font-bold text-center">{x[0]}</a>)}
     </div>
 
+    <div className="bg-yellow-50 dark:bg-gray-800 rounded-2xl p-4 shadow mb-4 text-sm"><b>📅 Admission / Fee (Official KEA)</b><p className="mt-1">KCET 2026: Apply 17 Jan–16 Feb 2026 • Govt Engg fee ₹47,100/year (GM)</p><p>B.Ed 2026-27: Govt ₹3,000 • Aided ₹4,000 • Private Govt-quota ₹8,000/year</p><p className="text-xs text-gray-500">Source: KEA. College-wise date/fee official site alli verify madi.</p></div>
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
     {origin&&items.length?<p className="text-xs font-bold mb-2">{R("Distance from your location","ನಿಮ್ಮ ಸ್ಥಳದಿಂದ ದೂರ")}</p>:null}
     {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
