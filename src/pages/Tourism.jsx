@@ -243,7 +243,7 @@ export default function Tourism() {
     setNearbyResults([]);
 
     var url = "https://nominatim.openstreetmap.org/search?format=json&limit=12&q=" +
-      encodeURIComponent(query) + "&viewbox=" + (lon-0.15) + "," + (lat+0.15) + "," + (lon+0.15) + "," + (lat-0.15) + "&bounded=1";
+      encodeURIComponent(query) + "&viewbox=" + (lon-0.5) + "," + (lat+0.5) + "," + (lon+0.5) + "," + (lat-0.5) + "&bounded=1";
     fetch(url, { headers: { "User-Agent": "NAMMA-KARNATAKA/1.0" } })
       .then(function (r) { return r.json(); })
       .then(function (data) {
@@ -254,7 +254,7 @@ export default function Tourism() {
             results.push({
               e: name,
               type: item.type || "",
-              d: haversine(myLoc?myLoc.lat:lat, myLoc?myLoc.lon:lon, parseFloat(item.lat), parseFloat(item.lon)),
+              d: haversine(lat, lon, parseFloat(item.lat), parseFloat(item.lon)),
               lat: parseFloat(item.lat),
               lon: parseFloat(item.lon),
               maps: "https://www.google.com/maps/dir/?api=1&destination=" + item.lat + "," + item.lon
@@ -685,7 +685,7 @@ export default function Tourism() {
           ) : nearbyResults.length > 0 ? (
             <div className="space-y-1 max-h-48 overflow-y-auto">
               {nearbyResults.map(function (r, i) {
-                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span></a>;
+                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span><span className="text-[10px] text-gray-400">{fmtDist(r.d)}</span></a>;
               })}
             </div>
           ) : null}
