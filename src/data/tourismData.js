@@ -38,7 +38,7 @@ function add(p, e, k, d, t, tal, i, lat, lon, z, desc, descK, imp, impK, best, f
     nearby: nb || [],
     featured: false,
     img: img || "",
-    maps: "https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lon + "&zoom=" + z
+    maps: "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon
   });
 }
 

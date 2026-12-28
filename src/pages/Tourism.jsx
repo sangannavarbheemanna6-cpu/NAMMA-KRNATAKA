@@ -257,7 +257,7 @@ export default function Tourism() {
               d: haversine(lat, lon, parseFloat(item.lat), parseFloat(item.lon)),
               lat: parseFloat(item.lat),
               lon: parseFloat(item.lon),
-              maps: "https://www.openstreetmap.org/?mlat=" + item.lat + "&mlon=" + item.lon + "&zoom=16"
+              maps: "https://www.google.com/maps/search/?api=1&query=" + item.lat + "," + item.lon
             });
           }
         });
@@ -377,7 +377,7 @@ export default function Tourism() {
             nearby: [],
             featured: false,
             img: "",
-            maps: "https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lon + "&zoom=15",
+            maps: "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon,
             isOSM: true
           });
         });
@@ -685,7 +685,7 @@ export default function Tourism() {
           ) : nearbyResults.length > 0 ? (
             <div className="space-y-1 max-h-48 overflow-y-auto">
               {nearbyResults.map(function (r, i) {
-                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e}</span><span className="text-[10px] text-gray-400 flex-shrink-0">{fmtDist(r.d)}</span></a>;
+                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span><span className="text-[10px] text-gray-400 flex-shrink-0">{fmtDist(r.d)}</span></a>;
               })}
             </div>
           ) : null}
@@ -916,10 +916,10 @@ export default function Tourism() {
                 <div className="flex flex-wrap gap-1.5">
                   {(selected.nearby || []).map(function (nb, i) {
                     return (
-                      <span key={i} className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded-full flex items-center gap-1">
+                      <a key={i} href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(nb+" Karnataka")} target="_blank" rel="noopener" className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded-full flex items-center gap-1">
                         <HiLocationMarker size={10} className="text-primary-500" />
-                        {nb}
-                      </span>
+                        {nb} 🗺️
+                      </a>
                     );
                   })}
                 </div>
@@ -976,7 +976,7 @@ export default function Tourism() {
                         className="flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"
                       >
                         <HiLocationMarker size={12} className="text-blue-500 flex-shrink-0" />
-                        <span className="flex-1 truncate">{r.e}</span>
+                        <span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span>
                         <span className="text-[10px] text-gray-400 dark:text-gray-500 flex-shrink-0">{fmtDist(r.d)}</span>
                       </a>
                     );
@@ -1000,7 +1000,7 @@ export default function Tourism() {
                   if (navigator.share) {
                     navigator.share({ title: selected.e, text: selected.desc, url: selected.maps });
                   } else {
-                    window.open("https://www.openstreetmap.org/directions?from=&to=" + selected.lat + "%2C" + selected.lon, "_blank");
+                    window.open("https://www.google.com/maps/dir/?api=1&destination=" + selected.lat + "," + selected.lon, "_blank");
                   }
                 }}
                 className="px-3.5 bg-green-600 text-white rounded-xl text-sm hover:bg-green-700 active:scale-95 transition-all shadow-sm flex items-center"
