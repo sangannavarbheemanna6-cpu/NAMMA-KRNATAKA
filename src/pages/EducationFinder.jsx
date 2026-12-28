@@ -26,7 +26,7 @@ export default function EducationFinder(){
   const [items,setItems]=useState([]);
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState("");
-  const [origin,setOrigin]=useState(null);
+  const [origin,setOrigin]=useState(null); const [userLoc,setUserLoc]=useState(null); useEffect(()=>{navigator.geolocation?.getCurrentPosition(p=>setUserLoc([p.coords.latitude,p.coords.longitude]),()=>{})},[]);
 
   async function search(lat,lon,label){
     setLoading(true);setError("");setOrigin([lat,lon]);
@@ -36,7 +36,7 @@ export default function EducationFinder(){
       try{
         const r=await fetch(s,{method:"POST",body:"data="+encodeURIComponent(query)});
         const d=await r.json();
-        const list=(d.elements||[]).map(e=>{const la=e.lat||e.center?.lat,lo=e.lon||e.center?.lon;return{name:e.tags?.name||"",type:e.tags?.amenity||"",lat:la,lon:lo,phone:e.tags?.phone||e.tags?.["contact:phone"]||"",web:e.tags?.website||e.tags?.["contact:website"]||"",d:la?distKm(lat,lon,la,lo):999}}).filter(x=>x.name&&x.lat).sort((a,b)=>a.d-b.d);
+        const list=(d.elements||[]).map(e=>{const la=e.lat||e.center?.lat,lo=e.lon||e.center?.lon;return{name:e.tags?.name||"",type:e.tags?.amenity||"",lat:la,lon:lo,phone:e.tags?.phone||e.tags?.["contact:phone"]||"",web:e.tags?.website||e.tags?.["contact:website"]||"",d:la?distKm(userLoc?userLoc[0]:lat,userLoc?userLoc[1]:lon,la,lo):999}}).filter(x=>x.name&&x.lat).sort((a,b)=>a.d-b.d);
         setItems(list);setLoading(false);
         if(!list.length)setError(R("No institutions found here. Try another category.","ಇಲ್ಲಿ ಸಂಸ್ಥೆಗಳು ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ವರ್ಗ ಪ್ರಯತ್ನಿಸಿ."));
         return;
@@ -75,7 +75,7 @@ export default function EducationFinder(){
     </div>
 
     {loading?<p className="text-center py-8 font-bold">{R("Loading...","ಲೋಡ್ ಆಗುತ್ತಿದೆ...")}</p>:null}
-    {origin&&items.length?<p className="text-xs font-bold mb-2">{R("Distance from","ಇಲ್ಲಿಂದ ದೂರ")}: {place||district}</p>:null}
+    {origin&&items.length?<p className="text-xs font-bold mb-2">{R("Distance from your location","ನಿಮ್ಮ ಸ್ಥಳದಿಂದ ದೂರ")}</p>:null}
     {error?<p className="text-center py-4 font-bold text-red-600">{error}</p>:null}
     <div className="space-y-3">{items.slice(0,200).map((x,i)=><div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow">
       <p className="font-extrabold">{x.name}</p>
