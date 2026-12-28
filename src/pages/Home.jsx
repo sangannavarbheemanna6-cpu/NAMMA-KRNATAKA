@@ -69,6 +69,12 @@ const feats = [
     color: "bg-cyan-50 text-cyan-600 dark:bg-cyan-900/30 dark:text-cyan-300",
   },
   {
+    label: [["Education Finder", "ಶಿಕ್ಷಣ ಹುಡುಕಿ"]],
+    icon: HiAcademicCap,
+    path: "/education-finder",
+    color: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-300",
+  },
+  {
     label: [["Youth Hub", "ಯುವ ಕೇಂದ್ರ"]],
     icon: HiLightBulb,
     path: "/youth-hub",
