@@ -685,7 +685,7 @@ export default function Tourism() {
           ) : nearbyResults.length > 0 ? (
             <div className="space-y-1 max-h-48 overflow-y-auto">
               {nearbyResults.map(function (r, i) {
-                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span><span className="text-[10px] text-gray-400 flex-shrink-0">{fmtDist(r.d)}</span></a>;
+                return <a key={i} href={r.maps} target="_blank" rel="noopener" className="flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 text-xs text-gray-700 dark:text-gray-300 transition-colors"><HiLocationMarker size={11} className="text-blue-500 flex-shrink-0"/><span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span></a>;
               })}
             </div>
           ) : null}
@@ -977,7 +977,7 @@ export default function Tourism() {
                       >
                         <HiLocationMarker size={12} className="text-blue-500 flex-shrink-0" />
                         <span className="flex-1 truncate">{r.e||"Hotel"}</span><span>🗺️ Google Maps</span>
-                        <span className="text-[10px] text-gray-400 dark:text-gray-500 flex-shrink-0">{fmtDist(r.d)}</span>
+                        
                       </a>
                     );
                   })}
