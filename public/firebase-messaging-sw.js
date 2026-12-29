@@ -36,3 +36,5 @@ self.addEventListener("notificationclick", (event) => {
   const url = event.notification?.data?.url || "/";
   event.waitUntil(clients.openWindow(url));
 });
+
+self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch{} e.waitUntil(self.registration.showNotification(d.title||"NAMMA KARNATAKA",{body:d.body||"New update",icon:"/icon-192.png",data:{url:d.url||"/"}}))});
