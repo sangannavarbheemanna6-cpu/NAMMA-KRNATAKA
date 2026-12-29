@@ -55,7 +55,7 @@ export default function AppLayout() {
   const [lg, setLg] = useState(() => {
     try { return localStorage.getItem("nk_lang") || "bi"; } catch { return "bi"; }
   });
-  const loc = useLocation();
+  const loc = useLocation(); const srcParam=new URLSearchParams(loc.search).get("src"); const srcTitle=new URLSearchParams(loc.search).get("t");
   const R = (en, kn) => (lg === "en" ? en : lg === "kn" ? kn : en + " | " + kn);
 
   useEffect(() => {
@@ -106,6 +106,7 @@ export default function AppLayout() {
 
       {!online ? <div className="nk-offline">📴 Internet Issue | ಇಂಟರ್ನೆಟ್ ಸಮಸ್ಯೆ</div> : back ? <div className="nk-online">✅ Back Online | ಇಂಟರ್ನೆಟ್ ಬಂದಿದೆ</div> : null}
       <main className={"flex-1 " + (show ? "pb-24" : "pb-6")}>
+        {srcParam ? <a href={srcParam} target="_blank" rel="noreferrer" style={{display:"block",margin:"12px",padding:"14px",borderRadius:"16px",background:"linear-gradient(135deg,#062417,#14532d)",color:"#fff",border:"2px solid #ffd400",textDecoration:"none",fontWeight:700}}>🔔 {srcTitle||"Notification Update"}<br/><span style={{color:"#ffd400"}}>👉 Website open madi | ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ</span></a> : null}
         <Outlet />
       </main>
 
