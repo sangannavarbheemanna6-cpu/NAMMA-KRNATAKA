@@ -47,7 +47,7 @@ export function listenForWebPush() {
     const messaging = getMessaging(app);
 
     return onMessage(messaging, (payload) => {
-      const n=payload.notification||{}; if(Notification.permission==="granted") new Notification(n.title||"NAMMA KARNATAKA",{body:n.body||"",icon:"/icon-192.png",data:payload.data||{}}).onclick=()=>window.open(payload.data?.url||"/","_blank");
+      const n=payload.notification||{}; if(localStorage.getItem("nk_notif")!=="off" && Notification.permission==="granted") new Notification(n.title||"NAMMA KARNATAKA",{body:n.body||"",icon:"/icon-192.png",data:payload.data||{}}).onclick=()=>window.open(payload.data?.url||"/","_blank");
     });
   } catch (error) {
     console.error("Web Push listener failed:", error);

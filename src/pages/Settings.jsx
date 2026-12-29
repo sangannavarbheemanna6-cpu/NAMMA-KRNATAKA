@@ -106,7 +106,7 @@ export default function Settings() {
 
   const _np = useState(function () {
     try {
-      return Notification.permission === "granted";
+      return localStorage.getItem("nk_notif")!=="off" && Notification.permission === "granted";
     } catch (e) {
       return false;
     }
@@ -147,6 +147,8 @@ export default function Settings() {
   };
 
   const enableNotifications = async function () {
+    if (notificationsEnabled) { localStorage.setItem("nk_notif","off"); setNotificationsEnabled(false); return; }
+    localStorage.setItem("nk_notif","on");
     try {
       const token = await initWebPush();
 
@@ -224,7 +226,7 @@ export default function Settings() {
             }
           >
             {notificationsEnabled
-              ? R(T.en.notificationsEnabled, T.kn.notificationsEnabled)
+              ? R("Notifications ON - Tap to OFF","ಅಧಿಸೂಚನೆ ON - OFF ಮಾಡಲು ಒತ್ತಿ")
               : R(T.en.enableNotifications, T.kn.enableNotifications)}
           </button>
         </div>
