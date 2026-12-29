@@ -9,5 +9,10 @@
   "assets": {
     "not_found_handling": "single-page-application",
     "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
   }
 }

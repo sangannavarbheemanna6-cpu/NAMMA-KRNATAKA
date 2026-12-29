@@ -233,7 +233,7 @@ async function handleRss(url) {
   }
 }
 
-export default {
+export default { async scheduled(event,env,ctx){ const feeds=["https://www.thehindu.com/news/national/karnataka/feeder/default.rss"]; for(const f of feeds){ try{ await fetch(f);}catch{} } },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (/^\/(apple-touch-icon|icon-\d+(-maskable)?|nk-icon)\.png$/.test(url.pathname)) return nkIcon();
