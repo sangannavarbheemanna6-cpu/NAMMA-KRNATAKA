@@ -14,5 +14,11 @@
     "crons": [
       "*/5 * * * *"
     ]
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NK_KV",
+      "id": "b00db24c0cb248bcb4430d442d14b055"
+    }
+  ]
 }
