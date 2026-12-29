@@ -7,7 +7,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 export default defineConfig({
   base: './',
   plugins: [react(), VitePWA({
-    registerType: 'autoUpdate',
+    registerType: 'autoUpdate', strategies:'injectManifest', srcDir:'src', filename:'sw.js', injectManifest:{globPatterns:['**/*.{js,css,html}']},
     includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'offline.html'],
     manifest: {
       id: '/',
