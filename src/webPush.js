@@ -18,7 +18,7 @@ export async function initWebPush() {
     }
 
     const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
-    try{ const sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:"BM1e42SScVmoP764C82CoxnNwGXb7Epi8_wRVZC-frMIgcwFLvtv4mBfIaAWjjwkYXzrbU1m7G9vxIZU7z6LrVo"}); await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)}); }catch(e){}
+    try{ const sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob("BM1e42SScVmoP764C82CoxnNwGXb7Epi8_wRVZC-frMIgcwFLvtv4mBfIaAWjjwkYXzrbU1m7G9vxIZU7z6LrVo".replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))}); await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)}); }catch(e){}
 
     const messaging = getMessaging(app);
 
