@@ -29,7 +29,7 @@ export async function initWebPush() {
 
     if (token) {
       console.log("Web FCM Token:", token);
-      localStorage.setItem("nk_web_fcm_token", token);
+      localStorage.setItem("nk_web_fcm_token", token); fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fcm:token})});
       return token;
     }
 
