@@ -57,6 +57,10 @@ export default function AppLayout() {
   });
   const loc = useLocation(); const srcParam=new URLSearchParams(loc.search).get("src"); const srcTitle=new URLSearchParams(loc.search).get("t"); const srcPage=new URLSearchParams(loc.search).get("p");
   const R = (en, kn) => (lg === "en" ? en : lg === "kn" ? kn : en + " | " + kn);
+  const [updates,setUpdates]=useState([]);
+  useEffect(()=>{ const FEEDS={"/news":"https://www.thehindu.com/news/national/karnataka/feeder/default.rss","/education":"https://timesofindia.indiatimes.com/rssfeeds/913168846.cms","/weather":"https://www.bing.com/news/search?q=Karnataka+weather+rain&format=rss","/traffic":"https://www.bing.com/news/search?q=Karnataka+traffic&format=rss","/govt-services":"https://www.bing.com/news/search?q=Karnataka+government+scheme&format=rss","/health":"https://www.bing.com/news/search?q=Karnataka+health&format=rss","/market-prices":"https://www.bing.com/news/search?q=Karnataka+mandi+price+agriculture+farmer&format=rss","/bus":"https://www.bing.com/news/search?q=KSRTC+BMTC+bus&format=rss","/tourism":"https://www.bing.com/news/search?q=Karnataka+tourism&format=rss","/emergency-services":"https://www.bing.com/news/search?q=Karnataka+emergency+alert&format=rss","/youth-hub":"https://www.bing.com/news/search?q=Karnataka+jobs+exam&format=rss"}; const feed=FEEDS[loc.pathname]; setUpdates([]); if(!feed)return; let live=true; fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url="+encodeURIComponent(feed)).then(r=>r.json()).then(d=>{ if(live&&d.items)setUpdates(d.items.slice(0,5)); }).catch(()=>{}); return ()=>{live=false;}; },[loc.pathname]);
+  const ago=(d)=>{ const s=(Date.now()-new Date(d).getTime())/1000; if(!isFinite(s)||s<0)return ""; if(s<3600)return Math.max(1,Math.round(s/60))+" minutes ago"; if(s<86400)return Math.round(s/3600)+" hours ago"; return Math.round(s/86400)+" days ago"; };
+  const realUrl=(u)=>{ try{ const x=new URL((u||"").replace(/&amp;/g,"&")); return x.searchParams.get("url")||u; }catch{ return u; } };
 
   useEffect(() => {
     const u = () => {
@@ -109,6 +113,7 @@ export default function AppLayout() {
         {srcParam ? <a href={srcParam} target="_blank" rel="noreferrer" style={{display:"block",margin:"12px",padding:"16px",borderRadius:"18px",background:"linear-gradient(135deg,#062417,#14532d)",color:"#fff",border:"2px solid #ffd400",textDecoration:"none",boxShadow:"0 8px 24px rgba(0,0,0,.25)"}}><div style={{color:"#ffd400",fontWeight:800,fontSize:"13px"}}>🔔 NAMMA KARNATAKA{srcPage?" • "+srcPage+" Update":""}</div><div style={{fontWeight:700,fontSize:"17px",lineHeight:1.4,margin:"8px 0"}}>{srcTitle||"New Update"}</div><div style={{color:"#ffd400",fontWeight:800}}>👉 Full details nodu | ಪೂರ್ಣ ವಿವರ ನೋಡಿ</div></a> : null}
         <Outlet />
       </main>
+      {updates.length ? <section style={{margin:"0 12px 18px",padding:"16px",borderRadius:"18px",background:"linear-gradient(135deg,#062417,#14532d)",border:"2px solid #ffd400",color:"#fff"}}><div style={{color:"#ffd400",fontWeight:800,marginBottom:"10px"}}>🔔 {R("Latest Updates","ಹೊಸ ಅಪ್‌ಡೇಟ್‌ಗಳು")}</div>{updates.map((u,i)=><a key={i} href={realUrl(u.link)} target="_blank" rel="noreferrer" style={{display:"block",color:"#fff",textDecoration:"none",padding:"10px 0",borderTop:i?"1px solid rgba(255,255,255,.18)":"none"}}><div style={{fontWeight:700,lineHeight:1.4}}>{u.title}</div><div style={{color:"#ffd400",fontSize:"13px",marginTop:"4px"}}>{ago(u.pubDate)}</div></a>)}</section> : null}
 
 
       <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed right-4 bottom-24 z-50 w-11 h-11 rounded-full bg-yellow-400 text-black font-extrabold shadow-lg">↑</button>
