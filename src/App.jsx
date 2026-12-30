@@ -8,6 +8,7 @@ import Auth from "./components/Auth";
 import { initPushNotifications } from "./pushNotifications";
 
 import Home from "./pages/Home";
+import Portal from "./pages/Portal";
 import Weather from "./pages/Weather";
 import EmergencyServices from "./pages/EmergencyServices";
 import Bus from "./pages/Bus";
@@ -85,6 +86,7 @@ export default function App() {
             <Route path="/more" element={<More />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/portal" element={<Portal />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
