@@ -244,7 +244,7 @@ export default function Tourism() {
     setNearbyError(null);
     setNearbyResults([]);
     var amenityMap = {temple:"place_of_worship",hospital:"hospital",police:"police",fire:"fire_station",pharmacy:"pharmacy",restaurant:"restaurant",cafe:"cafe",fuel:"fuel",parking:"parking",bus:"bus_station"};
-    var vb = "&viewbox=" + (lon-0.2) + "," + (lat+0.2) + "," + (lon+0.2) + "," + (lat-0.2) + "&bounded=1";
+    var vb = "&viewbox=" + (lon-0.5) + "," + (lat+0.5) + "," + (lon+0.5) + "," + (lat-0.5) + "&bounded=1";
     var url = amenityMap[catId]
       ? "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=30&amenity=" + amenityMap[catId] + vb
       : "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=30&q=" + encodeURIComponent(query) + vb;
@@ -267,7 +267,7 @@ export default function Tourism() {
         });
         setNearbyLoading(false);
         results.sort(function(a,b){return a.d-b.d}); setNearbyResults(results.slice(0,20));
-        if (results.length === 0) setNearbyError("Nearby information is currently unavailable");
+        if (results.length === 0) { fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=30&q="+encodeURIComponent(query+" near "+lat+","+lon)).then(function(r){return r.json()}).then(function(d2){ var r2=[]; (d2||[]).forEach(function(item){ var name=item.name||(item.display_name?item.display_name.split(",")[0]:""); if(name&&name.length>1) r2.push({e:name,d:haversine(lat,lon,parseFloat(item.lat),parseFloat(item.lon)),lat:parseFloat(item.lat),lon:parseFloat(item.lon),maps:"https://www.google.com/maps/dir/?api=1&destination="+item.lat+","+item.lon}); }); r2.sort(function(a,b){return a.d-b.d}); setNearbyResults(r2.slice(0,20)); if(!r2.length) setNearbyError("Nearby information is currently unavailable"); }).catch(function(){setNearbyError("Nearby information is currently unavailable")}); }
       })
       .catch(function () {
         setNearbyLoading(false);
@@ -711,7 +711,7 @@ export default function Tourism() {
                   : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-500")
               }
             >
-              {c.e}
+              {c.e} ({c.id==="all"?places.length:c.id==="top"?75:places.filter(function(x){return x.t===c.id}).length})
             </button>
           );
         })}
