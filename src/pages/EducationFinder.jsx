@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const SERVERS = ["https://ovp.dresel.systems/api-as/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"];
+const SERVERS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter","https://maps.vk.com/osm/tools/overpass/api/interpreter","https://overpass-api.de/api/interpreter"];
 const DISTRICTS = [["Bagalkot","ಬಾಗಲಕೋಟೆ",16.18,75.69],["Ballari","ಬಳ್ಳಾರಿ",15.14,76.92],["Belagavi","ಬೆಳಗಾವಿ",15.85,74.50],["Bengaluru Urban","ಬೆಂಗಳೂರು ನಗರ",12.97,77.59],["Bengaluru Rural","ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",13.28,77.55],["Bidar","ಬೀದರ್",17.91,77.52],["Chamarajanagar","ಚಾಮರಾಜನಗರ",11.92,76.94],["Chikkaballapur","ಚಿಕ್ಕಬಳ್ಳಾಪುರ",13.43,77.72],["Chikkamagaluru","ಚಿಕ್ಕಮಗಳೂರು",13.31,75.77],["Chitradurga","ಚಿತ್ರದುರ್ಗ",14.23,76.40],["Dakshina Kannada","ದಕ್ಷಿಣ ಕನ್ನಡ",12.87,74.88],["Davanagere","ದಾವಣಗೆರೆ",14.46,75.92],["Dharwad","ಧಾರವಾಡ",15.46,75.01],["Gadag","ಗದಗ",15.43,75.63],["Hassan","ಹಾಸನ",13.00,76.10],["Haveri","ಹಾವೇರಿ",14.79,75.40],["Kalaburagi","ಕಲಬುರಗಿ",17.33,76.83],["Kodagu","ಕೊಡಗು",12.42,75.74],["Kolar","ಕೋಲಾರ",13.13,78.13],["Koppal","ಕೊಪ್ಪಳ",15.35,76.15],["Mandya","ಮಂಡ್ಯ",12.52,76.89],["Mysuru","ಮೈಸೂರು",12.30,76.65],["Raichur","ರಾಯಚೂರು",16.20,77.36],["Ramanagara","ರಾಮನಗರ",12.72,77.28],["Shivamogga","ಶಿವಮೊಗ್ಗ",13.93,75.57],["Tumakuru","ತುಮಕೂರು",13.34,77.10],["Udupi","ಉಡುಪಿ",13.34,74.74],["Uttara Kannada","ಉತ್ತರ ಕನ್ನಡ",14.80,74.13],["Vijayapura","ವಿಜಯಪುರ",16.83,75.71],["Yadgir","ಯಾದಗಿರಿ",16.77,77.13],["Vijayanagara","ವಿಜಯನಗರ",15.27,76.39]];
 const CATS = [
   ["all","All","ಎಲ್ಲಾ",'nwr["amenity"~"^(school|college|university|kindergarten)$"]'],
