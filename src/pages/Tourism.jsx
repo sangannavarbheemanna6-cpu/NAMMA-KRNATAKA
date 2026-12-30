@@ -86,8 +86,8 @@ nearbyGroups.forEach(function(g) { allNearbyCats = allNearbyCats.concat(g.cats);
 
 // Category display list
 var displayCats = [
-  { id: "featured", e: "⭐ Featured", k: "⭐ ವೈಶಿಷ್ಟ್ಯ", i: "⭐" },
-  { id: "all", e: "🏞️ All 47 Places", k: "🏞️ ಎಲ್ಲಾ 47 ಸ್ಥಳ", i: "🏞️" }
+  { id: "top", e: "⭐ Top Places", k: "⭐ ಟಾಪ್ ಸ್ಥಳ", i: "⭐" },
+  { id: "all", e: "🏞️ All 450 Places", k: "🏞️ ಎಲ್ಲಾ 450 ಸ್ಥಳ", i: "🏞️" }
 ].concat(cats.map(function (c) {
   return { id: c.id, e: c.i + " " + c.e, k: c.i + " " + c.k, i: c.i };
 }));
@@ -108,7 +108,7 @@ export default function Tourism() {
 
   // State
   var [query, setQuery] = useState("");
-  var [activeCat, setActiveCat] = useState("featured");
+  var [activeCat, setActiveCat] = useState("top");
   var [favorites, setFavorites] = useState(loadFavs);
   var [trips, setTrips] = useState(function () {
     try { return JSON.parse(localStorage.getItem("nkt_trips") || "[]"); }
@@ -436,8 +436,8 @@ export default function Tourism() {
     var result = [].concat(places);
 
     // Featured / Category filter — only for builtin mode
-    if (activeCat === "featured") {
-      result = result.filter(function (p) { return FEATURED_IDS.includes(p.p); });
+    if (activeCat === "top") {
+      result = result.filter(function (p) { return FEATURED_IDS.includes(p.p) || (p.tags||[]).includes("Top") || !String(p.p).startsWith("osm"); }).slice(0,75);
     } else if (activeCat !== "all" && activeCat !== "search") {
       result = result.filter(function (p) { return p.t === activeCat; });
     }
@@ -460,7 +460,7 @@ export default function Tourism() {
     }
 
     // Merge OSM search results when in "both" or "osm" mode and no specific category
-    if ((searchMode === "both" || searchMode === "osm") && q && q.length >= 2 && (activeCat === "all" || activeCat === "featured")) {
+    if ((searchMode === "both" || searchMode === "osm") && q && q.length >= 2 && (activeCat === "all" || activeCat === "top")) {
       // Add OSM results that aren't duplicates of built-in
       var existingNames = {};
       result.forEach(function (p) { existingNames[p.e.toLowerCase()] = true; });
@@ -507,7 +507,7 @@ export default function Tourism() {
         <HiSearch className="absolute left-3.5 top-3 text-gray-400" size={16} />
         <input
           value={query}
-          onChange={function (e) { setQuery(e.target.value); if (activeCat !== "all" && activeCat !== "featured") setActiveCat("all"); }}
+          onChange={function (e) { setQuery(e.target.value); if (activeCat !== "all" && activeCat !== "top") setActiveCat("all"); }}
           placeholder={T("🔎 Search across Karnataka — name, district, category...","🔎 ಕರ್ನಾಟಕದಾದ್ಯಂತ ಹುಡುಕಿ — ಹೆಸರು, ಜಿಲ್ಲೆ, ವರ್ಗ...")}
           className="w-full pl-10 pr-10 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
         />
