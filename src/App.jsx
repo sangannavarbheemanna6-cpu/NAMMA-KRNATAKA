@@ -47,7 +47,7 @@ export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    initPushNotifications();
+    if(localStorage.getItem("nk_notif")!=="off")initPushNotifications();
   }, []);
 
   if (!authenticated) {
