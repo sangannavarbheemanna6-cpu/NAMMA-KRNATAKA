@@ -151,7 +151,7 @@ export default function Settings() {
     if (notificationsEnabled) { localStorage.setItem("nk_notif","off"); setNotificationsEnabled(false); disableWebPush(); disablePushNotifications(); return; }
     localStorage.setItem("nk_notif","on");
     try {
-      initPushNotifications(); const token = await initWebPush();
+      initPushNotifications(); const token = await initWebPush(true);
 
       if (token) {
         setNotificationsEnabled(true);

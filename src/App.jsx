@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import AppLayout from "./AppLayout";
 import Auth from "./components/Auth";
 import { initPushNotifications } from "./pushNotifications";
+import { initWebPush } from "./webPush";
 
 import Home from "./pages/Home";
 import Portal from "./pages/Portal";
@@ -48,7 +49,7 @@ export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    if(localStorage.getItem("nk_notif")!=="off")initPushNotifications();
+    if(localStorage.getItem("nk_notif")!=="off"){initPushNotifications(); initWebPush();}
   }, []);
 
   if (!authenticated) {
