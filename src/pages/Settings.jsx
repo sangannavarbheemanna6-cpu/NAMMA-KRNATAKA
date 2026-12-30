@@ -153,15 +153,12 @@ export default function Settings() {
     try {
       initPushNotifications(); const token = await initWebPush(true);
 
-      if (token) {
-        setNotificationsEnabled(true);
+      if (token) { alert("Notification ON success 💛"); setNotificationsEnabled(true);
         return;
       }
 
       try {
-        setNotificationsEnabled(
-          Notification.permission === "granted"
-        );
+        alert("Notification ON aglilla: "+(window.__nkPushError||Notification.permission)); setNotificationsEnabled(false);
       } catch (e) {
         setNotificationsEnabled(false);
       }

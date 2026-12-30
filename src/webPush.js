@@ -19,7 +19,7 @@ export async function initWebPush(forceFresh) {
 
     const registration = await navigator.serviceWorker.ready;
     let webOk=false;
-    for(let i=0;i<3&&!webOk;i++){ try{ let sub=await registration.pushManager.getSubscription(); if(forceFresh&&sub){try{await sub.unsubscribe();}catch(e){} sub=null;} if(!sub) sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob("BM1e42SScVmoP764C82CoxnNwGXb7Epi8_wRVZC-frMIgcwFLvtv4mBfIaAWjjwkYXzrbU1m7G9vxIZU7z6LrVo".replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))}); const r=await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)}); webOk=r.ok; }catch(e){ await new Promise(r=>setTimeout(r,800)); } }
+    for(let i=0;i<3&&!webOk;i++){ try{ let sub=await registration.pushManager.getSubscription(); if(forceFresh&&sub){try{await sub.unsubscribe();}catch(e){} sub=null;} if(!sub) sub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob("BM1e42SScVmoP764C82CoxnNwGXb7Epi8_wRVZC-frMIgcwFLvtv4mBfIaAWjjwkYXzrbU1m7G9vxIZU7z6LrVo".replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))}); const r=await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)}); webOk=r.ok; }catch(e){ window.__nkPushError=e.message; await new Promise(r=>setTimeout(r,800)); } }
     if(webOk) return "web";
 
     const messaging = getMessaging(app);
