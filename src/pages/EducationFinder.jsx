@@ -86,7 +86,7 @@ export default function EducationFinder(){
         <a href={`https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`} target="_blank" rel="noopener" className="px-3 py-2 rounded-lg bg-green-700 text-white text-xs font-bold">🗺️ Google Maps</a>
         {x.phone?<a href={`tel:${x.phone}`} className="px-3 py-2 rounded-lg bg-yellow-400 text-black text-xs font-bold">📞 {R("Call","ಕರೆ")}</a>:null}
         <button onClick={()=>loadInfo(x.name)} className="px-3 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">📅 Admission / Fee</button>
-        {x.web?<a href={x.web} target="_blank" rel="noopener" className="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-xs font-bold">🌐 Website</a>:null}
+        {x.web?<a href={x.web} target="_blank" rel="noopener" className="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-xs font-bold">🌐 Visit</a>:null}
       </div>{info[x.name]?<p className="text-xs mt-2 bg-blue-50 dark:bg-gray-700 p-2 rounded-lg">{info[x.name]}</p>:null}</div>)}</div>
     <p className="text-xs text-gray-400 mt-4">{R("Data: OpenStreetMap. Verify admission/fees with institution.","ಮಾಹಿತಿ: OpenStreetMap. ಪ್ರವೇಶ/ಶುಲ್ಕ ಸಂಸ್ಥೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.")}</p>
   </div>;

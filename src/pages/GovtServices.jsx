@@ -12,7 +12,7 @@ var _ru=useState(lr());var used=_ru[0],sused=_ru[1];
 var _tb=useState(false);var tf=_tb[0];
 useEffect(function(){var h=function(e){slg(e.detail)};window.addEventListener("langchange",h);return function(){window.removeEventListener("langchange",h)}},[]);
 var tfav=function(id){var nf;if(favs.includes(id))nf=favs.filter(function(f){return f!==id});else nf=[...favs,id];sfv(nf);sf(nf)};
-var open=function(s){var nu=[s.id].concat(used.filter(function(u){return u!==s.id}));sused(nu);sru(nu);window.open(s.url,"_blank")};
+var open=function(s){var nu=[s.id].concat(used.filter(function(u){return u!==s.id}));sused(nu);sru(nu);window.location.href="/portal?url="+encodeURIComponent(s.url)+"&t="+encodeURIComponent(s.en||"NAMMA KARNATAKA")};
 var filt=services.filter(function(s){var ql=q.toLowerCase();var m=s.en.toLowerCase().includes(ql)||s.kn.includes(q);if(cat!=="all")m=m&&s.cat===cat;return m});
 var rf=function(){var u=lr();var fv=lf();sused(u);sfv(fv)};
 var showF=favs.length>0&&cat==="all"&&!q;

@@ -49,7 +49,7 @@ return<div className="max-w-2xl mx-auto px-4 py-4"><div className="flex items-ce
 
 :<div><div className="mb-4 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-200 dark:border-amber-800"><p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">{R(TR.en.bmtcNote,TR.kn.bmtcNote)}</p></div>
 
-<div className="mb-4"><a href="https://mybmtc.karnataka.gov.in" target="_blank" rel="noopener" className="flex items-center justify-center gap-2 py-3 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors"><HiExternalLink size={16}/>Visit BMTC Official Website</a></div>
+<div className="mb-4"><a href="https://mybmtc.karnataka.gov.in" target="_blank" rel="noopener" className="flex items-center justify-center gap-2 py-3 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors"><HiExternalLink size={16}/>Visit</a></div>
 
 <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-2 uppercase">{R("Major Bus Stations","ಪ್ರಮುಖ ಬಸ್ ನಿಲ್ದಾಣಗಳು")} ({BMTC_STANDS.length})</h3>
 <div className="grid grid-cols-2 gap-2">{BMTC_STANDS.map(function(s,i){return<div key={i} className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border dark:border-gray-700"><HiLocationMarker className="text-blue-500 mb-1" size={14}/><p className="text-xs font-medium text-gray-700 dark:text-gray-300">{s}</p></div>})}</div>

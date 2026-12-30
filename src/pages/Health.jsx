@@ -685,7 +685,7 @@ export default function Health() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  🌐 {title("Website", "ವೆಬ್‌ಸೈಟ್")}
+                  🌐 {title("Visit", "ತೆರೆಯಿರಿ")}
                 </a>
               )}
             </div>
