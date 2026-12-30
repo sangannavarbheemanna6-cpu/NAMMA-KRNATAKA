@@ -1,7 +1,7 @@
 import{useState,useEffect}from"react";import{useNavigate}from"react-router-dom";import{HiArrowLeft,HiBell,HiTrash,HiBadgeCheck}from"react-icons/hi";
 
-function getHistory(){try{return JSON.parse(localStorage.getItem("nk_notif")||"[]")}catch(e){return[]}}
-function saveHistory(h){localStorage.setItem("nk_notif",JSON.stringify(h.slice(0,50)))}
+function getHistory(){try{return JSON.parse(localStorage.getItem("nk_notif_history")||"[]")}catch(e){return[]}}
+function saveHistory(h){localStorage.setItem("nk_notif_history",JSON.stringify(h.slice(0,50)))}
 
 const T={en:{t:"Notifications",enable:"Enable Notifications",enabled:"Notifications Enabled",disabled:"Notifications Disabled",enableDesc:"Allow browser notifications for important updates",noNotif:"No notifications yet",clear:"Clear History",test:"Send Test Notification",testTitle:"Test Notification",testBody:"NAMMA KARNATAKA is working! You will receive alerts here.",sent:"Notification sent!",unsupported:"Notifications not supported in this browser."},kn:{t:"ಅಧಿಸೂಚನೆಗಳು",enable:"ಅಧಿಸೂಚನೆ ಸಕ್ರಿಯಗೊಳಿಸಿ",enabled:"ಅಧಿಸೂಚನೆ ಸಕ್ರಿಯ",disabled:"ಅಧಿಸೂಚನೆ ನಿಷ್ಕ್ರಿಯ",enableDesc:"ಪ್ರಮುಖ ನವೀಕರಣಗಳಿಗಾಗಿ ಬ್ರೌಸರ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ",noNotif:"ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ",clear:"ಇತಿಹಾಸ ಅಳಿಸಿ",test:"ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ ಕಳುಹಿಸಿ",testTitle:"ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ",testBody:"ನಮ್ಮ ಕರ್ನಾಟಕ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ!",sent:"ಕಳುಹಿಸಲಾಗಿದೆ!",unsupported:"ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅಧಿಸೂಚನೆ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ."}};
 
