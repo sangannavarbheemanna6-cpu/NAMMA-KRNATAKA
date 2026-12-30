@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Outlet, NavLink, useLocation } from "react-router-dom";
+import { Outlet, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { HiHome, HiCloud, HiNewspaper, HiSearch, HiOfficeBuilding } from "react-icons/hi";
 
 const items = [
@@ -55,8 +55,8 @@ export default function AppLayout() {
   const [lg, setLg] = useState(() => {
     try { return localStorage.getItem("nk_lang") || "bi"; } catch { return "bi"; }
   });
-  const loc = useLocation();
-  useEffect(()=>{ const h=(e)=>{ const a=e.target.closest&&e.target.closest("a[href]"); if(!a)return; const href=a.getAttribute("href")||""; if(!/^https?:\/\//.test(href))return; if(href.includes("google.com/maps")||href.includes("maps.google")||href.includes("wa.me")||href.includes("workers.dev/portal"))return; if(loc.pathname==="/portal")return; e.preventDefault(); window.location.href="/portal?url="+encodeURIComponent(href)+"&t="+encodeURIComponent((a.textContent||"NAMMA KARNATAKA").trim().slice(0,80)); }; document.addEventListener("click",h); return ()=>document.removeEventListener("click",h); },[loc.pathname]); const srcParam=new URLSearchParams(loc.search).get("src"); const srcTitle=new URLSearchParams(loc.search).get("t"); const srcPage=new URLSearchParams(loc.search).get("p");
+  const loc = useLocation(); const navigate = useNavigate();
+  useEffect(()=>{ const h=(e)=>{ const a=e.target.closest&&e.target.closest("a[href]"); if(!a)return; const href=a.getAttribute("href")||""; if(!/^https?:\/\//.test(href))return; if(href.includes("google.com/maps")||href.includes("maps.google")||href.includes("wa.me")||href.includes("workers.dev/portal"))return; if(loc.pathname==="/portal")return; e.preventDefault(); navigate("/portal?url="+encodeURIComponent(href)+"&t="+encodeURIComponent((a.textContent||"NAMMA KARNATAKA").trim().slice(0,80))); }; document.addEventListener("click",h); return ()=>document.removeEventListener("click",h); },[loc.pathname]); const srcParam=new URLSearchParams(loc.search).get("src"); const srcTitle=new URLSearchParams(loc.search).get("t"); const srcPage=new URLSearchParams(loc.search).get("p");
   const R = (en, kn) => (lg === "en" ? en : lg === "kn" ? kn : en + " | " + kn);
   const [updates,setUpdates]=useState([]);
   useEffect(()=>{ const FEEDS={"/news":"https://www.thehindu.com/news/national/karnataka/feeder/default.rss","/education":"https://timesofindia.indiatimes.com/rssfeeds/913168846.cms","/weather":"https://www.bing.com/news/search?q=Karnataka+weather+rain&format=rss","/traffic":"https://www.bing.com/news/search?q=Karnataka+traffic&format=rss","/govt-services":"https://www.bing.com/news/search?q=Karnataka+government+scheme&format=rss","/health":"https://www.bing.com/news/search?q=Karnataka+health&format=rss","/market-prices":"https://www.bing.com/news/search?q=Karnataka+mandi+price+agriculture+farmer&format=rss","/bus":"https://www.bing.com/news/search?q=KSRTC+BMTC+bus&format=rss","/tourism":"https://www.bing.com/news/search?q=Karnataka+tourism&format=rss","/emergency-services":"https://www.bing.com/news/search?q=Karnataka+emergency+alert&format=rss","/youth-hub":"https://www.bing.com/news/search?q=Karnataka+jobs+exam&format=rss"}; const feed=FEEDS[loc.pathname]; setUpdates([]); if(!feed)return; let live=true; fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url="+encodeURIComponent(feed)).then(r=>r.json()).then(d=>{ if(live&&d.items)setUpdates(d.items.slice(0,5)); }).catch(()=>{}); return ()=>{live=false;}; },[loc.pathname]);
