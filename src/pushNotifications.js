@@ -17,7 +17,7 @@ export async function initPushNotifications() {
 
     await PushNotifications.addListener("registration", (token) => {
       console.log("FCM Device Token:", token.value);
-      localStorage.setItem("nk_fcm_token", token.value);
+      localStorage.setItem("nk_fcm_token", token.value); fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fcm:token.value})});
     });
 
     await PushNotifications.addListener("registrationError", (error) => {
@@ -34,7 +34,7 @@ export async function initPushNotifications() {
     await PushNotifications.addListener(
       "pushNotificationActionPerformed",
       (action) => {
-        console.log("Push notification opened:", action);
+        const u=action.notification?.data?.url; if(u)window.location.href=u;
       }
     );
 
