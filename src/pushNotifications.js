@@ -44,3 +44,11 @@ export async function initPushNotifications() {
     return null;
   }
 }
+
+export async function disablePushNotifications(){
+  try{
+    const token=localStorage.getItem("nk_fcm_token");
+    if(token) await fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/unsubscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fcm:token})});
+    await PushNotifications.unregister();
+  }catch(e){}
+}
