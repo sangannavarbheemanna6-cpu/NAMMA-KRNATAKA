@@ -108,6 +108,8 @@ export default function Tourism() {
 
   // State
   var [query, setQuery] = useState("");
+  var [tourismUpdates, setTourismUpdates] = useState([]);
+  useEffect(function(){ fetch("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/api/rss?url="+encodeURIComponent("https://www.bing.com/news/search?format=rss&q=Karnataka+tourism")).then(function(r){return r.text()}).then(function(x){ var items=[]; var re=/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([^\]<]+)[\s\S]*?<link>(?:<!\[CDATA\[)?([^\]<]+)[\s\S]*?<pubDate>([^<]+)<\/pubDate>/g; var m; while((m=re.exec(x))&&items.length<10){ var mins=Math.max(1,Math.round((Date.now()-new Date(m[3]).getTime())/60000)); items.push({title:m[1],link:m[2],ago:mins<60?mins+" minutes ago":Math.round(mins/60)+" hours ago"}); } setTourismUpdates(items); }).catch(function(){}); },[]);
   var [activeCat, setActiveCat] = useState("top");
   var [favorites, setFavorites] = useState(loadFavs);
   var [trips, setTrips] = useState(function () {
@@ -1116,6 +1118,7 @@ export default function Tourism() {
         </>
       )}
 
+      <div className="mt-6"><h2 className="font-bold text-gray-800 dark:text-gray-100 mb-3">🔔 {T("Latest Updates","ಇತ್ತೀಚಿನ ಮಾಹಿತಿ")}</h2>{tourismUpdates.map(function(u,i){return <a key={i} href={u.link} target="_blank" rel="noreferrer" className="block bg-white dark:bg-gray-800 rounded-xl p-4 mb-2 shadow-sm"><div className="text-sm font-bold text-gray-800 dark:text-gray-100">{u.title}</div><div className="text-xs text-gray-400 mt-1">{u.ago}</div></a>})}</div>
       {/* Footer */}
       <div className="mt-5 text-center">
         <div className="flex items-center justify-center gap-3 text-[9px] text-gray-300 dark:text-gray-600">
