@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { initWebPush } from "../webPush";
+import { initWebPush, disableWebPush } from "../webPush";
 import { useNavigate } from "react-router-dom";
 import {
   HiArrowLeft,
@@ -147,7 +147,7 @@ export default function Settings() {
   };
 
   const enableNotifications = async function () {
-    if (notificationsEnabled) { localStorage.setItem("nk_notif","off"); setNotificationsEnabled(false); return; }
+    if (notificationsEnabled) { localStorage.setItem("nk_notif","off"); setNotificationsEnabled(false); disableWebPush(); return; }
     localStorage.setItem("nk_notif","on");
     try {
       const token = await initWebPush();

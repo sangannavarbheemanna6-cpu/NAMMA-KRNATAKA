@@ -29,7 +29,7 @@ export async function initWebPush() {
 
     if (token) {
       console.log("Web FCM Token:", token);
-      localStorage.setItem("nk_web_fcm_token", token); fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fcm:token})});
+      localStorage.setItem("nk_web_fcm_token", token);
       return token;
     }
 
@@ -52,4 +52,15 @@ export function listenForWebPush() {
     console.error("Web Push listener failed:", error);
     return null;
   }
+}
+
+export async function disableWebPush(){
+  try{
+    const registration=await navigator.serviceWorker.ready;
+    const sub=await registration.pushManager.getSubscription();
+    if(sub){
+      await fetch("/api/unsubscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})});
+      await sub.unsubscribe();
+    }
+  }catch(e){}
 }
