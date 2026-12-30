@@ -15,7 +15,7 @@ setPersistence(auth, browserLocalPersistence).catch(() => {});
 const provider = new GoogleAuthProvider();
 
 export default function Auth({ onAuthenticated }) {
-  const deepLink = typeof window!=="undefined" && (window.location.pathname!=="/" || window.location.search.includes("src=")); const [step, setStep] = useState(deepLink?"welcome":"splash");
+  const [step, setStep] = useState("splash");
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
 
@@ -28,7 +28,7 @@ export default function Auth({ onAuthenticated }) {
       } else {
         setStep((s) => (s === "splash" ? "welcome" : s));
       }
-    }, deepLink?0:3000);
+    }, 3000);
 
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser); try { if (currentUser) localStorage.setItem("nk_logged_in","1"); } catch {}
