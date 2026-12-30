@@ -8,7 +8,7 @@ export default function Portal(){
     <button onClick={()=>nav(-1)} style={{background:"#ffd400",color:"#062417",fontWeight:800,border:"none",borderRadius:"12px",padding:"10px 16px",marginBottom:"12px"}}>← Back | ಹಿಂದೆ</button>
     <div style={{background:"linear-gradient(135deg,#062417,#14532d)",border:"2px solid #ffd400",borderRadius:"18px",padding:"14px",color:"#fff",marginBottom:"12px"}}>
       <div style={{color:"#ffd400",fontWeight:800}}>NAMMA KARNATAKA</div>
-      <div style={{fontWeight:700,marginTop:"6px"}}>{title}</div>
+      <div style={{fontWeight:700,marginTop:"6px"}}>{title}</div><a href={url} target="_blank" rel="noreferrer" style={{display:"inline-block",marginTop:"10px",background:"#ffd400",color:"#062417",fontWeight:800,padding:"10px 16px",borderRadius:"12px",textDecoration:"none"}}>Login / Arji</a>
     </div>
     {!html&&!err?<div style={{textAlign:"center",padding:"18px",fontWeight:700}}>Loading…</div>:null}
     {err?<div style={{textAlign:"center",padding:"18px",fontWeight:700}}>Information load aglilla, matte try madu</div>:null}
