@@ -450,9 +450,9 @@ body{background:linear-gradient(180deg,#eef7ee 0%,#f7f3e3 55%,#fdf8e7 100%)}
 .nk-splash-sub{position:relative;color:#ffe98a;font-weight:700;font-size:16px}
 .nk-splash-tag{position:relative;color:#cdeeda;font-size:14px;font-weight:600}
 .nk-splash-bar{position:relative;width:180px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:16px}
-.nk-splash-bar span{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ffd400,#e4002b);animation:nkLoad 1.2s ease-in-out infinite}
+.nk-splash-bar span{display:block;height:100%;width:0%;border-radius:99px;background:#e4002b;animation:nkLoad 4s linear forwards}
 @keyframes nkPop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes nkLoad{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@keyframes nkLoad{0%{width:0%}100%{width:100%}}
 
 /* Premium auth (no white anywhere) */
 .nk-auth{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1d6b45 0%,#0b3d27 45%,#062417 100%)}
