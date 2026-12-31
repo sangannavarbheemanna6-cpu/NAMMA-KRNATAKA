@@ -170,7 +170,7 @@ export default function Tourism() {
       function (pos) {
         var lat = pos.coords.latitude;
         var lon = pos.coords.longitude;
-        setMyLoc({ lat: lat, lon: lon });
+        setMyLoc({ lat: lat, lon: lon }); setSortByDist(true); setActiveCat("all");
         setLocLoading(false);
         setSortByDist(true);
         // Reverse geocode to get location name
@@ -212,7 +212,7 @@ export default function Tourism() {
         var r = data[0];
         var lat = parseFloat(r.lat);
         var lon = parseFloat(r.lon);
-        setMyLoc({ lat: lat, lon: lon });
+        setMyLoc({ lat: lat, lon: lon }); setSortByDist(true); setActiveCat("all");
         setLocName(r.display_name ? r.display_name.split(",")[0] : q);
         setSortByDist(true);
         setManualLocQuery("");
@@ -475,10 +475,10 @@ export default function Tourism() {
 
     // Sort by distance
     if (myLoc && sortByDist) {
-      result.forEach(function (p) {
-        if (p._dist === undefined) p._dist = haversine(myLoc.lat, myLoc.lon, p.lat, p.lon);
-      });
+      result.forEach(function (p) { p._dist = haversine(myLoc.lat, myLoc.lon, p.lat, p.lon); });
       result.sort(function (a, b) { return (a._dist || 0) - (b._dist || 0); });
+      var near = result.filter(function(p){ return p._dist <= 100; });
+      result = near.length >= 5 ? near : result.slice(0, 30);
     }
 
     return result;
