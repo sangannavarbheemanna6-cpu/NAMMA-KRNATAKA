@@ -496,3 +496,6 @@ main{background:linear-gradient(180deg,rgba(232,245,233,.65),rgba(255,248,225,.6
 .nk-offline{position:fixed;bottom:90px;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;text-align:center;font-weight:900;padding:14px;font-size:16px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
 
 .nk-online{position:fixed;bottom:90px;left:0;right:0;z-index:9999;background:#15803d;color:#fff;text-align:center;font-weight:900;padding:14px;font-size:16px}
+.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip,.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
