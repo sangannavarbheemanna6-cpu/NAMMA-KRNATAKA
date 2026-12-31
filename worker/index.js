@@ -257,15 +257,119 @@ async function sendFcm(env,title,body,url){
   }catch(e){}
 }
 
-export default { async scheduled(event,env,ctx){ const FEEDS=[["News","https://www.thehindu.com/news/national/karnataka/feeder/default.rss","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms","/news"],["News","https://www.thehindu.com/news/national/feeder/default.rss","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/296589292.cms","/news"],["News","https://www.thehindu.com/sci-tech/agriculture/feeder/default.rss","/news"],["News","https://www.thehindubusinessline.com/feeder/default.rss","/news"],["News","https://economictimes.indiatimes.com/rssfeedstopstories.cms","/news"],["News","https://www.thehindu.com/education/feeder/default.rss","/news"],["News","https://www.thehindu.com/sport/feeder/default.rss","/news"],["News","https://www.thehindu.com/sci-tech/technology/feeder/default.rss","/news"],["News","https://www.thehindu.com/sci-tech/health/feeder/default.rss","/news"],["News","https://www.thehindu.com/sci-tech/energy-and-environment/feeder/default.rss","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/1898055.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/4719148.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/66949542.cms","/news"],["News","https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/3908999.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/2647163.cms","/news"],["Education","https://www.thehindu.com/education/feeder/default.rss","/education"],["Youth","https://timesofindia.indiatimes.com/rssfeeds/913168846.cms","/youth-hub"],["Education","https://timesofindia.indiatimes.com/rssfeeds/913168846.cms","/education"],["Weather","https://www.bing.com/news/search?q=Karnataka+weather+rain&format=rss","/weather"],["Traffic","https://www.bing.com/news/search?q=Karnataka+traffic&format=rss","/traffic"],["Govt","https://www.bing.com/news/search?q=Karnataka+government+scheme&format=rss","/govt-services"],["Health","https://www.bing.com/news/search?q=Karnataka+health&format=rss","/health"],["Market","https://www.bing.com/news/search?q=Karnataka+mandi+price&format=rss","/market-prices"],["Agriculture","https://www.bing.com/news/search?q=Karnataka+agriculture+farmer&format=rss","/market-prices"],["Youth","https://www.bing.com/news/search?q=Karnataka+jobs+exam&format=rss","/youth-hub"],["Bus","https://www.bing.com/news/search?q=KSRTC+BMTC+bus&format=rss","/bus"],["Tourism","https://www.bing.com/news/search?q=Karnataka+tourism&format=rss","/tourism"],["Emergency","https://www.bing.com/news/search?q=Karnataka+emergency+alert&format=rss","/emergency-services"]]; if(!env.NK_KV)return; const list=await env.NK_KV.list({prefix:"sub:"}); const subs=[]; for(const k of list.keys){ const s=await env.NK_KV.get(k.name,"json"); if(s&&s.keys&&s.endpoint&&!s.endpoint.includes("example.com"))subs.push(s); } let sentCount=0;
-  try{ const prices={}; const gj=await (await handleGold()).json().catch(()=>({})); for(const r of gj.records||[])prices[r.item]=r.price; const fj=await (await handleFuel()).json().catch(()=>({})); for(const r of fj.records||[])prices[r.item]=r.price; try{ const c=await (await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR,GBP,JPY,AUD,CAD,SGD")).json(); if(c.rates)for(const k of Object.keys(c.rates))prices["USD/"+k]=Math.round(c.rates[k]*100)/100; }catch(e){} try{ for(const s of ["XPT","HG"]){ const m=await (await fetch("https://api.gold-api.com/price/"+s)).json(); if(m.price)prices[s]=Math.round(m.price*100)/100; } }catch(e){} try{ const md=await (await fetch("https://mandi-api.onrender.com/v1/prices?state=Karnataka&limit=200")).json(); const rows=md.data||md.records||md||[]; if(Array.isArray(rows)&&rows.length){ const top=[...rows].filter(r=>!["Sheep","Goat","Bull","Ox","Ram"].includes(r.commodity)).sort((a,b)=>(b.modal_price||b.modalPrice||0)-(a.modal_price||a.modalPrice||0))[0]; if(top)prices["Mandi Top"]=(top.commodity||"")+" "+(top.modal_price||top.modalPrice||"")+" "+(top.arrival_date||top.date||""); prices["Mandi Records"]=rows.length+" "+(rows[0].arrival_date||rows[0].date||""); } }catch(e){}
-  const oldPrices=await env.NK_KV.get("last_prices","json"); if(JSON.stringify(oldPrices)!==JSON.stringify(prices))await env.NK_KV.put("last_prices",JSON.stringify(prices));
-  const lastPriceNotify=Number(await env.NK_KV.get("last_price_notify")||0); if(oldPrices&&Date.now()-lastPriceNotify>6*3600*1000){ const changed=Object.keys(prices).filter(k=>oldPrices[k]!==undefined&&String(oldPrices[k])!==String(prices[k])); if(changed.length){ const body=changed.slice(0,4).map(k=>k+": "+prices[k]).join(" • "); for(const s of subs){ try{ const payload=await buildPushPayload({data:JSON.stringify({web_push:8030,notification:{title:"NAMMA KARNATAKA - Price Update",body,navigate:"https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/market-prices?src="+encodeURIComponent("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/market-prices")+"&t="+encodeURIComponent(body)+"&p=Market"}}),options:{ttl:3600,urgency:"high"}},s,{subject:"mailto:sangannavarbheemanna6@gmail.com",publicKey:VAPID_PUBLIC,privateKey:env.VAPID_PRIVATE}); await fetch(s.endpoint,{method:"POST",headers:payload.headers,body:payload.body}); }catch(e){} } await sendFcm(env,"NAMMA KARNATAKA - Price Update",body,"https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/market-prices"); sentCount++; await env.NK_KV.put("last_price_notify",String(Date.now())); } } }catch(e){}
- for(const [name,feed,page] of FEEDS){ if(sentCount>=3)break; try{ const r=await fetch(feed); const x=await r.text(); const items=[]; const re=/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([^\]<]+)[\s\S]*?<link>(?:<!\[CDATA\[)?([^\]<]+)/g; let m; while((m=re.exec(x))&&items.length<10){ const title=m[1].trim(); const link=m[2].trim(); if(title)items.push({title,link}); } if(!items.length)continue; let h=0; for(const c of feed)h=(h*31+c.charCodeAt(0))>>>0; const seenKey="seen_"+name+"_"+h; let seen=await env.NK_KV.get(seenKey,"json"); if(!Array.isArray(seen)){ await env.NK_KV.put(seenKey,JSON.stringify(items.map(i=>i.title))); continue; } const fresh=items.filter(i=>!seen.includes(i.title)); if(!fresh.length){ continue; } const item=fresh[0]; const link=item.link||page; for(const s of subs){ try{ const payload=await buildPushPayload({data:JSON.stringify({web_push:8030,notification:{title:"NAMMA KARNATAKA - "+name,body:item.title,navigate:"https://namma-krnataka.sangannavarbheemanna6-515.workers.dev"+page+"?src="+encodeURIComponent((()=>{try{const u=new URL(link.replace(/&amp;/g,"&"));return u.searchParams.get("url")||link;}catch(e){return link;}})())+"&t="+encodeURIComponent(item.title)+"&p="+encodeURIComponent(name)}}),options:{ttl:3600,urgency:"high"}},s,{subject:"mailto:sangannavarbheemanna6@gmail.com",publicKey:VAPID_PUBLIC,privateKey:env.VAPID_PRIVATE}); await fetch(s.endpoint,{method:"POST",headers:payload.headers,body:payload.body}); }catch(e){} } await sendFcm(env,"NAMMA KARNATAKA - "+name,item.title,"https://namma-krnataka.sangannavarbheemanna6-515.workers.dev"+page+"?src="+encodeURIComponent((()=>{try{const u=new URL(link.replace(/&amp;/g,"&"));return u.searchParams.get("url")||link;}catch(e){return link;}})())+"&t="+encodeURIComponent(item.title)+"&p="+encodeURIComponent(name)); sentCount++; await env.NK_KV.put(seenKey,JSON.stringify([...new Set([...seen,...items.map(i=>i.title)])].slice(-100))); await env.NK_KV.put("last_"+name,item.title); }catch(e){} } },
+
+async function sendWebPush(env, subs, title, body, navigate) {
+  const statuses = [];
+  for (const { key, s } of subs) {
+    try {
+      const payload = await buildPushPayload(
+        { data: JSON.stringify({ web_push: 8030, notification: { title, body, navigate } }),
+          options: { ttl: 3600, urgency: "high" } },
+        s,
+        { subject: "mailto:sangannavarbheemanna6@gmail.com", publicKey: VAPID_PUBLIC, privateKey: env.VAPID_PRIVATE }
+      );
+      const r = await fetch(s.endpoint, { method: "POST", headers: payload.headers, body: payload.body });
+      statuses.push(r.status);
+      // Stale subscription (app reinstalled / OFF then ON with a fresh endpoint):
+      // remove it once so it is not sent to again and cannot duplicate.
+      if ((r.status === 404 || r.status === 410) && env.NK_KV) {
+        try { await env.NK_KV.delete(key); } catch (e) {}
+      }
+    } catch (e) { statuses.push("err"); }
+  }
+  return statuses;
+}
+
+export default { async scheduled(event,env,ctx){
+  const FEEDS=[["News","https://www.thehindu.com/news/national/karnataka/feeder/default.rss","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms","/news"],["News","https://www.thehindu.com/news/national/feeder/default.rss","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/296589292.cms","/news"],["News","https://www.thehindu.com/sci-tech/agriculture/feeder/default.rss","/news"],["News","https://www.thehindubusinessline.com/feeder/default.rss","/news"],["News","https://economictimes.indiatimes.com/rssfeedstopstories.cms","/news"],["News","https://www.thehindu.com/education/feeder/default.rss","/news"],["News","https://www.thehindu.com/sport/feeder/default.rss","/news"],["News","https://www.thehindu.com/sci-tech/technology/feeder/default.rss","/news"],["News","https://www.thehindu.com/sci-tech/health/feeder/default.rss","/news"],["News","https://www.thehindu.com/sci-tech/energy-and-environment/feeder/default.rss","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/1898055.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/4719148.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/66949542.cms","/news"],["News","https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/3908999.cms","/news"],["News","https://timesofindia.indiatimes.com/rssfeeds/2647163.cms","/news"],["Education","https://www.thehindu.com/education/feeder/default.rss","/education"],["Youth","https://timesofindia.indiatimes.com/rssfeeds/913168846.cms","/youth-hub"],["Education","https://timesofindia.indiatimes.com/rssfeeds/913168846.cms","/education"],["Weather","https://www.bing.com/news/search?q=Karnataka+weather+rain&format=rss","/weather"],["Traffic","https://www.bing.com/news/search?q=Karnataka+traffic&format=rss","/traffic"],["Govt","https://www.bing.com/news/search?q=Karnataka+government+scheme&format=rss","/govt-services"],["Health","https://www.bing.com/news/search?q=Karnataka+health&format=rss","/health"],["Market","https://www.bing.com/news/search?q=Karnataka+mandi+price&format=rss","/market-prices"],["Agriculture","https://www.bing.com/news/search?q=Karnataka+agriculture+farmer&format=rss","/market-prices"],["Youth","https://www.bing.com/news/search?q=Karnataka+jobs+exam&format=rss","/youth-hub"],["Bus","https://www.bing.com/news/search?q=KSRTC+BMTC+bus&format=rss","/bus"],["Tourism","https://www.bing.com/news/search?q=Karnataka+tourism&format=rss","/tourism"],["Emergency","https://www.bing.com/news/search?q=Karnataka+emergency+alert&format=rss","/emergency-services"]];
+  if(!env.NK_KV)return;
+  // All notification state lives in ONE KV key, written at most once per cron
+  // run (cron is */5, so at most 288 writes/day, well under the 1,000/day
+  // free limit). Before this, every feed/price save was its own KV write and
+  // the daily limit was exhausted, which stopped subscription saves.
+  let state=await env.NK_KV.get("notif_state_v1","json");
+  let dirty=false;
+  if(!state||typeof state!=="object"||!state.seen){
+    state={seen:{},prices:null,lastPriceNotify:0,last:{}};
+    // One-time migration (reads only) from the old per-feed keys, so items
+    // already notified do not notify again after this change.
+    for(const [name,feed] of FEEDS){
+      let h=0; for(const c of feed)h=(h*31+c.charCodeAt(0))>>>0;
+      const old=await env.NK_KV.get("seen_"+name+"_"+h,"json");
+      if(Array.isArray(old))state.seen[name+"_"+h]=old;
+    }
+    state.prices=await env.NK_KV.get("last_prices","json");
+    state.lastPriceNotify=Number(await env.NK_KV.get("last_price_notify")||0);
+    dirty=true;
+  }
+  const list=await env.NK_KV.list({prefix:"sub:"});
+  const subs=[];
+  for(const k of list.keys){
+    const s=await env.NK_KV.get(k.name,"json");
+    if(s&&s.keys&&s.endpoint&&!s.endpoint.includes("example.com"))subs.push({key:k.name,s});
+  }
+  let sentCount=0;
+  try{
+    const prices={}; const gj=await (await handleGold()).json().catch(()=>({})); for(const r of gj.records||[])prices[r.item]=r.price; const fj=await (await handleFuel()).json().catch(()=>({})); for(const r of fj.records||[])prices[r.item]=r.price; try{ const c=await (await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR,GBP,JPY,AUD,CAD,SGD")).json(); if(c.rates)for(const k of Object.keys(c.rates))prices["USD/"+k]=Math.round(c.rates[k]*100)/100; }catch(e){} try{ for(const s of ["XPT","HG"]){ const m=await (await fetch("https://api.gold-api.com/price/"+s)).json(); if(m.price)prices[s]=Math.round(m.price*100)/100; } }catch(e){} try{ const md=await (await fetch("https://mandi-api.onrender.com/v1/prices?state=Karnataka&limit=200")).json(); const rows=md.data||md.records||md||[]; if(Array.isArray(rows)&&rows.length){ const top=[...rows].filter(r=>!["Sheep","Goat","Bull","Ox","Ram"].includes(r.commodity)).sort((a,b)=>(b.modal_price||b.modalPrice||0)-(a.modal_price||a.modalPrice||0))[0]; if(top)prices["Mandi Top"]=(top.commodity||"")+" "+(top.modal_price||top.modalPrice||"")+" "+(top.arrival_date||top.date||""); prices["Mandi Records"]=rows.length+" "+(rows[0].arrival_date||rows[0].date||""); } }catch(e){}
+    const oldPrices=state.prices;
+    if(JSON.stringify(oldPrices)!==JSON.stringify(prices)){ state.prices=prices; dirty=true; }
+    if(oldPrices&&Date.now()-(state.lastPriceNotify||0)>6*3600*1000){
+      const changed=Object.keys(prices).filter(k=>oldPrices[k]!==undefined&&String(oldPrices[k])!==String(prices[k]));
+      if(changed.length){
+        const body=changed.slice(0,4).map(k=>k+": "+prices[k]).join(" \u2022 ");
+        await sendWebPush(env,subs,"NAMMA KARNATAKA - Price Update",body,
+          "https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/market-prices?src="+
+          encodeURIComponent("https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/market-prices")+
+          "&t="+encodeURIComponent(body)+"&p=Market");
+        await sendFcm(env,"NAMMA KARNATAKA - Price Update",body,
+          "https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/market-prices");
+        sentCount++;
+        state.lastPriceNotify=Date.now(); dirty=true;
+      }
+    }
+  }catch(e){}
+  for(const [name,feed,page] of FEEDS){
+    if(sentCount>=3)break;
+    try{
+      const r=await fetch(feed); const x=await r.text();
+      const items=[];
+      const re=/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([^\]<]+)[\s\S]*?<link>(?:<!\[CDATA\[)?([^\]<]+)/g;
+      let m;
+      while((m=re.exec(x))&&items.length<10){
+        const title=m[1].trim(); const link=m[2].trim();
+        if(title)items.push({title,link});
+      }
+      if(!items.length)continue;
+      let h=0; for(const c of feed)h=(h*31+c.charCodeAt(0))>>>0;
+      const seenKey=name+"_"+h;
+      const seen=state.seen[seenKey];
+      if(!Array.isArray(seen)){ state.seen[seenKey]=items.map(i=>i.title); dirty=true; continue; }
+      const fresh=items.filter(i=>!seen.includes(i.title));
+      if(!fresh.length)continue;
+      const item=fresh[0]; const link=item.link||page;
+      const srcUrl=(()=>{ try{ const u=new URL(link.replace(/&amp;/g,"&")); return u.searchParams.get("url")||link; }catch(e){ return link; } })();
+      const navigate="https://namma-krnataka.sangannavarbheemanna6-515.workers.dev"+page+
+        "?src="+encodeURIComponent(srcUrl)+"&t="+encodeURIComponent(item.title)+"&p="+encodeURIComponent(name);
+      await sendWebPush(env,subs,"NAMMA KARNATAKA - "+name,item.title,navigate);
+      await sendFcm(env,"NAMMA KARNATAKA - "+name,item.title,navigate);
+      sentCount++;
+      state.seen[seenKey]=[...new Set([...seen,...items.map(i=>i.title)])].slice(-100);
+      state.last[name]=item.title;
+      dirty=true;
+    }catch(e){}
+  }
+  if(dirty)await env.NK_KV.put("notif_state_v1",JSON.stringify(state));
+},
   async fetch(request, env) {
     const url = new URL(request.url);
     if (/^\/(apple-touch-icon|icon-\d+(-maskable)?|nk-icon)\.png$/.test(url.pathname)) return nkIcon();
-    if(url.pathname==="/api/test-push"){ const list=await env.NK_KV.list({prefix:"sub:"}); let sent=0; for(const k of list.keys){ const s=await env.NK_KV.get(k.name,"json"); if(!s||!s.keys)continue; try{ const payload=await buildPushPayload({data:JSON.stringify({web_push:8030,notification:{title:"NAMMA KARNATAKA",body:"Notification test success 💛",navigate:"https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/"}}),options:{ttl:3600}},s,{subject:"mailto:sangannavarbheemanna6@gmail.com",publicKey:VAPID_PUBLIC,privateKey:env.VAPID_PRIVATE}); const r=await fetch(s.endpoint,{method:"POST",headers:payload.headers,body:payload.body}); sent=r.status+":"+(await r.text()).slice(0,120); }catch(e){sent="err:"+e.message} } return new Response(JSON.stringify({sent}),{headers:{"Content-Type":"application/json"}}); }
+    if(url.pathname==="/api/test-push"){
+      const list=await env.NK_KV.list({prefix:"sub:"});
+      const subs=[];
+      for(const k of list.keys){ const s=await env.NK_KV.get(k.name,"json"); if(s&&s.keys&&s.endpoint&&!s.endpoint.includes("example.com"))subs.push({key:k.name,s}); }
+      const statuses=await sendWebPush(env,subs,"NAMMA KARNATAKA","Notification test success 💛","https://namma-krnataka.sangannavarbheemanna6-515.workers.dev/");
+      return new Response(JSON.stringify({sent:statuses.length?String(statuses[statuses.length-1])+":":"0",statuses,subs:subs.length}),{headers:{"Content-Type":"application/json"}});
+    }
     if(url.pathname==="/api/portal"){ const target=url.searchParams.get("url")||""; try{ const u=new URL(target); if(u.protocol!=="https:"&&u.protocol!=="http:")throw 0; const r=await fetch(u.toString(),{headers:{"User-Agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1","Accept":"text/html,application/xhtml+xml","Accept-Language":"en-IN,en;q=0.9,kn;q=0.8"},redirect:"follow"}); let h=await r.text(); if(r.status>=400||/access denied|403 forbidden/i.test(h.slice(0,2000))){ const jr=await fetch("https://r.jina.ai/"+u.toString()); const jt=await jr.text(); if(jt&&jt.length>50){ const esc=jt.replace(/&/g,"&amp;").replace(/</g,"&lt;"); h='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#062417;color:#fff;padding:18px;line-height:1.7;white-space:pre-wrap;word-break:break-word}</style></head><body>'+esc+'</body></html>'; } } h=h.replace(/<meta[^>]+content-security-policy[^>]*>/gi,""); if(h.length<500||/error code:/.test(h.slice(0,500)))h='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#062417;color:#fff;padding:24px;line-height:1.7;text-align:center}</style></head><body><h2>NAMMA KARNATAKA</h2><p>Information load agtide, swalpa time matte try madu 💛</p></body></html>'; const base='<base href="'+r.url+'">'; h=h.includes("<head")?h.replace(/<head[^>]*>/i,"$&"+base):base+h; return new Response(h,{headers:{"Content-Type":"text/html; charset=utf-8","Access-Control-Allow-Origin":"*","Cache-Control":"public, max-age=300"}}); }catch(e){ return new Response("load failed",{status:502,headers:{"Access-Control-Allow-Origin":"*"}}); } }
     if(url.pathname==="/api/unsubscribe"&&request.method==="POST"){ const s=await request.json(); if(env.NK_KV&&s.endpoint) await env.NK_KV.delete("sub:"+s.endpoint.slice(-40)); if(env.NK_KV&&s.fcm) await env.NK_KV.delete("fcm:"+s.fcm.slice(-40)); return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"}}); }
     if(url.pathname==="/api/subscribe"&&request.method==="POST"){ const s=await request.json(); if(env.NK_KV&&s.endpoint) await env.NK_KV.put("sub:"+s.endpoint.slice(-40),JSON.stringify(s)); if(env.NK_KV&&s.fcm) await env.NK_KV.put("fcm:"+s.fcm.slice(-40),s.fcm); return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"}}); }
