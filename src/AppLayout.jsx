@@ -77,6 +77,7 @@ export default function AppLayout() {
     return () => clearInterval(i);
   }, []);
 
+  useEffect(()=>{ const code=localStorage.getItem("nk_translate"); if(!code||code==="en")return; const target=(code==="tcy"||code==="kfa")?"kn":code; document.cookie="googtrans=/en/"+target+";path=/"; const d=document.createElement("div"); d.id="google_translate_element"; d.style.display="none"; document.body.appendChild(d); window.googleTranslateElementInit=function(){ new window.google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"kn,hi,ur,ta,te,mr,kok",autoDisplay:false},"google_translate_element"); }; const s=document.createElement("script"); s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; document.body.appendChild(s); },[]);
   const show = ["/", "/weather", "/news", "/govt-services", "/more"].includes(loc.pathname);
 
   return (

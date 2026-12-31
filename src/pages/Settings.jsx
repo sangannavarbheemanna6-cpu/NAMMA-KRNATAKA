@@ -338,6 +338,7 @@ export default function Settings() {
           </div>
         </div>
 
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700"><h3 className="text-sm font-bold mb-3">🌐 Select Language | ಭಾಷೆ ಆಯ್ಕೆ</h3><div className="grid grid-cols-2 gap-2">{[["kn","ಕನ್ನಡ Kannada"],["en","English"],["tcy","ತುಳು Tulu"],["kfa","ಕೊಡವ Kodava"],["kok","कोंकणी Konkani"],["hi","हिन्दी Hindi"],["ur","اردو Urdu"],["ta","தமிழ் Tamil"],["te","తెలుగు Telugu"],["mr","मराठी Marathi"]].map(function(o){return <button key={o[0]} onClick={function(){localStorage.setItem("nk_translate",o[0]);document.cookie="googtrans=/en/"+(o[0]==="tcy"||o[0]==="kfa"?"kn":o[0])+";path=/";window.location.reload();}} className="py-3 rounded-xl bg-gray-50 dark:bg-gray-700 font-bold">{o[1]}</button>})}</div></div>
         {/* STORAGE */}
 
         <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700">
