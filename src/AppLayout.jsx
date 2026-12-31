@@ -77,7 +77,7 @@ export default function AppLayout() {
     return () => clearInterval(i);
   }, []);
 
-  useEffect(()=>{ const code=localStorage.getItem("nk_translate"); if(!code||code==="en")return; const target=(code==="tcy"||code==="kfa")?"kn":code; document.cookie="googtrans=/en/"+target+";path=/"; const d=document.createElement("div"); d.id="google_translate_element"; d.style.display="none"; document.body.appendChild(d); window.googleTranslateElementInit=function(){ new window.google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"kn,hi,ur,ta,te,mr,kok",autoDisplay:false},"google_translate_element"); }; const s=document.createElement("script"); s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; document.body.appendChild(s); },[]);
+  useEffect(()=>{ const apply=function(){ const code=localStorage.getItem("nk_translate"); if(!code||code==="en")return; const target=(code==="tcy"||code==="kfa")?"kn":code; document.cookie="googtrans=/en/"+target+";path=/"; const d=document.createElement("div"); d.id="google_translate_element"; d.style.display="none"; document.body.appendChild(d); window.googleTranslateElementInit=function(){ new window.google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"kn,hi,ur,ta,te,mr,kok",autoDisplay:false},"google_translate_element"); }; const s=document.createElement("script"); s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; document.body.appendChild(s); }; apply(); window.addEventListener("nktranslate",apply); return ()=>window.removeEventListener("nktranslate",apply); },[]);
   const show = ["/", "/weather", "/news", "/govt-services", "/more"].includes(loc.pathname);
 
   return (
@@ -91,22 +91,7 @@ export default function AppLayout() {
               <p className="nk-brand-sub">{R("Karnataka Super App", "ಕರ್ನಾಟಕ ಸೂಪರ್ ಆ್ಯಪ್")} \u2022 {t}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1 nk-lang-switch">
-            {[{ v: "en", l: "EN" }, { v: "kn", l: "ಕನ್ನಡ" }, { v: "bi", l: "EN+ಕ" }].map((m) => (
-              <button
-                key={m.v}
-                onClick={() => {
-                  setLg(m.v);
-                  localStorage.setItem("nk_lang", m.v);
-                  window.dispatchEvent(new CustomEvent("langchange", { detail: m.v }));
-                }}
-                className={"nk-lang-btn " + (lg === m.v ? "active" : "")}
-              >
-                {m.l}
-              </button>
-            ))}
           </div>
-        </div>
         <div className="nk-flag-bar" />
       </header>
 

@@ -289,56 +289,7 @@ export default function Settings() {
           </div>
         </div>
 
-        {/* LANGUAGE */}
-
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700">
-          <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 mb-3">
-            {R(T.en.language, T.kn.language)}
-          </h3>
-
-          <div className="flex gap-2">
-            {[
-              {
-                v: "en",
-                l: R(T.en.en, T.kn.en),
-              },
-              {
-                v: "kn",
-                l: R(T.en.kn, T.kn.kn),
-              },
-              {
-                v: "bi",
-                l: R(T.en.bi, T.kn.bi),
-              },
-            ].map(function (o) {
-              return (
-                <button
-                  key={o.v}
-                  onClick={function () {
-                    sl(o.v);
-                    localStorage.setItem("nk_lang", o.v);
-
-                    window.dispatchEvent(
-                      new CustomEvent("langchange", {
-                        detail: o.v,
-                      })
-                    );
-                  }}
-                  className={
-                    "flex-1 py-3 rounded-xl text-sm font-medium transition-all " +
-                    (l === o.v
-                      ? "bg-primary-600 text-white shadow"
-                      : "bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400")
-                  }
-                >
-                  {o.l}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700"><h3 className="text-sm font-bold mb-3">🌐 Select Language | ಭಾಷೆ ಆಯ್ಕೆ</h3><div className="grid grid-cols-2 gap-2">{[["kn","ಕನ್ನಡ Kannada"],["en","English"],["tcy","ತುಳು Tulu"],["kfa","ಕೊಡವ Kodava"],["kok","कोंकणी Konkani"],["hi","हिन्दी Hindi"],["ur","اردو Urdu"],["ta","தமிழ் Tamil"],["te","తెలుగు Telugu"],["mr","मराठी Marathi"]].map(function(o){return <button key={o[0]} onClick={function(){localStorage.setItem("nk_translate",o[0]);document.cookie="googtrans=/en/"+(o[0]==="tcy"||o[0]==="kfa"?"kn":o[0])+";path=/";window.location.reload();}} className="py-3 rounded-xl bg-gray-50 dark:bg-gray-700 font-bold">{o[1]}</button>})}</div></div>
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700"><h3 className="text-sm font-bold mb-3">🌐 Select Language | ಭಾಷೆ ಆಯ್ಕೆ</h3><div className="grid grid-cols-2 gap-2">{[["kn","ಕನ್ನಡ Kannada"],["en","English"],["tcy","ತುಳು Tulu"],["kfa","ಕೊಡವ Kodava"],["kok","कोंकणी Konkani"],["hi","हिन्दी Hindi"],["ur","اردو Urdu"],["ta","தமிழ் Tamil"],["te","తెలుగు Telugu"],["mr","मराठी Marathi"]].map(function(o){var sel=(localStorage.getItem("nk_translate")||"kn")===o[0];return <button key={o[0]} onClick={function(){localStorage.setItem("nk_translate",o[0]);document.cookie="googtrans=/en/"+(o[0]==="tcy"||o[0]==="kfa"?"kn":o[0])+";path=/";window.dispatchEvent(new Event("nktranslate"));sl(o[0]);}} className={"py-3 rounded-xl font-bold "+(sel?"bg-blue-600 text-white":"bg-gray-50 dark:bg-gray-700")}>{o[1]}</button>})}</div></div>
         {/* STORAGE */}
 
         <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border dark:border-gray-700">
