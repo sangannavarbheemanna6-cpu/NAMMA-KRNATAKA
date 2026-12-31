@@ -92,7 +92,7 @@ useEffect(()=>{ const translate=async()=>{ const code=localStorage.getItem("nk_t
             </div>
           </div>
           </div>
-        <div className="flex items-center gap-1 nk-lang-switch" style={{position:"absolute",right:"16px",top:"70px"}}>{[{v:"en",l:"EN"},{v:"kn",l:"ಕನ್ನಡ"},{v:"bi",l:"EN+ಕ"}].map(m=><button key={m.v} onClick={()=>{setLg(m.v);localStorage.removeItem("nk_translate");localStorage.setItem("nk_lang",m.v);window.dispatchEvent(new CustomEvent("langchange",{detail:m.v}));}} className={"nk-lang-btn "+(lg===m.v?"active":"")}>{m.l}</button>)}<button onClick={()=>{localStorage.setItem("nk_translate","hi");setLg("hi");setTimeout(function(){if(window.__nkTranslate)window.__nkTranslate()},500);}} className={"nk-lang-btn "+(lg==="hi"?"active":"")}>हिन्दी</button></div><div className="nk-flag-bar" />
+        <div className="flex items-center gap-1 nk-lang-switch" style={{position:"absolute",right:"16px",top:"70px"}}>{[{v:"en",l:"EN"},{v:"kn",l:"ಕನ್ನಡ"},{v:"bi",l:"EN+ಕ"}].map(m=><button key={m.v} onClick={()=>{setLg(m.v);localStorage.removeItem("nk_translate");localStorage.setItem("nk_lang",m.v);window.dispatchEvent(new CustomEvent("langchange",{detail:m.v}));}} className={"nk-lang-btn "+(lg===m.v?"active":"")}>{m.l}</button>)}<button onClick={()=>{localStorage.setItem("nk_translate","hi");setLg("hi");if(window.__nkTranslate)window.__nkTranslate();}} className={"nk-lang-btn "+(lg==="hi"?"active":"")}>हिन्दी</button></div><div className="nk-flag-bar" />
       </header>
 
       {!online ? <div className="nk-offline">📴 Internet Issue | ಇಂಟರ್ನೆಟ್ ಸಮಸ್ಯೆ</div> : back ? <div className="nk-online">✅ Back Online | ಇಂಟರ್ನೆಟ್ ಬಂದಿದೆ</div> : null}
