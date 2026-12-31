@@ -53,7 +53,7 @@ export default function AppLayout() {
   useEffect(() => { const on = () => {setOnline(true); setBack(true); setTimeout(()=>setBack(false),3000);}; const off = () => setOnline(false); window.addEventListener("online", on); window.addEventListener("offline", off); return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); }; }, []);
   const [t, setT] = useState("");
   const [lg, setLg] = useState(() => {
-    try { return localStorage.getItem("nk_lang") || "bi"; } catch { return "bi"; }
+    try { return localStorage.getItem("nk_translate")==="hi"?"hi":(localStorage.getItem("nk_lang") || "bi"); } catch { return "bi"; }
   });
   const loc = useLocation(); const navigate = useNavigate();
    const srcParam=new URLSearchParams(loc.search).get("src"); const srcTitle=new URLSearchParams(loc.search).get("t"); const srcPage=new URLSearchParams(loc.search).get("p");
