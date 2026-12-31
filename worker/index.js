@@ -258,12 +258,12 @@ async function sendFcm(env,title,body,url){
 }
 
 
-async function sendWebPush(env, subs, title, body, navigate) {
+async function nkTranslatePush(text,lang){if(!lang||lang==="en"||lang==="bi")return text; try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+lang+"&dt=t&q="+encodeURIComponent(text));const d=await r.json();return (d[0]||[]).map(y=>y[0]).join("")||text;}catch(e){return text;}} async function sendWebPush(env, subs, title, body, navigate) {
   const statuses = [];
   for (const { key, s } of subs) {
     try {
       const payload = await buildPushPayload(
-        { data: JSON.stringify({ web_push: 8030, notification: { title, body, navigate } }),
+        { data: JSON.stringify({ web_push: 8030, notification: { title: await nkTranslatePush(title,s.lang), body: await nkTranslatePush(body,s.lang), navigate } }),
           options: { ttl: 3600, urgency: "high" } },
         s,
         { subject: "mailto:sangannavarbheemanna6@gmail.com", publicKey: VAPID_PUBLIC, privateKey: env.VAPID_PRIVATE }
