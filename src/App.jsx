@@ -46,7 +46,7 @@ function Loading() {
 }
 
 export default function App() {
-  const [authenticated, setAuthenticated] = useState(false);
+  const [authenticated, setAuthenticated] = useState(()=>localStorage.getItem("nk_logged_in")==="1");
 
   useEffect(() => {
     if(localStorage.getItem("nk_notif")!=="off"){initPushNotifications(); initWebPush();}
