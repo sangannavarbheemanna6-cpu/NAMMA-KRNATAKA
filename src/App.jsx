@@ -46,13 +46,13 @@ function Loading() {
 }
 
 export default function App() {
-  const [authenticated, setAuthenticated] = useState(()=>localStorage.getItem("nk_logged_in")==="1");
+  const [nkSplash,setNkSplash]=useState(true); useEffect(()=>{const x=setTimeout(()=>setNkSplash(false),3000);return ()=>clearTimeout(x)},[]); const [authenticated, setAuthenticated] = useState(()=>localStorage.getItem("nk_logged_in")==="1");
 
   useEffect(() => {
     if(localStorage.getItem("nk_notif")!=="off"){initPushNotifications(); initWebPush();}
   }, []);
 
-  if (!authenticated) {
+  if(nkSplash){return <div className="nk-splash"><img src="/namma-karnataka-splash.jpeg" alt="NAMMA KARNATAKA" className="nk-splash-img" /><h1 className="nk-splash-title">NAMMA KARNATAKA</h1></div>;} if (!authenticated) {
     return (
       <ErrorBoundary>
         <Auth onAuthenticated={() => setAuthenticated(true)} />
