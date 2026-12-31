@@ -79,7 +79,7 @@ export default function Settings() {
 
   const s = useState(function () {
     try {
-      return localStorage.getItem("nk_lang") || "bi";
+      return localStorage.getItem("nk_translate")==="hi"?"hi":(localStorage.getItem("nk_lang") || "bi");
     } catch (e) {
       return "bi";
     }
