@@ -244,7 +244,7 @@ export default function Home() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-5 space-y-5">
       {/* Welcome banner */}
-      <section className="nk-hero p-6">
+      <h2 className="text-2xl font-extrabold text-white">What can we help you with today?</h2><section className="nk-hero p-6">
         <p className="text-orange-100 text-sm font-medium">{d}</p>
 
         <div className="mt-3 flex items-center gap-2 bg-white/15 rounded-xl p-2.5 backdrop-blur-sm">
@@ -305,7 +305,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="flex items-center gap-2 bg-black border border-yellow-400/40 rounded-full px-4 py-3"><input className="flex-1 bg-transparent outline-none text-white" placeholder="Search services, schemes, documents..." /><button type="button" className="text-yellow-400">🎤</button></div><section className="nk-hero p-6"><p className="text-yellow-300 text-xs font-bold">FEATURED</p><h2 className="text-3xl font-extrabold mt-2">Karnataka <span className="text-yellow-400">Digital Seva</span></h2><p className="text-sm mt-2">150+ government services at your fingertips.</p><button type="button" onClick={()=>nav("/govt-services")} className="mt-4 px-5 py-3 rounded-full bg-yellow-400 text-black font-extrabold">Explore Now</button></section>{live.mandi ? (
+      <div className="flex items-center gap-2 bg-black border border-yellow-400/40 rounded-full px-4 py-3"><input className="flex-1 bg-transparent outline-none text-white" placeholder="Search services, schemes, documents..." /><button type="button" className="text-yellow-400">🎤</button></div><h2 className="text-2xl font-extrabold text-white">What can we help you with today?</h2><section className="nk-hero p-6"><p className="text-yellow-300 text-xs font-bold">FEATURED</p><h2 className="text-3xl font-extrabold mt-2">Karnataka <span className="text-yellow-400">Digital Seva</span></h2><p className="text-sm mt-2">150+ government services at your fingertips.</p><button type="button" onClick={()=>nav("/govt-services")} className="mt-4 px-5 py-3 rounded-full bg-yellow-400 text-black font-extrabold">Explore Now</button></section>{live.mandi ? (
         <button type="button" onClick={() => nav("/market-prices")} className="w-full text-left nk-hero p-5">
           <p className="text-[11px] font-bold tracking-widest text-yellow-300">🌾 {R("TOP MANDI PRICE TODAY","ಇಂದಿನ ಟಾಪ್ ಮಂಡಿ ಬೆಲೆ")}</p>
           <p className="text-xl font-extrabold mt-2">{R(live.mandi.commodity, ({'Black pepper': 'ಕರಿ ಮೆಣಸು', 'Arecanut(Betelnut/Supari)': 'ಅಡಿಕೆ', 'Sheep': 'ಕುರಿ', 'Goat': 'ಮೇಕೆ', 'Bull': 'ಗೂಳಿ', 'Ox': 'ಎತ್ತು', 'Ram': 'ಟಗರು', 'Onion': 'ಈರುಳ್ಳಿ', 'Tomato': 'ಟೊಮೆಟೊ', 'Potato': 'ಆಲೂಗಡ್ಡೆ', 'Dry Chillies': 'ಒಣ ಮೆಣಸಿನಕಾಯಿ', 'Cotton': 'ಹತ್ತಿ', 'Maize': 'ಮೆಕ್ಕೆಜೋಳ', 'Rice': 'ಅಕ್ಕಿ', 'Paddy(Common)': 'ಭತ್ತ', 'Groundnut': 'ಕಡಲೆಕಾಯಿ', 'Coconut': 'ತೆಂಗಿನಕಾಯಿ', 'Banana': 'ಬಾಳೆಹಣ್ಣು', 'Turmeric': 'ಅರಿಶಿನ'})[live.mandi.commodity] || live.mandi.commodity)} — ₹{Number(live.mandi.modal_price).toLocaleString("en-IN")}/{R("quintal","ಕ್ವಿಂಟಾಲ್")}</p>
@@ -318,7 +318,7 @@ export default function Home() {
       {/* All services */}
       <section>
         <h3 className="section-title mb-3">
-          {R("All Services", "ಎಲ್ಲಾ ಸೇವೆಗಳು")}
+          {R("Quick Services", "ಎಲ್ಲಾ ಸೇವೆಗಳು")}
         </h3>
 
         <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
