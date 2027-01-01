@@ -142,11 +142,11 @@ export default function Weather(){
       </div>
       <div className="flex items-center gap-2">
         <button onClick={function(){if(lo)lwx(lo.lat,lo.lon,lo.name);else detectLocation()}} className="w-9 h-9 rounded-lg bg-white dark:bg-gray-800 shadow-sm border dark:border-gray-700 flex items-center justify-center text-primary-600" title={R(TR.en.refresh,TR.kn.refresh)}><HiRefresh size={18}/></button>
-        <button onClick={detectLocation} className="w-9 h-9 rounded-lg bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center text-primary-600" title="Use my location">📍 Use My Location</button>
+        
       </div>
     </div>
 
-    <div className="relative mb-4">
+    <button onClick={detectLocation} className="w-full mb-4 py-4 rounded-2xl bg-blue-600 text-white font-extrabold shadow-lg">📍 Use My Location</button><div className="relative mb-4">
       <HiSearch className="absolute left-3 top-3 text-gray-400" size={18}/>
       <input ref={ir} value={sr}
         onChange={function(e){ssr(e.target.value);sdd(true)}}
