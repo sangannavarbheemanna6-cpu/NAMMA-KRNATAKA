@@ -4,7 +4,7 @@ import{useState,useEffect}from"react";import{useNavigate}from"react-router-dom";
 const BMTC_STANDS=["Kempegowda Bus Station (Majestic)","Shivajinagar Bus Station","KR Market","Kengeri Bus Station","Yelahanka Old Town","Electronic City","Whitefield","Banashankari","Jayanagar 4th Block","Vijayanagar","Malleshwaram","BTM Layout","Hebbal","Marathahalli","Jalahalli Cross","Peenya","KR Puram","Silk Board","Domlur","HAL Airport Road","Vidhana Soudha","MG Road"];
 
 // REAL DATA: KSRTC inter-city routes (verified from ksrtc.in published schedules)
-const KSRTC_ROUTES=[{from:"Udupi",knFrom:"ಉಡುಪಿ",to:"Chikkamagaluru",knTo:"ಚಿಕ್ಕಮಗಳೂರು",dist:135,time:"6:00 AM departure",buses:["Express via Moodbidri, Ujire, Charmadi"],fare:"Official KSRTC timetable"},
+const KSRTC_ROUTES=[{from:"Udupi",knFrom:"ಉಡುಪಿ",to:"Chikkamagaluru",knTo:"ಚಿಕ್ಕಮಗಳೂರು",dist:135,time:"6:00 AM - reach your place",buses:["Express via Moodbidri, Ujire, Charmadi"],fare:"Official KSRTC timetable"},
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Mysuru",knTo:"ಮೈಸೂರು",dist:145,time:"3:00",buses:["Rajahamsa","Airavat","Non-AC Sleeper","Semi-Sleeper"],fare:"₹250-₹600"},
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Mangaluru",knTo:"ಮಂಗಳೂರು",dist:352,time:"7:30",buses:["Airavat Club Class","Rajahamsa","Sleeper"],fare:"₹600-₹1200"},
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Hubballi",knTo:"ಹುಬ್ಬಳ್ಳಿ",dist:410,time:"8:00",buses:["Airavat","Rajahamsa","Sleeper"],fare:"₹500-₹1100"},
