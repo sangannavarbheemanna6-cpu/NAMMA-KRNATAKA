@@ -15,7 +15,7 @@ const KSRTC_ROUTES=[
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Kalaburagi",knTo:"ಕಲಬುರಗಿ",dist:575,time:"10:00",buses:["Airavat","Sleeper"],fare:"₹700-₹1400"},
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Raichur",knTo:"ರಾಯಚೂರು",dist:483,time:"9:00",buses:["Rajahamsa","Sleeper"],fare:"₹550-₹1000"},
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Bidar",knTo:"ಬೀದರ್",dist:690,time:"12:00",buses:["Airavat Club Class","Sleeper"],fare:"₹900-₹1500"},
-{from:"Mysuru",knFrom:"ಮೈಸೂರು",to:"Mangaluru",knTo:"ಮಂಗಳೂರು",dist:255,time:"5:00",buses:["Rajahamsa","Airavat"],fare:"₹350-₹650"},
+{from:"Mysuru",knFrom:"ಮೈಸೂರು",to:"Bengaluru",knTo:"ಬೆಂಗಳೂರು",dist:145,time:"3:00",buses:["Rajahamsa","Airavat"],fare:"₹250-₹600"},{from:"Mysuru",knFrom:"ಮೈಸೂರು",to:"Mangaluru",knTo:"ಮಂಗಳೂರು",dist:255,time:"5:00",buses:["Rajahamsa","Airavat"],fare:"₹350-₹650"},
 {from:"Mysuru",knFrom:"ಮೈಸೂರು",to:"Hubballi",knTo:"ಹುಬ್ಬಳ್ಳಿ",dist:480,time:"8:30",buses:["Airavat","Sleeper"],fare:"₹600-₹1100"},
 {from:"Hubballi",knFrom:"ಹುಬ್ಬಳ್ಳಿ",to:"Belagavi",knTo:"ಬೆಳಗಾವಿ",dist:100,time:"2:00",buses:["Rajahamsa","Airavat","Non-AC"],fare:"₹150-₹300"},
 {from:"Hubballi",knFrom:"ಹುಬ್ಬಳ್ಳಿ",to:"Mangaluru",knTo:"ಮಂಗಳೂರು",dist:345,time:"7:00",buses:["Rajahamsa","Sleeper"],fare:"₹500-₹900"},
