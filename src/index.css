@@ -499,3 +499,6 @@ main{background:linear-gradient(180deg,rgba(232,245,233,.65),rgba(255,248,225,.6
 .goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip,.skiptranslate{display:none!important}
 body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
+
+body{background:#000!important;color:#fff}
+.feature-card{background:#111!important;border:1px solid #333!important;color:#fff!important}
