@@ -321,7 +321,7 @@ export default function Home() {
           {R("Quick Services", "ಎಲ್ಲಾ ಸೇವೆಗಳು")}
         </h3>
 
-        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
+        <div className="grid grid-cols-3 gap-2.5 ">
           {feats.map(({ label, icon: I, path, color }) => (
             <button
               key={path}
