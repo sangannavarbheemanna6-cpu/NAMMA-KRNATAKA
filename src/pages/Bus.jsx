@@ -27,7 +27,7 @@ const KSRTC_ROUTES=[
 {from:"Bengaluru",knFrom:"ಬೆಂಗಳೂರು",to:"Hassan",knTo:"ಹಾಸನ",dist:182,time:"3:30",buses:["Rajahamsa","Non-AC"],fare:"₹200-₹400"}];
 
 
-const CITY_ID={Bengaluru:368,Mysuru:296,Hassan:574,Chikkamagaluru:555};
+const CITY_ID={Bengaluru:368,Mysuru:296,Hassan:574,Chikkamagaluru:555,Mangaluru:30,Hubballi:132,Belagavi:450,Shivamogga:1342,Davanagere:563,Ballari:458,Kalaburagi:398,Raichur:596,Bidar:423,Madikeri:99};
 const BUS_CATS=[
 {id:"all",label:"All Bus Stands (Entire Karnataka)",districts:[],stands:["Kempegowda Bengaluru","Mysuru","Hubballi","Mangaluru","Belagavi","Kalaburagi","Shivamogga","Tumakuru","Udupi","Ballari","Bidar","Raichur","Vijayapura","Bagalkot","Dharwad","Haveri","Karwar","Hassan","Mandya","Davanagere","Chintamani","Anekal","Kollegal","Hunsur","Kadur","Belur","Kolar","Maddur","Puttur","Sullia","Kundapura","Tiptur","Hiriyur","Harihar","Sagar","Hosapete","Bhalki","Sedam","Koppal","Gangavati","Sindhanoor","Yadgir","Vijayapura","Badami","Ilkal","Athani","Gokak","Haveri","Ranebennur","Karwar","Sirsi"]},
 {id:"ksrtc",label:"KSRTC (South)",districts:["Bengaluru Urban","Bengaluru Rural","Ramanagara","Kolar","Chikkaballapura","Tumakuru","Chitradurga","Davanagere","Shivamogga","Dakshina Kannada","Udupi","Chikkamagaluru","Hassan","Mysuru","Mandya","Chamarajanagara","Kodagu"],stands:["Kempegowda Bengaluru","Mysuru","Mangaluru","Shivamogga","Tumakuru","Udupi","Hassan","Mandya","Davanagere","Chitradurga","Kolar","Chikkaballapura","Ramanagara","Chamarajanagara","Madikeri","Chikkamagaluru"]},
