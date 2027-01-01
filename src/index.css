@@ -413,7 +413,7 @@
   background:
     radial-gradient(520px 320px at 105% -80px, #ffd400 0 55%, transparent 56%),
     radial-gradient(420px 240px at -10% 110%, rgba(228,0,43,.55), transparent 60%),
-    linear-gradient(130deg, #050816 0%, #0a1230 55%, #050816 130%);
+    linear-gradient(130deg, #000000 0%, #0a0f24 55%, #000000 130%);
   box-shadow: 0 24px 50px rgba(20,26,46,.35);
 }
 .nk-hero::after {
